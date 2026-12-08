@@ -2656,6 +2656,1198 @@
           }
         }
       ]
+    },
+    {
+      "id": "physics",
+      "name": "大学物理",
+      "aliases": [
+        "大学物理",
+        "大学物理学",
+        "普通物理",
+        "物理",
+        "physics",
+        "college physics"
+      ],
+      "concepts": [
+        {
+          "id": "kinematics",
+          "name": "质点运动学",
+          "discipline": "physics",
+          "aliases": [
+            "质点运动学",
+            "运动学",
+            "位移",
+            "速度",
+            "加速度",
+            "圆周运动",
+            "抛体运动",
+            "kinematics",
+            "velocity",
+            "acceleration"
+          ],
+          "chapter": "质点运动学",
+          "skills": [
+            "由运动方程求速度和加速度",
+            "圆周运动切向与法向",
+            "相对运动变换"
+          ],
+          "difficulty": 3,
+          "prereqs": [],
+          "signals": [
+            {
+              "label": "运动学特征词",
+              "source": "运动学|位移|速度|加速度|圆周运动|抛体|切向|法向|kinematics|velocity|acceleration",
+              "flags": "i",
+              "weight": 0.4
+            },
+            {
+              "label": "运动学公式结构",
+              "source": "v\\s*=|a\\s*=|v0|初速度|角速度|角加速度",
+              "flags": "i",
+              "weight": 0.12
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "运动学模板",
+            "steps": [
+              "建立坐标系并写出运动方程",
+              "求导得速度、加速度",
+              "对圆周或抛体运动分解切向与法向"
+            ],
+            "pitfalls": [
+              "速度与速率混淆",
+              "圆周运动中法向加速度漏算"
+            ]
+          }
+        },
+        {
+          "id": "dynamics",
+          "name": "牛顿运动定律",
+          "discipline": "physics",
+          "aliases": [
+            "牛顿运动定律",
+            "牛顿",
+            "受力分析",
+            "牛顿第二定律",
+            "合力",
+            "惯性",
+            "newton",
+            "force",
+            "f=ma"
+          ],
+          "chapter": "质点动力学",
+          "skills": [
+            "画受力图",
+            "列牛顿第二定律方程",
+            "处理摩擦与张力"
+          ],
+          "difficulty": 3,
+          "prereqs": [
+            "kinematics"
+          ],
+          "signals": [
+            {
+              "label": "牛顿与受力分析",
+              "source": "牛顿|受力分析|合力|摩擦力|张力|隔离体|newton|force|F\\s*=\\s*ma",
+              "flags": "i",
+              "weight": 0.4
+            },
+            {
+              "label": "受力图结构",
+              "source": "受力图|隔离体|静摩擦|动摩擦",
+              "flags": "i",
+              "weight": 0.12
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "牛顿定律模板",
+            "steps": [
+              "选定研究对象并画受力图",
+              "建立坐标系分解受力",
+              "列 F=ma 求解未知量",
+              "检查方向与单位"
+            ],
+            "pitfalls": [
+              "漏画某个力",
+              "摩擦力方向判断错误"
+            ]
+          }
+        },
+        {
+          "id": "work-energy",
+          "name": "功与能",
+          "discipline": "physics",
+          "aliases": [
+            "功与能",
+            "功",
+            "动能",
+            "势能",
+            "动能定理",
+            "机械能守恒",
+            "弹性势能",
+            "work",
+            "kinetic energy",
+            "potential energy"
+          ],
+          "chapter": "功和能",
+          "skills": [
+            "计算变力做功",
+            "应用动能定理",
+            "判断机械能是否守恒"
+          ],
+          "difficulty": 3,
+          "prereqs": [
+            "dynamics"
+          ],
+          "signals": [
+            {
+              "label": "功与能特征词",
+              "source": "动能定理|机械能守恒|势能|动能|做功|重力势能|弹性势能|work|kinetic|potential",
+              "flags": "i",
+              "weight": 0.42
+            },
+            {
+              "label": "守恒与做功结构",
+              "source": "W\\s*=|守恒|非保守",
+              "flags": "i",
+              "weight": 0.1
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "功与能模板",
+            "steps": [
+              "明确研究对象与过程",
+              "列外力做功",
+              "用动能定理或机械能守恒",
+              "求解并讨论临界条件"
+            ],
+            "pitfalls": [
+              "保守力与非保守力混淆",
+              "势能零点选取不一致"
+            ]
+          }
+        },
+        {
+          "id": "momentum",
+          "name": "动量与角动量",
+          "discipline": "physics",
+          "aliases": [
+            "动量与角动量",
+            "动量",
+            "冲量",
+            "动量守恒",
+            "碰撞",
+            "角动量",
+            "动量定理",
+            "momentum",
+            "impulse",
+            "collision",
+            "angular momentum"
+          ],
+          "chapter": "动量守恒",
+          "skills": [
+            "动量定理",
+            "碰撞分类",
+            "角动量计算"
+          ],
+          "difficulty": 4,
+          "prereqs": [
+            "dynamics"
+          ],
+          "signals": [
+            {
+              "label": "动量与碰撞特征词",
+              "source": "动量守恒|动量定理|冲量|碰撞|角动量|完全弹性|完全非弹性|momentum|impulse|collision",
+              "flags": "i",
+              "weight": 0.44
+            },
+            {
+              "label": "动量结构",
+              "source": "p\\s*=|mv|爆炸|反冲",
+              "flags": "i",
+              "weight": 0.1
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "动量守恒模板",
+            "steps": [
+              "选系统并判断外力是否为零",
+              "写碰撞前后动量表达式",
+              "解方程求速度",
+              "区分弹性与非弹性碰撞"
+            ],
+            "pitfalls": [
+              "系统选取错误导致外力未抵消",
+              "矢量方向符号写反"
+            ]
+          }
+        },
+        {
+          "id": "rigid-body",
+          "name": "刚体转动",
+          "discipline": "physics",
+          "aliases": [
+            "刚体转动",
+            "刚体",
+            "转动惯量",
+            "转动定律",
+            "角加速度",
+            "定轴转动",
+            "力矩",
+            "torque",
+            "moment of inertia",
+            "rigid body"
+          ],
+          "chapter": "刚体力学",
+          "skills": [
+            "求转动惯量",
+            "列转动定律",
+            "角动量守恒"
+          ],
+          "difficulty": 4,
+          "prereqs": [
+            "dynamics",
+            "momentum"
+          ],
+          "signals": [
+            {
+              "label": "刚体转动特征词",
+              "source": "刚体|转动惯量|转动定律|定轴转动|角加速度|力矩|角动量守恒|torque|moment of inertia|rigid",
+              "flags": "i",
+              "weight": 0.46
+            },
+            {
+              "label": "转动量结构",
+              "source": "I\\s*=|β\\s*=|\\\\omega|角速度",
+              "flags": "i",
+              "weight": 0.1
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "刚体转动模板",
+            "steps": [
+              "分析力矩",
+              "查表或积分求转动惯量",
+              "列转动定律或角动量守恒",
+              "联立求解"
+            ],
+            "pitfalls": [
+              "转动惯量忘记平行轴定理",
+              "线量与角量关系写错"
+            ]
+          }
+        },
+        {
+          "id": "oscillation",
+          "name": "机械振动",
+          "discipline": "physics",
+          "aliases": [
+            "机械振动",
+            "简谐振动",
+            "振动",
+            "振幅",
+            "周期",
+            "频率",
+            "相位",
+            "弹簧振子",
+            "单摆",
+            "oscillation",
+            "simple harmonic",
+            "SHM"
+          ],
+          "chapter": "振动与波",
+          "skills": [
+            "判断简谐振动",
+            "求周期与振幅",
+            "相位分析"
+          ],
+          "difficulty": 4,
+          "prereqs": [
+            "dynamics"
+          ],
+          "signals": [
+            {
+              "label": "振动特征词",
+              "source": "简谐振动|谐振|振动|振幅|相位|弹簧振子|单摆|oscillation|simple harmonic|SHM",
+              "flags": "i",
+              "weight": 0.44
+            },
+            {
+              "label": "振动公式结构",
+              "source": "T\\s*=|ω\\s*=|\\\\omega|初相",
+              "flags": "i",
+              "weight": 0.1
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "振动模板",
+            "steps": [
+              "判断回复力形式",
+              "求角频率与周期",
+              "写振动方程",
+              "用初条件定振幅和初相"
+            ],
+            "pitfalls": [
+              "周期公式与角频率关系写反",
+              "初相由初条件确定出错"
+            ]
+          }
+        },
+        {
+          "id": "waves",
+          "name": "机械波",
+          "discipline": "physics",
+          "aliases": [
+            "机械波",
+            "机械波",
+            "波动",
+            "波长",
+            "波速",
+            "驻波",
+            "多普勒效应",
+            "干涉",
+            "wave",
+            "wavelength",
+            "doppler"
+          ],
+          "chapter": "振动与波",
+          "skills": [
+            "写波动方程",
+            "计算波长与波速",
+            "干涉与驻波分析"
+          ],
+          "difficulty": 4,
+          "prereqs": [
+            "oscillation"
+          ],
+          "signals": [
+            {
+              "label": "波动特征词",
+              "source": "机械波|波动|波长|波速|驻波|多普勒|相干|wave|wavelength|doppler",
+              "flags": "i",
+              "weight": 0.44
+            },
+            {
+              "label": "波动公式结构",
+              "source": "λ|\\\\lambda|u\\s*=|传播",
+              "flags": "i",
+              "weight": 0.1
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "波动模板",
+            "steps": [
+              "确定波长与波速",
+              "写出沿 x 轴传播的波动方程",
+              "分析相位差与干涉",
+              "判断驻波波节波腹"
+            ],
+            "pitfalls": [
+              "波传播方向与符号",
+              "相位差漏算 2π/λ"
+            ]
+          }
+        },
+        {
+          "id": "thermodynamics",
+          "name": "热力学",
+          "discipline": "physics",
+          "aliases": [
+            "热力学",
+            "热力学",
+            "热力学第一定律",
+            "热力学第二定律",
+            "熵",
+            "卡诺循环",
+            "内能",
+            "等温",
+            "绝热",
+            "thermodynamics",
+            "entropy",
+            "carnot"
+          ],
+          "chapter": "热力学",
+          "skills": [
+            "热力学第一定律",
+            "循环过程效率",
+            "熵变计算"
+          ],
+          "difficulty": 4,
+          "prereqs": [],
+          "signals": [
+            {
+              "label": "热力学特征词",
+              "source": "热力学|熵|卡诺循环|内能|绝热|等温|等容|等压|thermodynamics|entropy|carnot",
+              "flags": "i",
+              "weight": 0.44
+            },
+            {
+              "label": "热力学公式结构",
+              "source": "Q\\s*=|ΔS|\\\\Delta S|循环",
+              "flags": "i",
+              "weight": 0.1
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "热力学模板",
+            "steps": [
+              "判断过程类型",
+              "列热力学第一定律",
+              "计算功与热",
+              "求效率或熵变"
+            ],
+            "pitfalls": [
+              "Q、W 正负号约定",
+              "循环效率公式记错"
+            ]
+          }
+        },
+        {
+          "id": "optics",
+          "name": "光学",
+          "discipline": "physics",
+          "aliases": [
+            "光学",
+            "光学",
+            "干涉",
+            "衍射",
+            "偏振",
+            "双缝",
+            "光栅",
+            "折射",
+            "薄膜干涉",
+            "optics",
+            "diffraction",
+            "polarization"
+          ],
+          "chapter": "光学",
+          "skills": [
+            "干涉条纹计算",
+            "衍射光栅",
+            "偏振与马吕斯定律"
+          ],
+          "difficulty": 4,
+          "prereqs": [
+            "waves"
+          ],
+          "signals": [
+            {
+              "label": "光学特征词",
+              "source": "光学|衍射|偏振|双缝|光栅|薄膜干涉|折射|干涉条纹|optics|diffraction|polarization",
+              "flags": "i",
+              "weight": 0.44
+            },
+            {
+              "label": "光学公式结构",
+              "source": "d\\s*sin|马吕斯|n\\s*=|波长.*光",
+              "flags": "i",
+              "weight": 0.1
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "光学模板",
+            "steps": [
+              "确定光路与装置",
+              "套干涉或衍射公式求条纹",
+              "用马吕斯定律或折射定律",
+              "注意介质折射率"
+            ],
+            "pitfalls": [
+              "明暗纹条件写反",
+              "漏乘介质折射率"
+            ]
+          }
+        },
+        {
+          "id": "electrostatics",
+          "name": "静电场",
+          "discipline": "physics",
+          "aliases": [
+            "静电场",
+            "静电场",
+            "电场",
+            "电势",
+            "高斯定律",
+            "电容",
+            "电势能",
+            "库仑定律",
+            "electric field",
+            "potential",
+            "gauss",
+            "coulomb",
+            "capacitance"
+          ],
+          "chapter": "电磁学",
+          "skills": [
+            "库仑定律与场强叠加",
+            "高斯定理求场强",
+            "电势与电容计算"
+          ],
+          "difficulty": 4,
+          "prereqs": [],
+          "signals": [
+            {
+              "label": "静电场特征词",
+              "source": "静电场|电场|电势|高斯定律|电容|电势能|库仑|electric field|potential|gauss|coulomb",
+              "flags": "i",
+              "weight": 0.42
+            },
+            {
+              "label": "场强与电势结构",
+              "source": "E\\s*=|V\\s*=|∮|\\\\oint",
+              "flags": "i",
+              "weight": 0.12
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "静电场模板",
+            "steps": [
+              "分析电荷对称性",
+              "选高斯面或积分求场强",
+              "积分求电势",
+              "求电容或储能"
+            ],
+            "pitfalls": [
+              "高斯面选择不当",
+              "电势零点选取"
+            ]
+          }
+        },
+        {
+          "id": "magnetism",
+          "name": "磁场与电磁感应",
+          "discipline": "physics",
+          "aliases": [
+            "磁场与电磁感应",
+            "磁场",
+            "安培定律",
+            "洛伦兹力",
+            "法拉第",
+            "电磁感应",
+            "楞次定律",
+            "磁通量",
+            "magnetic field",
+            "ampere",
+            "faraday",
+            "lorentz",
+            "induction"
+          ],
+          "chapter": "电磁学",
+          "skills": [
+            "安培定律",
+            "洛伦兹力",
+            "法拉第与楞次定律"
+          ],
+          "difficulty": 4,
+          "prereqs": [
+            "electrostatics"
+          ],
+          "signals": [
+            {
+              "label": "磁场与电磁感应特征词",
+              "source": "磁场|安培定律|洛伦兹力|法拉第|电磁感应|楞次定律|磁通量|感应电动势|magnetic field|faraday|ampere|lorentz",
+              "flags": "i",
+              "weight": 0.44
+            },
+            {
+              "label": "磁场公式结构",
+              "source": "B\\s*=|Φ|\\\\Phi|emf|感应",
+              "flags": "i",
+              "weight": 0.1
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "电磁感应模板",
+            "steps": [
+              "判断磁通量变化",
+              "用楞次定律定方向",
+              "用法拉第定律求感应电动势",
+              "分析受力或能量"
+            ],
+            "pitfalls": [
+              "楞次定律方向判断反",
+              "漏算线圈匝数"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "discrete-math",
+      "name": "离散数学",
+      "aliases": [
+        "离散数学",
+        "离散结构",
+        "discrete mathematics",
+        "discrete math",
+        "discrete structures"
+      ],
+      "concepts": [
+        {
+          "id": "propositional-logic",
+          "name": "命题逻辑",
+          "discipline": "discrete-math",
+          "aliases": [
+            "命题逻辑",
+            "命题",
+            "合取",
+            "析取",
+            "蕴含",
+            "等价",
+            "真值表",
+            "联结词",
+            "propositional logic",
+            "tautology"
+          ],
+          "chapter": "数理逻辑",
+          "skills": [
+            "真值表",
+            "命题等价",
+            "主范式"
+          ],
+          "difficulty": 3,
+          "prereqs": [],
+          "signals": [
+            {
+              "label": "命题逻辑特征词",
+              "source": "命题逻辑|命题|合取|析取|蕴含|等价|真值表|联结词|重言式|propositional logic|tautology",
+              "flags": "i",
+              "weight": 0.44
+            },
+            {
+              "label": "命题联结词结构",
+              "source": "p\\s*(?:∧|\\\\land|→|\\\\to|↔|\\\\leftrightarrow|∨|\\\\lor)\\s*q",
+              "flags": "i",
+              "weight": 0.14
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "命题逻辑模板",
+            "steps": [
+              "识别原子命题与联结词",
+              "列真值表",
+              "判断类型或证等价",
+              "求主析取或主合取范式"
+            ],
+            "pitfalls": [
+              "蕴含方向与条件句相反",
+              "等价与蕴含混淆"
+            ]
+          }
+        },
+        {
+          "id": "predicate-logic",
+          "name": "谓词逻辑",
+          "discipline": "discrete-math",
+          "aliases": [
+            "谓词逻辑",
+            "量词",
+            "全称量词",
+            "存在量词",
+            "谓词",
+            "predicate logic",
+            "quantifier"
+          ],
+          "chapter": "数理逻辑",
+          "skills": [
+            "量词否定",
+            "谓词翻译",
+            "推理规则"
+          ],
+          "difficulty": 4,
+          "prereqs": [
+            "propositional-logic"
+          ],
+          "signals": [
+            {
+              "label": "谓词与量词特征词",
+              "source": "谓词|量词|全称|存在|任意|∀|\\\\forall|∃|\\\\exists|predicate|quantifier",
+              "flags": "i",
+              "weight": 0.44
+            },
+            {
+              "label": "量词符号结构",
+              "source": "∀|\\\\forall|∃|\\\\exists",
+              "flags": "i",
+              "weight": 0.14
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "谓词逻辑模板",
+            "steps": [
+              "把自然语言译为谓词公式",
+              "确定量词辖域",
+              "用量词否定与推理规则",
+              "判断有效性"
+            ],
+            "pitfalls": [
+              "量词否定漏改联结词",
+              "辖域判断错误"
+            ]
+          }
+        },
+        {
+          "id": "set-theory",
+          "name": "集合论",
+          "discipline": "discrete-math",
+          "aliases": [
+            "集合论",
+            "集合",
+            "集合运算",
+            "交集",
+            "并集",
+            "补集",
+            "幂集",
+            "容斥原理",
+            "set theory",
+            "power set"
+          ],
+          "chapter": "集合论",
+          "skills": [
+            "集合运算",
+            "幂集",
+            "容斥计数"
+          ],
+          "difficulty": 3,
+          "prereqs": [],
+          "signals": [
+            {
+              "label": "集合论特征词",
+              "source": "集合|交集|并集|补集|幂集|容斥|空集|子集|set theory|power set|cardinality",
+              "flags": "i",
+              "weight": 0.44
+            },
+            {
+              "label": "集合符号结构",
+              "source": "∩|\\\\cap|∪|\\\\cup|∈|\\\\in|⊆|\\\\subseteq|∅|\\\\emptyset",
+              "flags": "i",
+              "weight": 0.14
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "集合论模板",
+            "steps": [
+              "明确全集与各集合",
+              "画文氏图",
+              "套集合运算或容斥公式",
+              "证明包含关系"
+            ],
+            "pitfalls": [
+              "补集忘记全集",
+              "容斥公式重复计数"
+            ]
+          }
+        },
+        {
+          "id": "relations",
+          "name": "关系与偏序",
+          "discipline": "discrete-math",
+          "aliases": [
+            "关系与偏序",
+            "关系",
+            "等价关系",
+            "偏序",
+            "自反",
+            "对称",
+            "传递",
+            "闭包",
+            "equivalence relation",
+            "partial order",
+            "reflexive",
+            "transitive"
+          ],
+          "chapter": "关系",
+          "skills": [
+            "判断关系性质",
+            "等价类",
+            "哈斯图"
+          ],
+          "difficulty": 4,
+          "prereqs": [
+            "set-theory"
+          ],
+          "signals": [
+            {
+              "label": "关系与偏序特征词",
+              "source": "关系|等价关系|偏序|自反|对称|传递|闭包|等价类|哈斯图|equivalence|partial order|reflexive|transitive",
+              "flags": "i",
+              "weight": 0.44
+            },
+            {
+              "label": "关系结构",
+              "source": "等价类|哈斯图|自反|反自反",
+              "flags": "i",
+              "weight": 0.12
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "关系模板",
+            "steps": [
+              "判断自反、对称、传递",
+              "求闭包",
+              "画哈斯图或求等价类",
+              "验证是否为等价或偏序"
+            ],
+            "pitfalls": [
+              "传递性验证漏组合",
+              "等价类划分重复"
+            ]
+          }
+        },
+        {
+          "id": "functions",
+          "name": "函数与映射",
+          "discipline": "discrete-math",
+          "aliases": [
+            "函数与映射",
+            "函数",
+            "映射",
+            "单射",
+            "满射",
+            "双射",
+            "复合函数",
+            "反函数",
+            "injective",
+            "surjective",
+            "bijective",
+            "mapping"
+          ],
+          "chapter": "函数",
+          "skills": [
+            "判断单射满射双射",
+            "复合与逆",
+            "计数函数个数"
+          ],
+          "difficulty": 3,
+          "prereqs": [
+            "relations"
+          ],
+          "signals": [
+            {
+              "label": "映射特征词",
+              "source": "单射|满射|双射|映射|复合函数|反函数|一一对应|injective|surjective|bijective",
+              "flags": "i",
+              "weight": 0.44
+            },
+            {
+              "label": "映射结构",
+              "source": "f\\s*∘|f∘|f\\^{-1}",
+              "flags": "i",
+              "weight": 0.12
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "映射模板",
+            "steps": [
+              "确定定义域与值域",
+              "判断单射、满射、双射",
+              "求复合或逆映射",
+              "计数符合条件的映射"
+            ],
+            "pitfalls": [
+              "单射与满射条件混淆",
+              "复合顺序写反"
+            ]
+          }
+        },
+        {
+          "id": "counting",
+          "name": "计数与组合",
+          "discipline": "discrete-math",
+          "aliases": [
+            "计数与组合",
+            "计数",
+            "排列",
+            "组合",
+            "鸽巢原理",
+            "二项式定理",
+            "容斥",
+            "生成函数",
+            "permutation",
+            "combination",
+            "pigeonhole",
+            "binomial"
+          ],
+          "chapter": "组合数学",
+          "skills": [
+            "排列组合",
+            "鸽巢原理",
+            "二项式系数"
+          ],
+          "difficulty": 4,
+          "prereqs": [
+            "set-theory"
+          ],
+          "signals": [
+            {
+              "label": "计数组合特征词",
+              "source": "计数|排列|组合|鸽巢|抽屉原理|二项式|生成函数|容斥|permutation|combination|pigeonhole|binomial",
+              "flags": "i",
+              "weight": 0.44
+            },
+            {
+              "label": "计数公式结构",
+              "source": "C\\s*\\(|P\\s*\\(|n\\s*!",
+              "flags": "i",
+              "weight": 0.1
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "计数模板",
+            "steps": [
+              "识别计数对象",
+              "选排列、组合或鸽巢模型",
+              "套公式或递推",
+              "处理重复与边界"
+            ],
+            "pitfalls": [
+              "排列与组合选错",
+              "重复计数未扣除"
+            ]
+          }
+        },
+        {
+          "id": "graph-theory",
+          "name": "图论",
+          "discipline": "discrete-math",
+          "aliases": [
+            "图论",
+            "图论",
+            "欧拉回路",
+            "哈密顿",
+            "平面图",
+            "着色",
+            "连通",
+            "邻接矩阵",
+            "graph theory",
+            "euler",
+            "hamilton",
+            "planar"
+          ],
+          "chapter": "图论",
+          "skills": [
+            "握手定理",
+            "欧拉与哈密顿判定",
+            "平面图欧拉公式",
+            "着色"
+          ],
+          "difficulty": 4,
+          "prereqs": [
+            "set-theory"
+          ],
+          "signals": [
+            {
+              "label": "图论特征词",
+              "source": "图论|欧拉|哈密顿|平面图|着色|连通|邻接矩阵|顶点的度|graph theory|euler|hamilton|planar",
+              "flags": "i",
+              "weight": 0.44
+            },
+            {
+              "label": "图论结构",
+              "source": "G\\s*=|度数|边数|面数",
+              "flags": "i",
+              "weight": 0.12
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "图论模板",
+            "steps": [
+              "确定顶点与边",
+              "用手握手定理或度序列",
+              "判断欧拉、哈密顿或平面性",
+              "用欧拉公式或着色"
+            ],
+            "pitfalls": [
+              "握手定理次数算错",
+              "平面图欧拉公式漏连通条件"
+            ]
+          }
+        },
+        {
+          "id": "trees",
+          "name": "树",
+          "discipline": "discrete-math",
+          "aliases": [
+            "树",
+            "树",
+            "生成树",
+            "最小生成树",
+            "二叉树",
+            "根树",
+            "tree",
+            "spanning tree",
+            "minimum spanning tree"
+          ],
+          "chapter": "树",
+          "skills": [
+            "树的性质",
+            "生成树计数",
+            "最小生成树算法"
+          ],
+          "difficulty": 3,
+          "prereqs": [
+            "graph-theory"
+          ],
+          "signals": [
+            {
+              "label": "树的特征词",
+              "source": "树|生成树|最小生成树|二叉树|根树|叶子|结点|spanning tree|minimum spanning tree",
+              "flags": "i",
+              "weight": 0.44
+            },
+            {
+              "label": "树的算法结构",
+              "source": "Kruskal|Prim|n\\s*-\\s*1",
+              "flags": "i",
+              "weight": 0.12
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "树的模板",
+            "steps": [
+              "验证树性质",
+              "求生成树或最小生成树",
+              "数叶子与边",
+              "用 n-1 条边关系"
+            ],
+            "pitfalls": [
+              "树与图边数关系记错",
+              "最小生成树算法步骤漏判环"
+            ]
+          }
+        },
+        {
+          "id": "boolean-algebra",
+          "name": "布尔代数",
+          "discipline": "discrete-math",
+          "aliases": [
+            "布尔代数",
+            "布尔代数",
+            "布尔函数",
+            "逻辑电路",
+            "逻辑门",
+            "卡诺图",
+            "最小项",
+            "boolean algebra",
+            "logic gate",
+            "karnaugh"
+          ],
+          "chapter": "布尔代数",
+          "skills": [
+            "布尔表达式化简",
+            "卡诺图",
+            "逻辑电路设计"
+          ],
+          "difficulty": 3,
+          "prereqs": [
+            "propositional-logic"
+          ],
+          "signals": [
+            {
+              "label": "布尔代数特征词",
+              "source": "布尔|逻辑电路|逻辑门|卡诺图|最小项|与门|或门|非门|boolean|logic gate|karnaugh",
+              "flags": "i",
+              "weight": 0.44
+            },
+            {
+              "label": "布尔结构",
+              "source": "⊕|\\\\oplus|化简.*布尔",
+              "flags": "i",
+              "weight": 0.1
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "布尔代数模板",
+            "steps": [
+              "写布尔表达式",
+              "用定律化简",
+              "画卡诺图或真值表",
+              "转逻辑电路"
+            ],
+            "pitfalls": [
+              "对偶与取反混淆",
+              "卡诺图圈选错误"
+            ]
+          }
+        },
+        {
+          "id": "number-theory",
+          "name": "数论基础",
+          "discipline": "discrete-math",
+          "aliases": [
+            "数论基础",
+            "数论",
+            "整除",
+            "同余",
+            "素数",
+            "最大公约数",
+            "模运算",
+            "欧拉函数",
+            "number theory",
+            "divisibility",
+            "congruence",
+            "gcd",
+            "modulo"
+          ],
+          "chapter": "数论",
+          "skills": [
+            "整除与同余",
+            "欧几里得算法",
+            "模运算",
+            "素数性质"
+          ],
+          "difficulty": 4,
+          "prereqs": [],
+          "signals": [
+            {
+              "label": "数论特征词",
+              "source": "数论|整除|同余|素数|质数|最大公约数|最小公倍数|模|欧拉函数|number theory|gcd|lcm|congruence|mod",
+              "flags": "i",
+              "weight": 0.44
+            },
+            {
+              "label": "数论结构",
+              "source": "mod|gcd|\\\\bmod\\\\b|≡",
+              "flags": "i",
+              "weight": 0.12
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "数论模板",
+            "steps": [
+              "判断整除或同余",
+              "用欧几里得算法求 gcd",
+              "解同余方程",
+              "验证素数或分解"
+            ],
+            "pitfalls": [
+              "模运算除法不能直接约",
+              "同余方程解集遗漏"
+            ]
+          }
+        }
+      ]
     }
   ]
 }

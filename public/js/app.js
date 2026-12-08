@@ -39,6 +39,8 @@ const els = {
   demoHigherMath: document.querySelector('#demoHigherMath'),
   demoLinearAlgebra: document.querySelector('#demoLinearAlgebra'),
   demoProbability: document.querySelector('#demoProbability'),
+  demoPhysics: document.querySelector('#demoPhysics'),
+  demoDiscreteMath: document.querySelector('#demoDiscreteMath'),
   statusLine: document.querySelector('#statusLine'),
   results: document.querySelector('#results'),
   summaryCards: document.querySelector('#summaryCards'),
@@ -83,6 +85,8 @@ function init() {
   els.demoHigherMath.addEventListener('click', () => loadDemo('higher-math'));
   els.demoLinearAlgebra.addEventListener('click', () => loadDemo('linear-algebra'));
   els.demoProbability.addEventListener('click', () => loadDemo('probability'));
+  els.demoPhysics.addEventListener('click', () => loadDemo('physics'));
+  els.demoDiscreteMath.addEventListener('click', () => loadDemo('discrete-math'));
   els.llmClassifyButton.addEventListener('click', handleLLMClassify);
   els.resetLocalButton.addEventListener('click', resetLocalAnalysis);
   els.clearWorkspaceButton.addEventListener('click', resetWorkspace);
