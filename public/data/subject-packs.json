@@ -1,0 +1,2661 @@
+{
+  "version": 1,
+  "subjects": [
+    {
+      "id": "higher-math",
+      "name": "高等数学",
+      "aliases": [
+        "高等数学",
+        "高数",
+        "微积分",
+        "数学分析",
+        "calculus",
+        "higher mathematics"
+      ],
+      "concepts": [
+        {
+          "id": "function-limit",
+          "name": "函数极限",
+          "discipline": "math",
+          "aliases": [
+            "函数极限",
+            "极限",
+            "lim",
+            "limit",
+            "求极限",
+            "无穷小",
+            "重要极限"
+          ],
+          "chapter": "极限与连续",
+          "skills": [
+            "先判断极限类型",
+            "等价无穷小替换",
+            "夹逼准则",
+            "两个重要极限"
+          ],
+          "difficulty": 3,
+          "prereqs": [],
+          "signals": [
+            {
+              "label": "出现极限记号",
+              "source": "\\blim\\b|lim_|\\\\lim|极限",
+              "flags": "i",
+              "weight": 0.3
+            },
+            {
+              "label": "出现自变量趋近过程",
+              "source": "(?:x|n|t)\\s*(?:→|->|to)\\s*(?:0|∞|正无穷|负无穷|无穷|\\\\infty|[a-z0-9])",
+              "flags": "i",
+              "weight": 0.14
+            },
+            {
+              "label": "出现未定式特征",
+              "source": "0\\s*\\/\\s*0|∞\\s*\\/\\s*∞|\\\\infty\\s*\\/\\s*\\\\infty",
+              "flags": "i",
+              "weight": 0.12
+            }
+          ],
+          "avoid": [
+            {
+              "label": "随机变量密度函数语境",
+              "source": "随机变量|概率密度|连续型随机变量",
+              "flags": "",
+              "penalty": 0.22
+            }
+          ],
+          "template": {
+            "name": "极限题模板",
+            "steps": [
+              "判断趋近过程与未定式类型",
+              "选择等价无穷小、因式分解、夹逼或洛必达",
+              "化简并检查左右极限"
+            ],
+            "pitfalls": [
+              "未先判断极限类型就直接求导",
+              "等价无穷小在加减法中直接替换"
+            ]
+          }
+        },
+        {
+          "id": "equivalent-infinitesimal",
+          "name": "等价无穷小替换",
+          "discipline": "math",
+          "aliases": [
+            "等价无穷小替换",
+            "等价无穷小",
+            "无穷小替换",
+            "higher order infinitesimal"
+          ],
+          "chapter": "极限与连续",
+          "skills": [
+            "熟记常用等价无穷小",
+            "判断乘除结构",
+            "控制替换范围"
+          ],
+          "difficulty": 3,
+          "prereqs": [
+            "function-limit"
+          ],
+          "signals": [
+            {
+              "label": "显式提到等价无穷小",
+              "source": "等价无穷小|无穷小替换|equivalent infinitesimal",
+              "flags": "i",
+              "weight": 0.4
+            },
+            {
+              "label": "常见无穷小结构",
+              "source": "sin\\s*\\(?.+\\)?|tan\\s*\\(?.+\\)?|ln\\s*\\(?.?1\\s*\\+|1\\s*-\\s*cos",
+              "flags": "i",
+              "weight": 0.08
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "等价无穷小模板",
+            "steps": [
+              "确认整体是乘除结构",
+              "把因子替换为同阶等价无穷小",
+              "检查替换后极限是否存在"
+            ],
+            "pitfalls": [
+              "在加减法中逐个替换导致主项消失",
+              "忽略替换只在趋近于 0 时成立"
+            ]
+          }
+        },
+        {
+          "id": "continuity",
+          "name": "连续性与间断点",
+          "discipline": "math",
+          "aliases": [
+            "连续性与间断点",
+            "连续",
+            "连续性",
+            "间断",
+            "间断点",
+            "continuous",
+            "continuity"
+          ],
+          "chapter": "极限与连续",
+          "skills": [
+            "连续定义",
+            "左右极限",
+            "间断点分类"
+          ],
+          "difficulty": 2,
+          "prereqs": [
+            "function-limit"
+          ],
+          "signals": [
+            {
+              "label": "显式提到连续或间断",
+              "source": "连续|间断|continuous|continuity|discontinu",
+              "flags": "i",
+              "weight": 0.3
+            },
+            {
+              "label": "出现函数值与极限比较",
+              "source": "f\\s*\\(\\s*[a-z0-9]+\\s*\\)|左右极限|可去间断|跳跃间断",
+              "flags": "i",
+              "weight": 0.14
+            }
+          ],
+          "avoid": [
+            {
+              "label": "概率连续型随机变量语境",
+              "source": "连续型随机变量|概率密度|分布函数",
+              "flags": "",
+              "penalty": 0.36
+            }
+          ],
+          "template": {
+            "name": "连续性判断模板",
+            "steps": [
+              "求左极限和右极限",
+              "比较函数值 f(a)",
+              "判断连续或间断点类型"
+            ],
+            "pitfalls": [
+              "只看极限存在而忽略函数值",
+              "把可去间断和跳跃间断混淆"
+            ]
+          }
+        },
+        {
+          "id": "derivative-definition",
+          "name": "导数定义",
+          "discipline": "math",
+          "aliases": [
+            "导数定义",
+            "导数定义",
+            "f'(x)",
+            "增量比",
+            "瞬时变化率",
+            "derivative definition"
+          ],
+          "chapter": "导数与微分",
+          "skills": [
+            "增量比极限",
+            "左右导数",
+            "定义法求导"
+          ],
+          "difficulty": 3,
+          "prereqs": [
+            "function-limit"
+          ],
+          "signals": [
+            {
+              "label": "显式提到导数定义",
+              "source": "导数定义|定义法|增量比|instantaneous rate|derivative definition",
+              "flags": "i",
+              "weight": 0.38
+            },
+            {
+              "label": "出现差商极限",
+              "source": "\\\\lim_?\\s*\\{?[^}]*\\}\\s*\\\\frac\\{f\\s*\\([^)]*\\+[^)]*\\)\\s*-\\s*f",
+              "flags": "i",
+              "weight": 0.22
+            },
+            {
+              "label": "出现 f(x) 与 f(a) 的差商",
+              "source": "f\\s*\\([^)]*\\)\\s*-\\s*f\\s*\\([^)]*\\).*\\/|\\/\\s*\\(?[a-z]\\s*-\\s*[a-z0-9]",
+              "flags": "i",
+              "weight": 0.08
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "导数定义模板",
+            "steps": [
+              "写出差商",
+              "整理增量结构",
+              "求极限并写明可导条件"
+            ],
+            "pitfalls": [
+              "把导数定义和求导公式混用",
+              "忘记分段点处的左右导数"
+            ]
+          }
+        },
+        {
+          "id": "derivative-rules",
+          "name": "求导法则",
+          "discipline": "math",
+          "aliases": [
+            "求导法则",
+            "导数",
+            "求导",
+            "微分",
+            "derivative",
+            "differentiation",
+            "链式法则",
+            "chain rule",
+            "隐函数求导",
+            "对数求导"
+          ],
+          "chapter": "导数与微分",
+          "skills": [
+            "基本初等函数求导",
+            "链式法则",
+            "隐函数求导",
+            "对数求导法"
+          ],
+          "difficulty": 3,
+          "prereqs": [
+            "derivative-definition",
+            "function-limit"
+          ],
+          "signals": [
+            {
+              "label": "明确要求求导",
+              "source": "求导|导数|微分|differentiate|derivative|d\\s*\\/\\s*dx",
+              "flags": "i",
+              "weight": 0.3
+            },
+            {
+              "label": "出现复合函数结构",
+              "source": "sin\\s*\\(|cos\\s*\\(|tan\\s*\\(|ln\\s*\\(|sqrt\\s*\\(|e\\^|\\\\sin|\\\\cos|\\\\ln",
+              "flags": "i",
+              "weight": 0.08
+            },
+            {
+              "label": "出现隐函数或参数方程",
+              "source": "隐函数|参数方程|implicit|parametric",
+              "flags": "i",
+              "weight": 0.2
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "求导题模板",
+            "steps": [
+              "识别函数结构",
+              "选择基本公式、乘积/商法则或链式法则",
+              "整理并检查定义域"
+            ],
+            "pitfalls": [
+              "链式法则漏乘内层导数",
+              "隐函数求导漏写 y′"
+            ]
+          }
+        },
+        {
+          "id": "monotonicity-extrema",
+          "name": "单调性与极值",
+          "discipline": "math",
+          "aliases": [
+            "单调性与极值",
+            "单调",
+            "单调性",
+            "极值",
+            "最值",
+            "驻点",
+            "凹凸性",
+            "拐点",
+            "monotonic",
+            "extrema",
+            "maximum",
+            "minimum"
+          ],
+          "chapter": "导数应用",
+          "skills": [
+            "导数符号表",
+            "一阶导数判别",
+            "闭区间最值",
+            "二阶导数判别"
+          ],
+          "difficulty": 3,
+          "prereqs": [
+            "derivative-rules"
+          ],
+          "signals": [
+            {
+              "label": "显式提到单调或极值",
+              "source": "单调|极值|最值|驻点|凹凸|拐点|monotonic|extrema|extremum|maximum|minimum",
+              "flags": "i",
+              "weight": 0.38
+            },
+            {
+              "label": "要求求区间或最值",
+              "source": "单调区间|极大值|极小值|最大值|最小值|凹凸区间",
+              "flags": "i",
+              "weight": 0.18
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "单调与极值模板",
+            "steps": [
+              "求定义域",
+              "求导并找驻点和不可导点",
+              "列表判断导数符号",
+              "计算极值和端点值"
+            ],
+            "pitfalls": [
+              "把驻点直接当极值点",
+              "闭区间最值漏算端点"
+            ]
+          }
+        },
+        {
+          "id": "mean-value-theorems",
+          "name": "中值定理",
+          "discipline": "math",
+          "aliases": [
+            "中值定理",
+            "罗尔定理",
+            "罗尔",
+            "拉格朗日",
+            "lagrange",
+            "柯西中值定理",
+            "中值定理",
+            "mean value theorem"
+          ],
+          "chapter": "微分中值定理",
+          "skills": [
+            "验证定理条件",
+            "构造辅助函数",
+            "证明存在性"
+          ],
+          "difficulty": 4,
+          "prereqs": [
+            "continuity",
+            "derivative-rules"
+          ],
+          "signals": [
+            {
+              "label": "显式提到中值定理",
+              "source": "罗尔|拉格朗日|柯西中值|中值定理|rolle|lagrange|mean value theorem",
+              "flags": "i",
+              "weight": 0.48
+            },
+            {
+              "label": "存在性证明结构",
+              "source": "存在(?:至少)?(?:一点|ξ|\\\\xi)|证明.*存在|存在.*使得",
+              "flags": "i",
+              "weight": 0.12
+            }
+          ],
+          "avoid": [
+            {
+              "label": "拉格朗日乘数法语境",
+              "source": "拉格朗日\\s*(?:乘数|乘子)|lagrange\\s*multiplier",
+              "flags": "i",
+              "penalty": 0.8
+            }
+          ],
+          "template": {
+            "name": "中值定理模板",
+            "steps": [
+              "确认闭区间连续、开区间可导",
+              "检查端点条件",
+              "选择定理或构造辅助函数",
+              "说明存在性并写出结论"
+            ],
+            "pitfalls": [
+              "不验证定理条件直接套用",
+              "辅助函数构造后未检查端点相等"
+            ]
+          }
+        },
+        {
+          "id": "lhopital-rule",
+          "name": "洛必达法则",
+          "discipline": "math",
+          "aliases": [
+            "洛必达法则",
+            "洛必达",
+            "罗比达",
+            "罗必塔",
+            "l'hopital",
+            "lhopital",
+            "l'hospital"
+          ],
+          "chapter": "导数应用",
+          "skills": [
+            "判断 0/0 或 ∞/∞ 型",
+            "分子分母分别求导",
+            "验证使用条件"
+          ],
+          "difficulty": 3,
+          "prereqs": [
+            "derivative-rules",
+            "function-limit"
+          ],
+          "signals": [
+            {
+              "label": "显式提到洛必达",
+              "source": "洛必达|罗比达|罗必塔|l.?hopital|l.?hospital",
+              "flags": "i",
+              "weight": 0.5
+            },
+            {
+              "label": "出现分式未定式",
+              "source": "0\\s*\\/\\s*0|∞\\s*\\/\\s*∞|\\\\infty\\s*\\/\\s*\\\\infty",
+              "flags": "i",
+              "weight": 0.15
+            },
+            {
+              "label": "分子分母结构",
+              "source": "\\/",
+              "flags": "",
+              "weight": 0.04
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "洛必达法则模板",
+            "steps": [
+              "确认是 0/0 或 ∞/∞",
+              "检查邻域内可导且分母导数不为零",
+              "对分子分母分别求导",
+              "再次判断极限类型"
+            ],
+            "pitfalls": [
+              "不是未定式也使用洛必达",
+              "把商的求导错误写成分别求导"
+            ]
+          }
+        },
+        {
+          "id": "indefinite-integral",
+          "name": "不定积分",
+          "discipline": "math",
+          "aliases": [
+            "不定积分",
+            "不定积分",
+            "积分",
+            "原函数",
+            "indefinite integral",
+            "antiderivative",
+            "∫",
+            "\\int"
+          ],
+          "chapter": "积分",
+          "skills": [
+            "基本积分表",
+            "线性性质",
+            "结果加常数 C"
+          ],
+          "difficulty": 3,
+          "prereqs": [
+            "derivative-rules"
+          ],
+          "signals": [
+            {
+              "label": "出现积分符号",
+              "source": "∫|\\\\int|积分",
+              "flags": "i",
+              "weight": 0.24
+            },
+            {
+              "label": "明确要求原函数或不定积分",
+              "source": "不定积分|原函数|antiderivative|indefinite integral",
+              "flags": "i",
+              "weight": 0.24
+            },
+            {
+              "label": "没有积分上下限",
+              "source": "∫(?!_?\\{?[^}]*\\}?\\s*\\^?\\s*\\{?[-0-9a-z])|\\\\int(?!_)",
+              "flags": "i",
+              "weight": 0.08
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "不定积分模板",
+            "steps": [
+              "识别被积函数结构",
+              "选择基本公式、换元或分部积分",
+              "求原函数并加常数 C",
+              "求导验算"
+            ],
+            "pitfalls": [
+              "忘记加积分常数 C",
+              "换元后忘记换回原变量"
+            ]
+          }
+        },
+        {
+          "id": "substitution-integral",
+          "name": "换元积分法",
+          "discipline": "math",
+          "aliases": [
+            "换元积分法",
+            "换元积分",
+            "换元法",
+            "凑微分",
+            "u 代换",
+            "substitution rule"
+          ],
+          "chapter": "积分",
+          "skills": [
+            "观察复合结构",
+            "凑微分",
+            "换元并回代"
+          ],
+          "difficulty": 4,
+          "prereqs": [
+            "indefinite-integral",
+            "derivative-rules"
+          ],
+          "signals": [
+            {
+              "label": "显式提到换元",
+              "source": "换元|凑微分|u\\s*代换|substitution",
+              "flags": "i",
+              "weight": 0.5
+            },
+            {
+              "label": "指数或对数复合结构",
+              "source": "e\\^\\{?[^}]*x\\^?2|x\\s*e\\^|ln\\s*\\(|sqrt\\s*\\(1\\s*[+-]",
+              "flags": "i",
+              "weight": 0.14
+            },
+            {
+              "label": "存在内层函数与内层导数",
+              "source": "x\\s*(?:dx|d\\s*x)|2x\\s*dx|cos\\s*x\\s*dx",
+              "flags": "i",
+              "weight": 0.08
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "换元积分模板",
+            "steps": [
+              "选择内层函数作为 u",
+              "求 du 并替换 dx",
+              "积分后回代原变量",
+              "对结果求导验算"
+            ],
+            "pitfalls": [
+              "漏乘内层导数",
+              "定积分换元后忘记更改上下限"
+            ]
+          }
+        },
+        {
+          "id": "integration-by-parts",
+          "name": "分部积分法",
+          "discipline": "math",
+          "aliases": [
+            "分部积分法",
+            "分部积分",
+            "integration by parts",
+            "u dv"
+          ],
+          "chapter": "积分",
+          "skills": [
+            "选择 u 和 dv",
+            "降幂/循环积分",
+            "处理重复分部"
+          ],
+          "difficulty": 4,
+          "prereqs": [
+            "indefinite-integral",
+            "derivative-rules"
+          ],
+          "signals": [
+            {
+              "label": "显式提到分部积分",
+              "source": "分部积分|integration by parts",
+              "flags": "i",
+              "weight": 0.52
+            },
+            {
+              "label": "多项式乘指数或三角函数",
+              "source": "x\\s*(?:e\\^|sin|cos)|x\\^[0-9]+\\s*(?:e\\^|sin|cos)",
+              "flags": "i",
+              "weight": 0.15
+            },
+            {
+              "label": "对数或反三角函数单独出现",
+              "source": "ln\\s*\\(|arctan|arcsin",
+              "flags": "i",
+              "weight": 0.1
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "分部积分模板",
+            "steps": [
+              "按 LIATE 经验选择 u 和 dv",
+              "计算 du 与 v",
+              "套用 ∫u dv = uv - ∫v du",
+              "必要时再次分部或移项"
+            ],
+            "pitfalls": [
+              "u 和 dv 选择导致更复杂",
+              "循环积分移项时符号出错"
+            ]
+          }
+        },
+        {
+          "id": "definite-integral",
+          "name": "定积分",
+          "discipline": "math",
+          "aliases": [
+            "定积分",
+            "定积分",
+            "积分区间",
+            "牛顿莱布尼茨",
+            "definite integral"
+          ],
+          "chapter": "积分",
+          "skills": [
+            "牛顿-莱布尼茨公式",
+            "换元改上下限",
+            "奇偶性与对称性"
+          ],
+          "difficulty": 3,
+          "prereqs": [
+            "indefinite-integral"
+          ],
+          "signals": [
+            {
+              "label": "出现带上下限的积分",
+              "source": "∫\\s*(?:_|\\^)|\\\\int\\s*_|\\\\(?:int).*?_|\\\\(?:int).*?\\^",
+              "flags": "i",
+              "weight": 0.36
+            },
+            {
+              "label": "显式提到定积分",
+              "source": "定积分|积分区间|牛顿.?莱布尼茨|definite integral",
+              "flags": "i",
+              "weight": 0.32
+            },
+            {
+              "label": "上下限数字",
+              "source": "∫\\s*[_^]?\\s*\\{?[-0-9a-z]+}?\\s*\\^\\s*\\{?[-0-9a-z]+",
+              "flags": "i",
+              "weight": 0.12
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "定积分模板",
+            "steps": [
+              "确定积分区间",
+              "求原函数或换元",
+              "代入上下限计算",
+              "检查积分方向和符号"
+            ],
+            "pitfalls": [
+              "换元后仍使用旧上下限",
+              "上下限代入顺序颠倒"
+            ]
+          }
+        },
+        {
+          "id": "integral-applications",
+          "name": "定积分应用",
+          "discipline": "math",
+          "aliases": [
+            "定积分应用",
+            "面积",
+            "旋转体",
+            "弧长",
+            "变上限积分",
+            "积分应用",
+            "area between curves"
+          ],
+          "chapter": "积分应用",
+          "skills": [
+            "建立积分模型",
+            "面积与体积公式",
+            "变上限积分求导"
+          ],
+          "difficulty": 4,
+          "prereqs": [
+            "definite-integral"
+          ],
+          "signals": [
+            {
+              "label": "显式提到几何应用",
+              "source": "面积|旋转体|体积|弧长|积分应用|面积 between curves",
+              "flags": "i",
+              "weight": 0.32
+            },
+            {
+              "label": "变上限积分",
+              "source": "变上限|\\\\int_?.{0,20}f\\s*\\(t\\)\\s*dt|上限.*积分",
+              "flags": "i",
+              "weight": 0.28
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "定积分应用模板",
+            "steps": [
+              "画图并确定积分变量",
+              "写出微元或面积差",
+              "确定上下限并积分",
+              "检查单位与符号"
+            ],
+            "pitfalls": [
+              "曲线上下关系判断错误",
+              "旋转轴和半径函数写错"
+            ]
+          }
+        },
+        {
+          "id": "series",
+          "name": "级数",
+          "discipline": "math",
+          "aliases": [
+            "级数",
+            "级数",
+            "收敛",
+            "发散",
+            "幂级数",
+            "泰勒",
+            "麦克劳林",
+            "series",
+            "taylor",
+            "maclaurin"
+          ],
+          "chapter": "级数",
+          "skills": [
+            "判别法",
+            "收敛域",
+            "泰勒展开",
+            "余项估计"
+          ],
+          "difficulty": 4,
+          "prereqs": [
+            "function-limit",
+            "derivative-rules",
+            "definite-integral"
+          ],
+          "signals": [
+            {
+              "label": "显式提到级数",
+              "source": "级数|收敛|发散|幂级数|泰勒|麦克劳林|series|taylor|maclaurin",
+              "flags": "i",
+              "weight": 0.36
+            },
+            {
+              "label": "出现求和记号",
+              "source": "∑|\\\\sum|sum_|n\\s*=\\s*1",
+              "flags": "i",
+              "weight": 0.16
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "级数题模板",
+            "steps": [
+              "识别级数类型",
+              "选择判别法并验证条件",
+              "求收敛半径或展开式",
+              "检查端点和余项"
+            ],
+            "pitfalls": [
+              "只判断通项趋于 0 就认为收敛",
+              "幂级数端点不单独检查"
+            ]
+          }
+        },
+        {
+          "id": "multivariable-calculus",
+          "name": "多元微积分",
+          "discipline": "math",
+          "aliases": [
+            "多元微积分",
+            "偏导",
+            "多元函数",
+            "二重积分",
+            "梯度",
+            "全微分",
+            "partial derivative",
+            "double integral",
+            "gradient"
+          ],
+          "chapter": "多元微积分",
+          "skills": [
+            "偏导数",
+            "多元链式法则",
+            "重积分",
+            "极值判别"
+          ],
+          "difficulty": 4,
+          "prereqs": [
+            "derivative-rules",
+            "definite-integral"
+          ],
+          "signals": [
+            {
+              "label": "显式提到多元函数",
+              "source": "偏导|多元函数|二重积分|三重积分|梯度|全微分|partial derivative|double integral|gradient",
+              "flags": "i",
+              "weight": 0.42
+            },
+            {
+              "label": "出现多变量符号",
+              "source": "∂|\\\\partial|d\\^2|dxdy|dydx",
+              "flags": "i",
+              "weight": 0.2
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "多元微积分模板",
+            "steps": [
+              "确定自变量和积分区域",
+              "选择偏导、链式法则或累次积分",
+              "计算并检查边界",
+              "验证结果量纲或对称性"
+            ],
+            "pitfalls": [
+              "偏导时把其他变量当常数漏项",
+              "重积分积分次序和上下限不匹配"
+            ]
+          }
+        },
+        {
+          "id": "differential-equations",
+          "name": "微分方程",
+          "discipline": "math",
+          "aliases": [
+            "微分方程",
+            "微分方程",
+            "通解",
+            "特解",
+            "齐次方程",
+            "一阶线性",
+            "differential equation",
+            "ODE"
+          ],
+          "chapter": "微分方程",
+          "skills": [
+            "识别方程类型",
+            "分离变量",
+            "积分因子",
+            "初始条件"
+          ],
+          "difficulty": 4,
+          "prereqs": [
+            "indefinite-integral",
+            "derivative-rules"
+          ],
+          "signals": [
+            {
+              "label": "显式提到微分方程",
+              "source": "微分方程|通解|特解|初始条件|differential equation|ODE",
+              "flags": "i",
+              "weight": 0.44
+            },
+            {
+              "label": "出现导数与方程结构",
+              "source": "y['′]|dy\\s*\\/\\s*dx|y''|\\\\frac\\{dy\\}",
+              "flags": "i",
+              "weight": 0.14
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "微分方程模板",
+            "steps": [
+              "判断阶数和线性/可分离类型",
+              "选择分离变量、齐次或积分因子",
+              "求通解",
+              "代入初始条件求特解"
+            ],
+            "pitfalls": [
+              "分离变量时漏掉常数解",
+              "积分因子公式符号错误"
+            ]
+          }
+        },
+        {
+          "id": "improper-integral",
+          "name": "反常积分",
+          "discipline": "math",
+          "aliases": [
+            "反常积分",
+            "广义积分",
+            "瑕积分",
+            "无穷积分",
+            "improper integral"
+          ],
+          "chapter": "积分",
+          "skills": [
+            "判断类型（无穷限或瑕点）",
+            "极限化处理",
+            "比较判别法",
+            "p 积分结论"
+          ],
+          "difficulty": 4,
+          "prereqs": [
+            "definite-integral",
+            "function-limit"
+          ],
+          "signals": [
+            {
+              "label": "显式提到反常积分",
+              "source": "反常积分|广义积分|瑕积分|无穷积分|improper integral",
+              "flags": "i",
+              "weight": 0.5
+            },
+            {
+              "label": "无穷限或瑕点结构",
+              "source": "∫\\s*_?\\s*(?:0|1|[a-z])?\\s*\\^\\s*(?:∞|\\\\infty|正无穷)|瑕点|分母.*为零",
+              "flags": "i",
+              "weight": 0.12
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "反常积分模板",
+            "steps": [
+              "判断是无穷限还是瑕点（或两者）",
+              "拆成若干段并改写为极限",
+              "分别求原函数并取极限",
+              "判断收敛或发散"
+            ],
+            "pitfalls": [
+              "把瑕积分当普通定积分直接代入",
+              "多个瑕点或混合类型未分段处理"
+            ]
+          }
+        },
+        {
+          "id": "vector-algebra",
+          "name": "向量代数与空间解析几何",
+          "discipline": "math",
+          "aliases": [
+            "向量代数与空间解析几何",
+            "向量",
+            "点积",
+            "叉积",
+            "平面方程",
+            "直线方程",
+            "vector",
+            "dot product",
+            "cross product"
+          ],
+          "chapter": "空间解析几何",
+          "skills": [
+            "向量点积与叉积",
+            "平面法向量",
+            "直线方向向量",
+            "距离与夹角公式"
+          ],
+          "difficulty": 2,
+          "prereqs": [],
+          "signals": [
+            {
+              "label": "显式提到向量或空间几何",
+              "source": "向量|点积|叉积|平面方程|直线方程|空间解析几何|dot product|cross product",
+              "flags": "i",
+              "weight": 0.4
+            },
+            {
+              "label": "出现向量坐标记号",
+              "source": "\\\\vec\\{|\\\\mathbf\\{|\\\\overrightarrow|a\\s*=\\s*\\([^)]*,[^)]*,[^)]*\\)",
+              "flags": "i",
+              "weight": 0.16
+            }
+          ],
+          "avoid": [
+            {
+              "label": "线性代数语境",
+              "source": "线性相关|线性无关|特征值|矩阵|行列式|齐次",
+              "flags": "i",
+              "penalty": 0.2
+            }
+          ],
+          "template": {
+            "name": "空间几何模板",
+            "steps": [
+              "确定已知向量和点",
+              "选择点积、叉积或混合积",
+              "写出平面或直线方程",
+              "代入距离、夹角公式"
+            ],
+            "pitfalls": [
+              "点积与叉积用途混淆",
+              "平面法向量和直线方向向量写反"
+            ]
+          }
+        },
+        {
+          "id": "conditional-extrema",
+          "name": "条件极值与拉格朗日乘数法",
+          "discipline": "math",
+          "aliases": [
+            "条件极值与拉格朗日乘数法",
+            "条件极值",
+            "拉格朗日乘数",
+            "拉格朗日乘子",
+            "constrained optimization",
+            "lagrange multiplier"
+          ],
+          "chapter": "多元微积分",
+          "skills": [
+            "构造拉格朗日函数",
+            "求驻点",
+            "边界与端点比较"
+          ],
+          "difficulty": 4,
+          "prereqs": [
+            "multivariable-calculus"
+          ],
+          "signals": [
+            {
+              "label": "显式提到条件极值或乘数法",
+              "source": "条件极值|拉格朗日乘数|拉格朗日乘子|lagrange multiplier|constrained",
+              "flags": "i",
+              "weight": 0.5
+            },
+            {
+              "label": "约束条件结构",
+              "source": "约束|在.*条件下|满足.*=|s\\.t\\.|subject to",
+              "flags": "i",
+              "weight": 0.1
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "条件极值模板",
+            "steps": [
+              "写出目标函数与约束条件",
+              "构造 L = f + λg",
+              "解偏导方程组求驻点",
+              "比较驻点与边界"
+            ],
+            "pitfalls": [
+              "忘记检查边界",
+              "把无约束极值点直接当条件极值点"
+            ]
+          }
+        },
+        {
+          "id": "curve-integral",
+          "name": "曲线积分与格林公式",
+          "discipline": "math",
+          "aliases": [
+            "曲线积分与格林公式",
+            "曲线积分",
+            "第一类曲线积分",
+            "第二类曲线积分",
+            "格林公式",
+            "对弧长",
+            "对坐标",
+            "line integral",
+            "green's theorem"
+          ],
+          "chapter": "曲线积分与曲面积分",
+          "skills": [
+            "参数化曲线",
+            "两类曲线积分转化",
+            "格林公式",
+            "路径无关条件"
+          ],
+          "difficulty": 4,
+          "prereqs": [
+            "multivariable-calculus",
+            "definite-integral"
+          ],
+          "signals": [
+            {
+              "label": "显式提到曲线积分或格林",
+              "source": "曲线积分|格林公式|对弧长|对坐标|line integral|green.?s theorem",
+              "flags": "i",
+              "weight": 0.5
+            },
+            {
+              "label": "出现环路或闭合曲线",
+              "source": "∮|闭合|封闭曲线|沿.*曲线|\\\\oint",
+              "flags": "i",
+              "weight": 0.14
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "曲线积分模板",
+            "steps": [
+              "写出曲线参数方程",
+              "把积分元换成参数",
+              "必要时用格林公式转二重积分",
+              "检查路径是否闭合"
+            ],
+            "pitfalls": [
+              "对弧长与对坐标混淆",
+              "格林公式方向与区域边界方向不一致"
+            ]
+          }
+        },
+        {
+          "id": "surface-integral",
+          "name": "曲面积分与高斯公式",
+          "discipline": "math",
+          "aliases": [
+            "曲面积分与高斯公式",
+            "曲面积分",
+            "第一类曲面积分",
+            "第二类曲面积分",
+            "高斯公式",
+            "通量",
+            "surface integral",
+            "divergence theorem"
+          ],
+          "chapter": "曲线积分与曲面积分",
+          "skills": [
+            "曲面参数化",
+            "两类曲面积分转化",
+            "高斯公式",
+            "通量计算"
+          ],
+          "difficulty": 5,
+          "prereqs": [
+            "multivariable-calculus",
+            "curve-integral"
+          ],
+          "signals": [
+            {
+              "label": "显式提到曲面积分或高斯",
+              "source": "曲面积分|高斯公式|通量|surface integral|gauss|divergence",
+              "flags": "i",
+              "weight": 0.5
+            },
+            {
+              "label": "出现面积分元",
+              "source": "dS|dxdy|dydz|dzdx",
+              "flags": "i",
+              "weight": 0.12
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "曲面积分模板",
+            "steps": [
+              "确定曲面方程与投影",
+              "把面积分元投影到坐标面",
+              "必要时用高斯公式转三重积分",
+              "注意侧向与符号"
+            ],
+            "pitfalls": [
+              "侧向判断错误导致符号相反",
+              "高斯公式要求闭曲面，开口需补面"
+            ]
+          }
+        },
+        {
+          "id": "fourier-series",
+          "name": "傅里叶级数",
+          "discipline": "math",
+          "aliases": [
+            "傅里叶级数",
+            "傅里叶级数",
+            "傅里叶展开",
+            "傅里叶系数",
+            "fourier series"
+          ],
+          "chapter": "级数",
+          "skills": [
+            "周期延拓",
+            "傅里叶系数公式",
+            "奇偶函数简化",
+            "收敛定理"
+          ],
+          "difficulty": 4,
+          "prereqs": [
+            "series"
+          ],
+          "signals": [
+            {
+              "label": "显式提到傅里叶",
+              "source": "傅里叶|傅立叶|fourier",
+              "flags": "i",
+              "weight": 0.55
+            },
+            {
+              "label": "出现周期函数展开",
+              "source": "周期.*展开|展开.*傅里叶|cos\\s*nx|sin\\s*nx",
+              "flags": "i",
+              "weight": 0.14
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "傅里叶级数模板",
+            "steps": [
+              "确认周期与区间",
+              "写出 a0、an、bn 积分式",
+              "利用奇偶性化简",
+              "写出级数并检查间断点收敛值"
+            ],
+            "pitfalls": [
+              "奇偶函数系数化简错误",
+              "间断点处收敛值写成函数值"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "linear-algebra",
+      "name": "线性代数",
+      "aliases": [
+        "线性代数",
+        "线代",
+        "linear algebra",
+        "matrix algebra"
+      ],
+      "concepts": [
+        {
+          "id": "matrix-operations",
+          "name": "矩阵运算",
+          "discipline": "linear-algebra",
+          "aliases": [
+            "矩阵运算",
+            "矩阵",
+            "矩阵加法",
+            "矩阵乘法",
+            "转置",
+            "matrix",
+            "matrix multiplication",
+            "transpose"
+          ],
+          "chapter": "矩阵",
+          "skills": [
+            "矩阵乘法",
+            "转置性质",
+            "分块矩阵"
+          ],
+          "difficulty": 2,
+          "prereqs": [],
+          "signals": [
+            {
+              "label": "显式提到矩阵",
+              "source": "矩阵|matrix|transpose|转置",
+              "flags": "i",
+              "weight": 0.3
+            },
+            {
+              "label": "出现矩阵记号",
+              "source": "A\\^T|A\\^\\{T\\}|\\[\\[|\\\\begin\\{bmatrix\\}|\\\\begin\\{pmatrix\\}",
+              "flags": "i",
+              "weight": 0.16
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "矩阵运算模板",
+            "steps": [
+              "检查矩阵维度",
+              "按运算法则计算",
+              "用转置或乘法性质验算"
+            ],
+            "pitfalls": [
+              "矩阵乘法交换次序错误",
+              "维度不匹配仍直接相乘"
+            ]
+          }
+        },
+        {
+          "id": "matrix-determinant",
+          "name": "行列式",
+          "discipline": "linear-algebra",
+          "aliases": [
+            "行列式",
+            "行列式",
+            "det",
+            "determinant",
+            "余子式",
+            "代数余子式"
+          ],
+          "chapter": "行列式",
+          "skills": [
+            "行列式展开",
+            "初等变换",
+            "特殊行列式"
+          ],
+          "difficulty": 3,
+          "prereqs": [
+            "matrix-operations"
+          ],
+          "signals": [
+            {
+              "label": "显式提到行列式",
+              "source": "行列式|determinant|余子式|代数余子式",
+              "flags": "i",
+              "weight": 0.38
+            },
+            {
+              "label": "出现 det 记号",
+              "source": "\\bdet\\s*\\(|\\\\det|det\\s*[A-Z]",
+              "flags": "i",
+              "weight": 0.28
+            },
+            {
+              "label": "竖线矩阵结构",
+              "source": "\\|[^|]{2,40}\\|",
+              "flags": "i",
+              "weight": 0.08
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "行列式模板",
+            "steps": [
+              "观察特殊结构",
+              "选择展开或初等变换",
+              "记录每次变换对行列式的影响",
+              "化简并计算"
+            ],
+            "pitfalls": [
+              "行交换后忘记变号",
+              "倍加变换与倍乘变换混淆"
+            ]
+          }
+        },
+        {
+          "id": "inverse-matrix",
+          "name": "逆矩阵",
+          "discipline": "linear-algebra",
+          "aliases": [
+            "逆矩阵",
+            "逆矩阵",
+            "可逆矩阵",
+            "伴随矩阵",
+            "inverse matrix",
+            "invertible"
+          ],
+          "chapter": "矩阵",
+          "skills": [
+            "初等行变换",
+            "伴随矩阵",
+            "逆矩阵判定"
+          ],
+          "difficulty": 3,
+          "prereqs": [
+            "matrix-determinant",
+            "matrix-operations"
+          ],
+          "signals": [
+            {
+              "label": "显式提到逆矩阵",
+              "source": "逆矩阵|可逆|伴随矩阵|inverse matrix|invertible",
+              "flags": "i",
+              "weight": 0.42
+            },
+            {
+              "label": "出现 A 的负一次方",
+              "source": "A\\s*\\^\\s*\\{?\\s*-1|A\\^-1",
+              "flags": "i",
+              "weight": 0.24
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "逆矩阵模板",
+            "steps": [
+              "先判断行列式是否非零",
+              "选择伴随矩阵或 [A|I] 行变换",
+              "计算候选逆矩阵",
+              "用 AA⁻¹=I 验算"
+            ],
+            "pitfalls": [
+              "行列式为零仍求逆",
+              "伴随矩阵转置位置写错"
+            ]
+          }
+        },
+        {
+          "id": "matrix-rank",
+          "name": "矩阵的秩",
+          "discipline": "linear-algebra",
+          "aliases": [
+            "矩阵的秩",
+            "矩阵的秩",
+            "秩",
+            "rank",
+            "行阶梯形",
+            "rref"
+          ],
+          "chapter": "矩阵",
+          "skills": [
+            "初等行变换",
+            "行阶梯形",
+            "秩与解空间"
+          ],
+          "difficulty": 3,
+          "prereqs": [
+            "matrix-operations"
+          ],
+          "signals": [
+            {
+              "label": "显式提到秩",
+              "source": "矩阵的秩|求秩|\\brank\\b|rref|行阶梯形|row echelon",
+              "flags": "i",
+              "weight": 0.4
+            },
+            {
+              "label": "出现 rank 记号",
+              "source": "\\\\operatorname\\{rank\\}|rank\\s*\\(",
+              "flags": "i",
+              "weight": 0.18
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "秩计算模板",
+            "steps": [
+              "化为行阶梯形",
+              "数非零行",
+              "判断线性无关列或解空间维数"
+            ],
+            "pitfalls": [
+              "忽略行变换后零行",
+              "把行列式非零直接等同所有子矩阵可逆"
+            ]
+          }
+        },
+        {
+          "id": "linear-equations",
+          "name": "线性方程组",
+          "discipline": "linear-algebra",
+          "aliases": [
+            "线性方程组",
+            "线性方程组",
+            "齐次",
+            "非齐次",
+            "增广矩阵",
+            "基础解系",
+            "linear equations",
+            "高斯消元",
+            "gaussian"
+          ],
+          "chapter": "线性方程组",
+          "skills": [
+            "高斯消元",
+            "秩判定",
+            "基础解系",
+            "解的结构"
+          ],
+          "difficulty": 3,
+          "prereqs": [
+            "matrix-rank"
+          ],
+          "signals": [
+            {
+              "label": "显式提到线性方程组",
+              "source": "线性方程组|齐次|非齐次|增广矩阵|基础解系|linear equations|gaussian|gauss",
+              "flags": "i",
+              "weight": 0.4
+            },
+            {
+              "label": "出现方程组结构",
+              "source": "\\bAx\\s*=\\s*b|\\\\begin\\{cases\\}|\\\\begin\\{aligned\\}",
+              "flags": "i",
+              "weight": 0.16
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "线性方程组模板",
+            "steps": [
+              "写出增广矩阵",
+              "行变换化为阶梯形",
+              "比较系数矩阵和增广矩阵的秩",
+              "求基础解系并写通解"
+            ],
+            "pitfalls": [
+              "只比较方程个数与未知数个数",
+              "非齐次方程通解漏掉特解"
+            ]
+          }
+        },
+        {
+          "id": "vector-spaces",
+          "name": "向量空间与线性相关",
+          "discipline": "linear-algebra",
+          "aliases": [
+            "向量空间与线性相关",
+            "向量",
+            "线性相关",
+            "线性无关",
+            "向量空间",
+            "基",
+            "维数",
+            "极大无关组",
+            "vector space",
+            "linear independence"
+          ],
+          "chapter": "向量",
+          "skills": [
+            "线性组合",
+            "秩",
+            "基变换",
+            "极大无关组"
+          ],
+          "difficulty": 3,
+          "prereqs": [
+            "matrix-rank"
+          ],
+          "signals": [
+            {
+              "label": "显式提到向量相关性",
+              "source": "线性相关|线性无关|极大无关组|向量空间|基变换|linear independence|vector space",
+              "flags": "i",
+              "weight": 0.42
+            },
+            {
+              "label": "出现向量组",
+              "source": "向量组|向量空间|基底|维数|span\\s*\\(",
+              "flags": "i",
+              "weight": 0.16
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "向量组模板",
+            "steps": [
+              "把向量组写成矩阵列",
+              "求秩",
+              "判断线性相关性",
+              "选择极大无关组并表示其余向量"
+            ],
+            "pitfalls": [
+              "把向量个数当维数",
+              "只判断两两不成比例就认为整体线性无关"
+            ]
+          }
+        },
+        {
+          "id": "eigenvalues",
+          "name": "特征值与特征向量",
+          "discipline": "linear-algebra",
+          "aliases": [
+            "特征值与特征向量",
+            "特征值",
+            "特征向量",
+            "对角化",
+            "相似矩阵",
+            "eigenvalue",
+            "eigenvector",
+            "diagonalization"
+          ],
+          "chapter": "特征值",
+          "skills": [
+            "特征方程",
+            "相似对角化",
+            "特征值性质"
+          ],
+          "difficulty": 4,
+          "prereqs": [
+            "matrix-determinant",
+            "linear-equations"
+          ],
+          "signals": [
+            {
+              "label": "显式提到特征值",
+              "source": "特征值|特征向量|对角化|相似矩阵|eigenvalue|eigenvector|diagonalization",
+              "flags": "i",
+              "weight": 0.46
+            },
+            {
+              "label": "出现特征方程结构",
+              "source": "det\\s*\\(\\s*A\\s*-\\s*λI|det\\s*\\(\\s*A\\s*-\\s*\\\\lambda|\\\\lambda\\s*I\\s*-\\s*A",
+              "flags": "i",
+              "weight": 0.24
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "特征值模板",
+            "steps": [
+              "解特征方程 |λI-A|=0",
+              "对每个特征值求特征空间",
+              "判断是否可对角化",
+              "构造 P 和 Λ"
+            ],
+            "pitfalls": [
+              "特征向量只求一个而忽略重根",
+              "可对角化条件判断不完整"
+            ]
+          }
+        },
+        {
+          "id": "quadratic-forms",
+          "name": "二次型",
+          "discipline": "linear-algebra",
+          "aliases": [
+            "二次型",
+            "二次型",
+            "正定",
+            "负定",
+            "惯性指数",
+            "合同变换",
+            "quadratic form",
+            "positive definite"
+          ],
+          "chapter": "二次型",
+          "skills": [
+            "写成对称矩阵",
+            "配方法",
+            "正定性判别",
+            "合同标准形"
+          ],
+          "difficulty": 4,
+          "prereqs": [
+            "eigenvalues"
+          ],
+          "signals": [
+            {
+              "label": "显式提到二次型",
+              "source": "二次型|正定|负定|惯性指数|合同变换|quadratic form|positive definite",
+              "flags": "i",
+              "weight": 0.46
+            },
+            {
+              "label": "出现二次齐次式",
+              "source": "x_?1\\^?2|x\\^2\\s*\\+\\s*y\\^2|y_?2\\^?2",
+              "flags": "i",
+              "weight": 0.08
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "二次型模板",
+            "steps": [
+              "写出对称矩阵",
+              "用配方法或特征值法化简",
+              "判断正定性",
+              "写出标准形与变换"
+            ],
+            "pitfalls": [
+              "对称矩阵交叉项系数漏除以 2",
+              "只凭对角线元素判断正定"
+            ]
+          }
+        },
+        {
+          "id": "orthogonality",
+          "name": "正交与正交变换",
+          "discipline": "linear-algebra",
+          "aliases": [
+            "正交与正交变换",
+            "正交",
+            "内积",
+            "施密特正交化",
+            "正交矩阵",
+            "orthogonal",
+            "gram schmidt"
+          ],
+          "chapter": "欧氏空间",
+          "skills": [
+            "内积计算",
+            "施密特正交化",
+            "正交投影"
+          ],
+          "difficulty": 4,
+          "prereqs": [
+            "vector-spaces"
+          ],
+          "signals": [
+            {
+              "label": "显式提到正交",
+              "source": "正交|内积|施密特|orthogonal|inner product|gram.?schmidt",
+              "flags": "i",
+              "weight": 0.44
+            },
+            {
+              "label": "出现投影结构",
+              "source": "投影|projection|正交基",
+              "flags": "i",
+              "weight": 0.1
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "正交化模板",
+            "steps": [
+              "计算内积和范数",
+              "按施密特公式逐项减投影",
+              "单位化",
+              "验证两两正交"
+            ],
+            "pitfalls": [
+              "忘记减去全部已有方向投影",
+              "单位化时分母写错"
+            ]
+          }
+        },
+        {
+          "id": "cramer-rule",
+          "name": "克拉默法则",
+          "discipline": "linear-algebra",
+          "aliases": [
+            "克拉默法则",
+            "克莱姆法则",
+            "cramer's rule"
+          ],
+          "chapter": "行列式",
+          "skills": [
+            "系数行列式判断",
+            "替换列求行列式",
+            "唯一解条件"
+          ],
+          "difficulty": 2,
+          "prereqs": [
+            "matrix-determinant"
+          ],
+          "signals": [
+            {
+              "label": "显式提到克拉默",
+              "source": "克拉默|克莱姆|cramer",
+              "flags": "i",
+              "weight": 0.55
+            },
+            {
+              "label": "行列式与线性方程组结合",
+              "source": "系数行列式|唯一解.*行列式|行列式.*解",
+              "flags": "i",
+              "weight": 0.12
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "克拉默法则模板",
+            "steps": [
+              "判断系数矩阵是否方阵且行列式非零",
+              "依次替换第 j 列为常数项",
+              "计算各行列式",
+              "写出唯一解"
+            ],
+            "pitfalls": [
+              "方程个数与未知数不等时误用",
+              "分母行列式为零时仍套公式"
+            ]
+          }
+        },
+        {
+          "id": "block-matrix",
+          "name": "分块矩阵",
+          "discipline": "linear-algebra",
+          "aliases": [
+            "分块矩阵",
+            "分块乘法",
+            "block matrix"
+          ],
+          "chapter": "矩阵",
+          "skills": [
+            "分块方法",
+            "分块乘法",
+            "分块行列式"
+          ],
+          "difficulty": 3,
+          "prereqs": [
+            "matrix-operations"
+          ],
+          "signals": [
+            {
+              "label": "显式提到分块矩阵",
+              "source": "分块矩阵|分块乘法|block matrix",
+              "flags": "i",
+              "weight": 0.5
+            },
+            {
+              "label": "分块结构记号",
+              "source": "\\\\begin\\{(?:array|matrix|bmatrix|pmatrix)\\}",
+              "flags": "i",
+              "weight": 0.12
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "分块矩阵模板",
+            "steps": [
+              "按行和列合理分块",
+              "保证块可乘",
+              "按分块运算法则计算",
+              "必要时用分块行列式公式"
+            ],
+            "pitfalls": [
+              "分块尺寸不匹配仍相乘",
+              "分块行列式公式条件不满足"
+            ]
+          }
+        },
+        {
+          "id": "linear-transformation",
+          "name": "线性变换",
+          "discipline": "linear-algebra",
+          "aliases": [
+            "线性变换",
+            "变换矩阵",
+            "像与原像",
+            "linear transformation"
+          ],
+          "chapter": "线性空间",
+          "skills": [
+            "基下矩阵表示",
+            "核与像",
+            "变换复合"
+          ],
+          "difficulty": 4,
+          "prereqs": [
+            "vector-spaces"
+          ],
+          "signals": [
+            {
+              "label": "显式提到线性变换",
+              "source": "线性变换|变换矩阵|像与原像|linear transformation",
+              "flags": "i",
+              "weight": 0.5
+            },
+            {
+              "label": "出现 T(x) 或 σ 记号",
+              "source": "T\\s*\\(|\\\\sigma\\s*\\(|ker\\s*\\(|im\\s*\\(",
+              "flags": "i",
+              "weight": 0.14
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "线性变换模板",
+            "steps": [
+              "确定基",
+              "求基向量的像",
+              "写出变换矩阵",
+              "求核、像或验证性质"
+            ],
+            "pitfalls": [
+              "变换矩阵与基对应关系写反",
+              "核与像的维数关系记错"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "probability",
+      "name": "概率统计",
+      "aliases": [
+        "概率论",
+        "概率统计",
+        "概率",
+        "统计学",
+        "probability",
+        "statistics",
+        "probability theory"
+      ],
+      "concepts": [
+        {
+          "id": "combinatorics",
+          "name": "排列组合与古典概型",
+          "discipline": "probability",
+          "aliases": [
+            "排列组合与古典概型",
+            "排列",
+            "组合",
+            "古典概型",
+            "计数",
+            "permutation",
+            "combination"
+          ],
+          "chapter": "随机事件与概率",
+          "skills": [
+            "分类加法",
+            "分步乘法",
+            "排列组合",
+            "避免重复计数"
+          ],
+          "difficulty": 2,
+          "prereqs": [],
+          "signals": [
+            {
+              "label": "显式提到排列组合",
+              "source": "排列|组合|古典概型|计数原理|permutation|combination",
+              "flags": "i",
+              "weight": 0.42
+            },
+            {
+              "label": "出现选人或抽球计数",
+              "source": "任取|抽出|选出|排队|至少.*个|恰有.*个",
+              "flags": "i",
+              "weight": 0.1
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "计数题模板",
+            "steps": [
+              "判断是否讲顺序",
+              "划分互斥情况",
+              "分别计数后相加",
+              "用总数或小规模枚举检查"
+            ],
+            "pitfalls": [
+              "排序与组合混用",
+              "重复计算同一种方案"
+            ]
+          }
+        },
+        {
+          "id": "bayes",
+          "name": "条件概率与贝叶斯公式",
+          "discipline": "probability",
+          "aliases": [
+            "条件概率与贝叶斯公式",
+            "条件概率",
+            "贝叶斯",
+            "全概率",
+            "乘法公式",
+            "conditional probability",
+            "bayes",
+            "bayesian"
+          ],
+          "chapter": "条件概率",
+          "skills": [
+            "乘法公式",
+            "全概率公式",
+            "贝叶斯公式",
+            "画树状图"
+          ],
+          "difficulty": 3,
+          "prereqs": [
+            "combinatorics"
+          ],
+          "signals": [
+            {
+              "label": "显式提到条件概率或贝叶斯",
+              "source": "条件概率|贝叶斯|全概率|乘法公式|conditional probability|bayes|bayesian",
+              "flags": "i",
+              "weight": 0.46
+            },
+            {
+              "label": "出现条件概率记号",
+              "source": "P\\s*\\([^)]*\\|[^)]*\\)|\\\\Pr|P\\s*\\(\\s*[AB]\\s*\\|",
+              "flags": "i",
+              "weight": 0.2
+            },
+            {
+              "label": "出现已知结果反推原因",
+              "source": "已知.*求|在.*条件下|患病|检测|次品",
+              "flags": "i",
+              "weight": 0.1
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "贝叶斯模板",
+            "steps": [
+              "定义完备事件组",
+              "写出先验概率和条件概率",
+              "用全概率公式求分母",
+              "套用贝叶斯公式并检查分母非零"
+            ],
+            "pitfalls": [
+              "把 P(A|B) 与 P(B|A) 混淆",
+              "全概率事件组遗漏情况"
+            ]
+          }
+        },
+        {
+          "id": "random-variables",
+          "name": "随机变量与分布",
+          "discipline": "probability",
+          "aliases": [
+            "随机变量与分布",
+            "随机变量",
+            "概率分布",
+            "分布函数",
+            "密度函数",
+            "分布律",
+            "random variable",
+            "distribution"
+          ],
+          "chapter": "随机变量",
+          "skills": [
+            "分布律",
+            "分布函数",
+            "密度函数",
+            "离散与连续转换"
+          ],
+          "difficulty": 3,
+          "prereqs": [
+            "bayes"
+          ],
+          "signals": [
+            {
+              "label": "显式提到随机变量",
+              "source": "随机变量|概率分布|分布函数|密度函数|分布律|random variable|distribution function",
+              "flags": "i",
+              "weight": 0.42
+            },
+            {
+              "label": "出现分布记号",
+              "source": "F\\s*\\(x\\)\\s*=|f\\s*\\(x\\)\\s*=|P\\s*\\(\\s*X\\s*=",
+              "flags": "i",
+              "weight": 0.16
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "随机变量模板",
+            "steps": [
+              "判断离散或连续",
+              "写出分布律/密度函数",
+              "利用归一化条件求参数",
+              "按区间求分布函数"
+            ],
+            "pitfalls": [
+              "连续型随机变量单点概率不为零",
+              "分布函数分段端点处理错误"
+            ]
+          }
+        },
+        {
+          "id": "common-distributions",
+          "name": "常见分布",
+          "discipline": "probability",
+          "aliases": [
+            "常见分布",
+            "二项分布",
+            "泊松分布",
+            "正态分布",
+            "均匀分布",
+            "指数分布",
+            "binomial",
+            "poisson",
+            "normal distribution",
+            "exponential"
+          ],
+          "chapter": "随机变量",
+          "skills": [
+            "识别分布",
+            "参数含义",
+            "标准化",
+            "查表或计算"
+          ],
+          "difficulty": 3,
+          "prereqs": [
+            "random-variables"
+          ],
+          "signals": [
+            {
+              "label": "显式提到常见分布",
+              "source": "二项分布|泊松分布|正态分布|均匀分布|指数分布|binomial|poisson|normal distribution|exponential distribution",
+              "flags": "i",
+              "weight": 0.5
+            },
+            {
+              "label": "出现分布记号",
+              "source": "B\\s*\\([^)]*\\)|P\\s*\\([^)]*\\)|N\\s*\\([^)]*\\)|U\\s*\\([^)]*\\)|Exp\\s*\\([^)]*\\)|λ|\\\\lambda|μ|\\\\mu|σ\\^?2|\\\\sigma",
+              "flags": "i",
+              "weight": 0.12
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "常见分布模板",
+            "steps": [
+              "根据场景判断分布族",
+              "写出参数并检查单位",
+              "使用分布公式或标准化",
+              "检查概率和参数范围"
+            ],
+            "pitfalls": [
+              "正态分布忘记标准化",
+              "二项分布漏掉组合系数"
+            ]
+          }
+        },
+        {
+          "id": "multivariate-distributions",
+          "name": "多维随机变量",
+          "discipline": "probability",
+          "aliases": [
+            "多维随机变量",
+            "二维随机变量",
+            "联合分布",
+            "边缘分布",
+            "独立性",
+            "协方差",
+            "joint distribution",
+            "marginal distribution"
+          ],
+          "chapter": "多维随机变量",
+          "skills": [
+            "联合分布",
+            "边缘分布",
+            "独立性判断",
+            "卷积公式"
+          ],
+          "difficulty": 4,
+          "prereqs": [
+            "random-variables"
+          ],
+          "signals": [
+            {
+              "label": "显式提到多维随机变量",
+              "source": "二维随机变量|联合分布|边缘分布|相互独立|joint distribution|marginal distribution",
+              "flags": "i",
+              "weight": 0.46
+            },
+            {
+              "label": "出现联合密度记号",
+              "source": "f\\s*\\(\\s*x\\s*,\\s*y\\s*\\)|f_?\\{?XY|P\\s*\\(\\s*X\\s*,\\s*Y",
+              "flags": "i",
+              "weight": 0.16
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "多维分布模板",
+            "steps": [
+              "确定联合分布区域",
+              "积分求边缘分布",
+              "判断联合分布能否分解",
+              "计算协方差或条件分布"
+            ],
+            "pitfalls": [
+              "积分区域画错",
+              "把不相关直接当独立"
+            ]
+          }
+        },
+        {
+          "id": "expectation-variance",
+          "name": "期望与方差",
+          "discipline": "probability",
+          "aliases": [
+            "期望与方差",
+            "期望",
+            "数学期望",
+            "方差",
+            "标准差",
+            "协方差",
+            "expectation",
+            "expected value",
+            "variance",
+            "covariance"
+          ],
+          "chapter": "数字特征",
+          "skills": [
+            "定义计算",
+            "性质公式",
+            "方差公式",
+            "协方差与相关系数"
+          ],
+          "difficulty": 3,
+          "prereqs": [
+            "random-variables"
+          ],
+          "signals": [
+            {
+              "label": "显式提到数字特征",
+              "source": "期望|数学期望|方差|标准差|协方差|相关系数|expectation|expected value|variance|covariance|correlation",
+              "flags": "i",
+              "weight": 0.44
+            },
+            {
+              "label": "出现期望方差记号",
+              "source": "E\\s*\\(|\\\\mathbb\\{E\\}|D\\s*\\(|Var\\s*\\(|Cov\\s*\\(|\\\\operatorname\\{Var\\}",
+              "flags": "i",
+              "weight": 0.18
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "数字特征模板",
+            "steps": [
+              "写出随机变量分布",
+              "套用定义或性质",
+              "必要时用 E(X²)-[E(X)]²",
+              "检查方差非负和单位"
+            ],
+            "pitfalls": [
+              "把 E(XY)=E(X)E(Y) 无条件使用",
+              "方差公式漏减均值平方"
+            ]
+          }
+        },
+        {
+          "id": "law-of-large-numbers",
+          "name": "大数定律与中心极限定理",
+          "discipline": "probability",
+          "aliases": [
+            "大数定律与中心极限定理",
+            "大数定律",
+            "中心极限定理",
+            "依概率收敛",
+            "正态近似",
+            "law of large numbers",
+            "central limit theorem",
+            "CLT"
+          ],
+          "chapter": "极限定理",
+          "skills": [
+            "标准化",
+            "正态近似",
+            "连续性修正"
+          ],
+          "difficulty": 4,
+          "prereqs": [
+            "expectation-variance",
+            "common-distributions"
+          ],
+          "signals": [
+            {
+              "label": "显式提到极限定理",
+              "source": "大数定律|中心极限定理|正态近似|law of large numbers|central limit theorem|\\bCLT\\b",
+              "flags": "i",
+              "weight": 0.52
+            },
+            {
+              "label": "出现样本和标准化",
+              "source": "\\\\bar\\{X\\}|样本均值|标准化|Z\\s*=\\s*\\\\frac",
+              "flags": "i",
+              "weight": 0.14
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "极限定理模板",
+            "steps": [
+              "确认独立同分布条件",
+              "求均值和方差",
+              "标准化或应用正态近似",
+              "离散情形考虑连续性修正"
+            ],
+            "pitfalls": [
+              "样本容量小仍强行正态近似",
+              "中心极限定理与切比雪夫不等式混用"
+            ]
+          }
+        },
+        {
+          "id": "parameter-estimation",
+          "name": "参数估计",
+          "discipline": "probability",
+          "aliases": [
+            "参数估计",
+            "点估计",
+            "矩估计",
+            "最大似然估计",
+            "估计量",
+            "无偏性",
+            "parameter estimation",
+            "maximum likelihood"
+          ],
+          "chapter": "统计推断",
+          "skills": [
+            "矩估计",
+            "最大似然估计",
+            "无偏性判断"
+          ],
+          "difficulty": 4,
+          "prereqs": [
+            "expectation-variance"
+          ],
+          "signals": [
+            {
+              "label": "显式提到参数估计",
+              "source": "点估计|矩估计|最大似然|估计量|无偏性|parameter estimation|maximum likelihood|MLE",
+              "flags": "i",
+              "weight": 0.5
+            },
+            {
+              "label": "出现样本估计结构",
+              "source": "\\\\hat\\{?\\\\theta|\\\\hat\\{?\\\\mu|样本.*估计|likelihood",
+              "flags": "i",
+              "weight": 0.14
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "参数估计模板",
+            "steps": [
+              "写出总体分布和样本",
+              "构造矩方程或似然函数",
+              "求解估计量",
+              "检查无偏性或方差"
+            ],
+            "pitfalls": [
+              "似然函数取对数后漏掉常数以外项",
+              "估计量和估计值混淆"
+            ]
+          }
+        },
+        {
+          "id": "hypothesis-testing",
+          "name": "假设检验",
+          "discipline": "probability",
+          "aliases": [
+            "假设检验",
+            "假设检验",
+            "置信区间",
+            "显著性水平",
+            "p 值",
+            "原假设",
+            "hypothesis testing",
+            "confidence interval",
+            "p value"
+          ],
+          "chapter": "统计推断",
+          "skills": [
+            "原假设",
+            "检验统计量",
+            "p 值",
+            "拒绝域"
+          ],
+          "difficulty": 4,
+          "prereqs": [
+            "parameter-estimation",
+            "common-distributions"
+          ],
+          "signals": [
+            {
+              "label": "显式提到假设检验",
+              "source": "假设检验|置信区间|显著性|p\\s*值|原假设|hypothesis testing|confidence interval|p.?value",
+              "flags": "i",
+              "weight": 0.5
+            },
+            {
+              "label": "出现显著性水平",
+              "source": "α\\s*=|\\\\alpha\\s*=|拒绝域|双侧|单侧",
+              "flags": "i",
+              "weight": 0.14
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "假设检验模板",
+            "steps": [
+              "写出原假设与备择假设",
+              "选择检验统计量",
+              "确定显著性水平和拒绝域",
+              "计算统计量并作结论"
+            ],
+            "pitfalls": [
+              "原假设和备择假设方向写反",
+              "把不拒绝原假设说成接受原假设"
+            ]
+          }
+        },
+        {
+          "id": "geometric-probability",
+          "name": "几何概型",
+          "discipline": "probability",
+          "aliases": [
+            "几何概型",
+            "几何概率",
+            "长度面积体积比",
+            "geometric probability"
+          ],
+          "chapter": "随机事件与概率",
+          "skills": [
+            "确定度量（长度/面积/体积）",
+            "画图确定有利区域",
+            "比值计算"
+          ],
+          "difficulty": 2,
+          "prereqs": [
+            "combinatorics"
+          ],
+          "signals": [
+            {
+              "label": "显式提到几何概型",
+              "source": "几何概型|几何概率|geometric probability",
+              "flags": "i",
+              "weight": 0.5
+            },
+            {
+              "label": "区间或区域随机取点",
+              "source": "随机.*(?:区间|区域|圆|线段)|在.*内任取|面积比|长度比",
+              "flags": "i",
+              "weight": 0.12
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "几何概型模板",
+            "steps": [
+              "确定样本空间度量",
+              "画出有利事件区域",
+              "计算两个度量之比",
+              "检查区域边界是否影响概率"
+            ],
+            "pitfalls": [
+              "选错度量（把长度当面积）",
+              "边界等概率假设不成立"
+            ]
+          }
+        },
+        {
+          "id": "function-of-random-variable",
+          "name": "随机变量函数的分布",
+          "discipline": "probability",
+          "aliases": [
+            "随机变量函数的分布",
+            "分布函数法",
+            "卷积公式",
+            "变换法",
+            "distribution of function",
+            "transformation"
+          ],
+          "chapter": "随机变量",
+          "skills": [
+            "分布函数法",
+            "密度变换公式",
+            "卷积公式",
+            "离散情形列表"
+          ],
+          "difficulty": 4,
+          "prereqs": [
+            "random-variables"
+          ],
+          "signals": [
+            {
+              "label": "显式提到变量函数的分布",
+              "source": "随机变量函数|分布函数法|卷积公式|变换法|求.*的分布|distribution of",
+              "flags": "i",
+              "weight": 0.44
+            },
+            {
+              "label": "出现 Y = g(X) 结构",
+              "source": "Y\\s*=\\s*(?:X|\\\\sqrt|X\\^|2X|\\\\ln|e\\^)",
+              "flags": "i",
+              "weight": 0.14
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "变量函数分布模板",
+            "steps": [
+              "确定 Y 的取值范围",
+              "用分布函数法求 F_Y(y)",
+              "求导得密度 f_Y(y)",
+              "离散或多对一情况分类处理"
+            ],
+            "pitfalls": [
+              "变换非单调时漏分支",
+              "求导后忘记分段定义域"
+            ]
+          }
+        },
+        {
+          "id": "sampling-distributions",
+          "name": "抽样分布",
+          "discipline": "probability",
+          "aliases": [
+            "抽样分布",
+            "样本均值分布",
+            "卡方分布",
+            "t 分布",
+            "F 分布",
+            "sampling distribution",
+            "chi-square"
+          ],
+          "chapter": "统计推断",
+          "skills": [
+            "样本均值与方差",
+            "三大分布构造",
+            "临界值查表"
+          ],
+          "difficulty": 4,
+          "prereqs": [
+            "common-distributions",
+            "expectation-variance"
+          ],
+          "signals": [
+            {
+              "label": "显式提到抽样分布",
+              "source": "抽样分布|样本均值|卡方分布|t\\s*分布|F\\s*分布|sampling distribution|chi.?square",
+              "flags": "i",
+              "weight": 0.48
+            },
+            {
+              "label": "出现三大分布记号",
+              "source": "\\\\chi\\^2|\\\\chi\\s*\\^|~\\s*t\\s*\\(|~\\s*F\\s*\\(",
+              "flags": "i",
+              "weight": 0.16
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "抽样分布模板",
+            "steps": [
+              "识别总体分布与样本",
+              "求样本均值和方差",
+              "判断服从的抽样分布",
+              "查表或计算临界值、概率"
+            ],
+            "pitfalls": [
+              "把样本方差与总体方差混淆",
+              "自由度写错"
+            ]
+          }
+        },
+        {
+          "id": "chebyshev-inequality",
+          "name": "切比雪夫不等式",
+          "discipline": "probability",
+          "aliases": [
+            "切比雪夫不等式",
+            "切贝雪夫",
+            "chebyshev inequality",
+            "chebyshev"
+          ],
+          "chapter": "极限定理",
+          "skills": [
+            "不等式形式",
+            "估计概率上界",
+            "与期望方差结合"
+          ],
+          "difficulty": 3,
+          "prereqs": [
+            "expectation-variance"
+          ],
+          "signals": [
+            {
+              "label": "显式提到切比雪夫",
+              "source": "切比雪夫|切贝雪夫|chebyshev",
+              "flags": "i",
+              "weight": 0.55
+            },
+            {
+              "label": "估计概率上界",
+              "source": "P\\s*\\(\\s*\\|[^|]*\\|.*≥|概率.*至少|不超过",
+              "flags": "i",
+              "weight": 0.1
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "切比雪夫模板",
+            "steps": [
+              "求期望与方差",
+              "套用 P(|X-μ|≥ε) ≤ σ²/ε²",
+              "按题意估计概率",
+              "检查 ε 是否为正"
+            ],
+            "pitfalls": [
+              "方差漏开根号",
+              "不等号方向写反"
+            ]
+          }
+        },
+        {
+          "id": "linear-regression",
+          "name": "一元线性回归",
+          "discipline": "probability",
+          "aliases": [
+            "一元线性回归",
+            "回归方程",
+            "最小二乘",
+            "回归系数",
+            "linear regression",
+            "least squares"
+          ],
+          "chapter": "统计推断",
+          "skills": [
+            "最小二乘估计",
+            "回归系数公式",
+            "相关系数",
+            "拟合优度"
+          ],
+          "difficulty": 3,
+          "prereqs": [
+            "parameter-estimation",
+            "expectation-variance"
+          ],
+          "signals": [
+            {
+              "label": "显式提到回归",
+              "source": "线性回归|回归方程|最小二乘|回归系数|linear regression|least squares",
+              "flags": "i",
+              "weight": 0.5
+            },
+            {
+              "label": "样本点与拟合结构",
+              "source": "样本|散点|拟合|\\\\hat\\{y\\}|相关系数",
+              "flags": "i",
+              "weight": 0.1
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "线性回归模板",
+            "steps": [
+              "计算样本均值与协方差",
+              "用最小二乘求斜率与截距",
+              "写出回归方程",
+              "计算相关系数判断线性强度"
+            ],
+            "pitfalls": [
+              "把回归系数公式记反",
+              "相关系数仅反映线性相关程度"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
