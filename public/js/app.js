@@ -47,6 +47,7 @@ const els = {
   demoInorganicChemistry: document.querySelector('#demoInorganicChemistry'),
   demoAnalyticalChemistry: document.querySelector('#demoAnalyticalChemistry'),
   demoOrganicChemistry: document.querySelector('#demoOrganicChemistry'),
+  demoPhysicalChemistry: document.querySelector('#demoPhysicalChemistry'),
   statusLine: document.querySelector('#statusLine'),
   results: document.querySelector('#results'),
   summaryCards: document.querySelector('#summaryCards'),
@@ -99,6 +100,7 @@ els.demoOde.addEventListener('click', () => loadDemo('ode'));
 els.demoInorganicChemistry.addEventListener('click', () => loadDemo('inorganic-chemistry'));
 els.demoAnalyticalChemistry.addEventListener('click', () => loadDemo('analytical-chemistry'));
 els.demoOrganicChemistry.addEventListener('click', () => loadDemo('organic-chemistry'));
+els.demoPhysicalChemistry.addEventListener('click', () => loadDemo('physical-chemistry'));
   els.llmClassifyButton.addEventListener('click', handleLLMClassify);
   els.resetLocalButton.addEventListener('click', resetLocalAnalysis);
   els.clearWorkspaceButton.addEventListener('click', resetWorkspace);

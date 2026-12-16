@@ -314,5 +314,39 @@ export const DEMO_SETS = [
 9. 写出醛酮的亲核加成和羟醛缩合，用银镜反应鉴别醛。
 10. 比较羧酸衍生物的亲核取代活性，写酯化反应和酯缩合。
 11. 比较胺的碱性，写重氮盐的放氮反应和偶联反应。`
+  },
+  {
+    id: 'physical-chemistry',
+    name: '物理化学',
+    courseName: '物理化学',
+    fileName: '物理化学期末突击练习（演示）.txt',
+    expected: [
+      { number: 1, concept: 'pc-gas' },
+      { number: 2, concept: 'pc-first-law' },
+      { number: 3, concept: 'pc-thermochem' },
+      { number: 4, concept: 'pc-second-law' },
+      { number: 5, concept: 'pc-chemical-potential' },
+      { number: 6, concept: 'pc-equilibrium' },
+      { number: 7, concept: 'pc-phase-rule' },
+      { number: 8, concept: 'pc-solution' },
+      { number: 9, concept: 'pc-electrochem' },
+      { number: 10, concept: 'pc-kinetics' },
+      { number: 11, concept: 'pc-mechanism' },
+      { number: 12, concept: 'pc-interface' }
+    ],
+    text: `物理化学 · 期末突击练习（演示卷）
+
+1. 写出范德华方程并说明实际气体与理想气体的偏差，计算压缩因子。
+2. 用热力学第一定律计算可逆过程的体积功、内能变化和焓变，说明节流膨胀的特点。
+3. 用盖斯定律和标准摩尔生成焓计算反应焓变，用基尔霍夫定律求不同温度下的反应热。
+4. 由卡诺循环和克劳修斯不等式推导熵判据，计算过程的熵变。
+5. 说明偏摩尔量与化学势的关系，用拉乌尔定律和亨利定律计算逸度与活度。
+6. 用反应等温式和范特霍夫方程判断平衡移动，计算标准平衡常数与平衡组成。
+7. 用相律计算自由度，由克劳修斯-克拉佩龙方程分析单组分相图。
+8. 用杠杆规则分析二组分气液平衡相图，说明精馏原理和稀溶液依数性。
+9. 计算摩尔电导率和离子迁移数，用能斯特方程求可逆电池的电动势。
+10. 确定反应级数和速率方程，用阿伦尼乌斯方程求活化能与速率常数。
+11. 用稳态近似和速控步推导连串反应机理，比较平行反应与对峙反应。
+12. 用朗缪尔吸附等温式和吉布斯吸附公式分析界面现象，说明胶体的丁达尔效应。`
   }
 ];
