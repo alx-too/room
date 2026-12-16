@@ -20,6 +20,7 @@ export const DISCIPLINES = [
   { id: 'discrete-math', name: '离散数学', aliases: ['离散数学', '离散结构', 'discrete mathematics', 'discrete math'], color: 'blue' },
   { id: 'cs', name: '计算机', aliases: ['计算机', '数据结构', '算法', '编程', 'computer science'], color: 'orange' },
   { id: 'physics', name: '物理', aliases: ['物理', '力学', '电磁学', 'physics'], color: 'indigo' },
+  { id: 'electronics', name: '电子电气', aliases: ['电路', '电子', '电气', '电路分析', 'circuit', 'electronics'], color: 'indigo' },
   { id: 'chemistry', name: '化学', aliases: ['化学', '有机化学', 'chemistry'], color: 'green' },
   { id: 'economics', name: '经济管理', aliases: ['经济', '金融', '会计', '管理', 'economics', 'finance'], color: 'amber' },
   { id: 'general', name: '通识/其他', aliases: [], color: 'gray' }
@@ -257,7 +258,7 @@ function matchConcepts(text, formulaCount = 0, codeCount = 0, subjectId = null) 
       if (matchedAliases.length > 1) score += Math.min(0.08, matchedAliases.length * 0.025);
     }
     score += Math.min(0.46, matchedSignals.reduce((sum, feature) => sum + feature.weight, 0));
-    if (formulaCount && ['math', 'linear-algebra', 'probability', 'physics'].includes(conceptItem.discipline)) score += Math.min(0.08, formulaCount * 0.02);
+    if (formulaCount && ['math', 'linear-algebra', 'probability', 'physics', 'electronics'].includes(conceptItem.discipline)) score += Math.min(0.08, formulaCount * 0.02);
     if (codeCount && conceptItem.discipline === 'cs') score += Math.min(0.16, codeCount * 0.05);
 
     const matchedAvoid = [];

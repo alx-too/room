@@ -130,5 +130,95 @@ export const DEMO_SETS = [
 8. 求图 G 的最小生成树。
 9. 用卡诺图化简布尔函数。
 10. 用欧几里得算法求 gcd(252, 105)。`
+  },
+  {
+    id: 'data-structures',
+    name: '数据结构与算法',
+    courseName: '数据结构与算法',
+    fileName: '数据结构期末突击练习（演示）.txt',
+    expected: [
+      { number: 1, concept: 'dsa-complexity' },
+      { number: 2, concept: 'dsa-linear-list' },
+      { number: 3, concept: 'dsa-stack-queue' },
+      { number: 4, concept: 'dsa-array-string' },
+      { number: 5, concept: 'dsa-tree' },
+      { number: 6, concept: 'dsa-bst' },
+      { number: 7, concept: 'dsa-heap' },
+      { number: 8, concept: 'dsa-graph-traversal' },
+      { number: 9, concept: 'dsa-shortest-path' },
+      { number: 10, concept: 'dsa-sorting' },
+      { number: 11, concept: 'dsa-search' },
+      { number: 12, concept: 'dsa-dp' }
+    ],
+    text: `数据结构与算法 · 期末突击练习（演示卷）
+
+1. 分析下列算法的时间复杂度，说明最坏情况与平均情况的区别。
+2. 在单链表中删除指定结点，写出算法步骤并说明头结点如何处理。
+3. 用栈判断括号是否匹配，并说明循环队列的判满条件。
+4. 用 KMP 算法求模式串的 next 数组并完成字符串模式匹配。
+5. 已知一棵二叉树的先序遍历和中序遍历序列，求其后序遍历。
+6. 在二叉搜索树中插入结点后如何保持平衡，说明 AVL 树的旋转操作。
+7. 用数组实现最大堆，说明建堆时上浮与下沉的过程。
+8. 用邻接表存储图，写出深度优先遍历与广度优先遍历算法，并判断拓扑排序是否存在环。
+9. 用 Dijkstra 算法求单源最短路径，并用 Kruskal 算法求最小生成树。
+10. 写出快速排序的划分过程，分析平均时间复杂度与排序稳定性。
+11. 用二分查找在有序表中查找元素，并计算散列表的平均查找长度。
+12. 写出 0-1 背包问题的状态转移方程，说明动态规划与贪心的区别。`
+  },
+  {
+    id: 'circuit-analysis',
+    name: '电路分析基础',
+    courseName: '电路分析基础',
+    fileName: '电路分析期末突击练习（演示）.txt',
+    expected: [
+      { number: 1, concept: 'circuit-basics' },
+      { number: 2, concept: 'circuit-kcl-kvl' },
+      { number: 3, concept: 'circuit-theorems' },
+      { number: 4, concept: 'circuit-transient' },
+      { number: 5, concept: 'circuit-sinusoidal' },
+      { number: 6, concept: 'circuit-resonance' },
+      { number: 7, concept: 'circuit-three-phase' },
+      { number: 8, concept: 'circuit-two-port' },
+      { number: 9, concept: 'circuit-opamp' },
+      { number: 10, concept: 'circuit-coupled' }
+    ],
+    text: `电路分析基础 · 期末突击练习（演示卷）
+
+1. 已知电阻串联与并联，求等效电阻和各支路电流，并判断元件是发出还是吸收功率。
+2. 用基尔霍夫定律列写节点电流方程和回路电压方程，求各支路电流。
+3. 用戴维南定理求含源二端网络的等效电路，并用最大功率传输求负载功率。
+4. 电路换路后，用换路定律求初始值和时间常数，写出 RC 电路的零输入响应。
+5. 用相量法求正弦稳态电路的复阻抗、有功功率和功率因数。
+6. 求串联谐振电路的谐振频率、品质因数和通频带。
+7. 对称三相电路接成星形，求线电压与相电压的关系及三相功率。
+8. 求二端口网络的 Z 参数和 Y 参数。
+9. 理想运放组成的反相放大电路，用虚短虚断求输入输出关系。
+10. 含耦合电感的电路，标出同名端并求互感电压。`
+  },
+  {
+    id: 'ode',
+    name: '常微分方程',
+    courseName: '常微分方程',
+    fileName: '常微分方程期末突击练习（演示）.txt',
+    expected: [
+      { number: 1, concept: 'ode-separable' },
+      { number: 2, concept: 'ode-linear-first' },
+      { number: 3, concept: 'ode-second-order' },
+      { number: 4, concept: 'ode-nonhomogeneous' },
+      { number: 5, concept: 'ode-laplace' },
+      { number: 6, concept: 'ode-series' },
+      { number: 7, concept: 'ode-system' },
+      { number: 8, concept: 'ode-stability' }
+    ],
+    text: `常微分方程 · 期末突击练习（演示卷）
+
+1. 求解可分离变量微分方程，并求满足初值条件的特解。
+2. 用积分因子求解一阶线性微分方程。
+3. 求二阶常系数齐次线性微分方程的通解，写出特征方程并讨论重根与复根。
+4. 用待定系数法求非齐次方程的一个特解，说明自由项类型。
+5. 用拉普拉斯变换求解初值问题，并说明初值定理与卷积定理。
+6. 用幂级数解法求方程的级数解并确定收敛区间。
+7. 求解微分方程组，用特征值法写出基解矩阵。
+8. 求平衡点并判断其稳定性，画出相轨线。`
   }
 ];

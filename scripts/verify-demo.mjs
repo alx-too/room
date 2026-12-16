@@ -3,6 +3,7 @@ import { analyzeDocuments, classificationStatusText } from '../public/js/analyze
 
 let pass = 0;
 let fail = 0;
+let topPass = 0;
 
 for (const set of DEMO_SETS) {
   const documents = [{ name: set.fileName, size: 0, type: 'text/plain', text: set.text }];
@@ -21,6 +22,7 @@ for (const set of DEMO_SETS) {
     const anyHit = expected && question.conceptIds.includes(expected.concept);
     const ok = anyHit;
     if (ok) pass += 1; else fail += 1;
+    if (topHit) topPass += 1;
 
     console.log(
       `#${question.number} 预期=${expected?.concept ?? '-'} 命中Top=${topHit ? '是' : '否'} 命中任一=${anyHit ? '是' : '否'}` +
@@ -29,5 +31,5 @@ for (const set of DEMO_SETS) {
   }
 }
 
-console.log(`\n汇总：命中 ${pass} / ${pass + fail}`);
+console.log(`\n汇总：命中 ${pass} / ${pass + fail}，其中首选命中 ${topPass} / ${pass + fail}`);
 if (fail) process.exitCode = 1;

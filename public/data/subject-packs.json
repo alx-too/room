@@ -3848,6 +3848,1792 @@
           }
         }
       ]
+    },
+    {
+      "id": "data-structures",
+      "name": "数据结构与算法",
+      "aliases": [
+        "数据结构与算法",
+        "数据结构",
+        "算法与数据结构",
+        "data structures",
+        "data structure",
+        "algorithms"
+      ],
+      "concepts": [
+        {
+          "id": "dsa-complexity",
+          "name": "算法复杂度分析",
+          "discipline": "cs",
+          "aliases": [
+            "算法复杂度分析",
+            "时间复杂度",
+            "空间复杂度",
+            "渐进复杂度",
+            "大O",
+            "大 O",
+            "复杂度",
+            "big o",
+            "time complexity",
+            "space complexity",
+            "主定理"
+          ],
+          "chapter": "算法分析",
+          "skills": [
+            "找基本操作",
+            "统计执行次数",
+            "取最高阶",
+            "分析最好最坏平均"
+          ],
+          "difficulty": 3,
+          "prereqs": [],
+          "signals": [
+            {
+              "label": "显式提到复杂度",
+              "source": "复杂度|大\\s*O|big\\s*o|time complexity|space complexity|主定理|master\\s*定理",
+              "flags": "i",
+              "weight": 0.46
+            },
+            {
+              "label": "渐进记号结构",
+              "source": "O\\s*\\(\\s*(?:n|log|1|2\\s*\\^)",
+              "flags": "i",
+              "weight": 0.14
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "复杂度分析模板",
+            "steps": [
+              "确定基本操作",
+              "统计执行次数与输入规模的关系",
+              "取最高阶并忽略常数",
+              "分别讨论最坏、平均与最好情况"
+            ],
+            "pitfalls": [
+              "把递归式直接当结论而不展开",
+              "忽略常数与低阶项",
+              "混淆平均与最坏情况"
+            ]
+          }
+        },
+        {
+          "id": "dsa-linear-list",
+          "name": "线性表与链表",
+          "discipline": "cs",
+          "aliases": [
+            "线性表与链表",
+            "线性表",
+            "顺序表",
+            "单链表",
+            "双链表",
+            "循环链表",
+            "头插法",
+            "尾插法",
+            "链表",
+            "linked list"
+          ],
+          "chapter": "线性结构",
+          "skills": [
+            "顺序表与链表存储",
+            "插入删除操作",
+            "头结点处理"
+          ],
+          "difficulty": 2,
+          "prereqs": [],
+          "signals": [
+            {
+              "label": "显式提到线性表或链表",
+              "source": "线性表|顺序表|单链表|双链表|循环链表|头插法|尾插法|链表|linked list",
+              "flags": "i",
+              "weight": 0.46
+            },
+            {
+              "label": "指针与结点结构",
+              "source": "next\\s*指针|头结点|前驱|后继|哨兵结点",
+              "flags": "i",
+              "weight": 0.12
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "链表操作模板",
+            "steps": [
+              "画指针示意图",
+              "确定前驱与后继结点",
+              "先连后断避免断链",
+              "释放或复用结点"
+            ],
+            "pitfalls": [
+              "断链导致后继丢失",
+              "忘记处理头结点或空表",
+              "插入位置下标越界"
+            ]
+          }
+        },
+        {
+          "id": "dsa-stack-queue",
+          "name": "栈与队列",
+          "discipline": "cs",
+          "aliases": [
+            "栈与队列",
+            "栈",
+            "队列",
+            "循环队列",
+            "顺序栈",
+            "链栈",
+            "括号匹配",
+            "表达式求值",
+            "单调栈",
+            "stack",
+            "queue",
+            "circular queue"
+          ],
+          "chapter": "线性结构",
+          "skills": [
+            "受限操作判断",
+            "顺序与链式存储",
+            "边界条件处理"
+          ],
+          "difficulty": 2,
+          "prereqs": [
+            "dsa-linear-list"
+          ],
+          "signals": [
+            {
+              "label": "显式提到栈或队列",
+              "source": "栈|队列|循环队列|括号匹配|表达式求值|后缀表达式|中缀表达式|单调栈|stack|queue",
+              "flags": "i",
+              "weight": 0.44
+            },
+            {
+              "label": "受限操作特征",
+              "source": "LIFO|FIFO|后进先出|先进先出|判满|判空",
+              "flags": "i",
+              "weight": 0.14
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "栈与队列模板",
+            "steps": [
+              "判断受限操作类型",
+              "选择顺序或链式存储",
+              "处理空与满的边界",
+              "必要时用单调结构优化"
+            ],
+            "pitfalls": [
+              "循环队列判满条件写错",
+              "递归改写为栈时漏边界",
+              "队列头尾指针含义混淆"
+            ]
+          }
+        },
+        {
+          "id": "dsa-array-string",
+          "name": "数组与字符串",
+          "discipline": "cs",
+          "aliases": [
+            "数组与字符串",
+            "数组",
+            "字符串",
+            "模式匹配",
+            "KMP",
+            "双指针",
+            "滑动窗口",
+            "前缀和",
+            "字符串匹配",
+            "string matching",
+            "two pointers",
+            "sliding window"
+          ],
+          "chapter": "线性结构",
+          "skills": [
+            "下标语义",
+            "双指针与滑动窗口",
+            "KMP next 数组"
+          ],
+          "difficulty": 3,
+          "prereqs": [],
+          "signals": [
+            {
+              "label": "显式提到数组或字符串",
+              "source": "数组|字符串|模式匹配|KMP|双指针|滑动窗口|前缀和|next\\s*数组|string matching|two pointers",
+              "flags": "i",
+              "weight": 0.44
+            },
+            {
+              "label": "字符与子串结构",
+              "source": "子串|字符|下标|回文",
+              "flags": "i",
+              "weight": 0.1
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "数组与字符串模板",
+            "steps": [
+              "明确每个下标的含义",
+              "选择双指针或滑动窗口",
+              "模式匹配构造 next 数组",
+              "检查越界与空串"
+            ],
+            "pitfalls": [
+              "下标越界",
+              "窗口收缩条件写错",
+              "next 数组首项取值约定不一致"
+            ]
+          }
+        },
+        {
+          "id": "dsa-tree",
+          "name": "树与二叉树",
+          "discipline": "cs",
+          "aliases": [
+            "树与二叉树",
+            "二叉树",
+            "树",
+            "先序遍历",
+            "中序遍历",
+            "后序遍历",
+            "层序遍历",
+            "线索二叉树",
+            "哈夫曼树",
+            "遍历",
+            "binary tree",
+            "traversal",
+            "huffman"
+          ],
+          "chapter": "树",
+          "skills": [
+            "遍历与还原",
+            "树高与叶子统计",
+            "线索化",
+            "哈夫曼编码"
+          ],
+          "difficulty": 3,
+          "prereqs": [
+            "dsa-stack-queue"
+          ],
+          "signals": [
+            {
+              "label": "显式提到树或遍历",
+              "source": "二叉树|先序|中序|后序|层序|线索二叉树|哈夫曼|遍历|binary tree|traversal|huffman",
+              "flags": "i",
+              "weight": 0.46
+            },
+            {
+              "label": "树结构特征",
+              "source": "左子树|右子树|叶子结点|树高|结点的度",
+              "flags": "i",
+              "weight": 0.12
+            }
+          ],
+          "avoid": [
+            {
+              "label": "离散数学关系语境",
+              "source": "哈斯图|偏序|等价关系|自反|传递性",
+              "flags": "i",
+              "penalty": 0.2
+            }
+          ],
+          "template": {
+            "name": "二叉树模板",
+            "steps": [
+              "确认遍历顺序",
+              "递归或用栈迭代实现",
+              "由两种遍历还原树结构",
+              "统计树高、叶子与度"
+            ],
+            "pitfalls": [
+              "中序与后序还原写错",
+              "递归终止条件缺失",
+              "线索化后指针含义混淆"
+            ]
+          }
+        },
+        {
+          "id": "dsa-bst",
+          "name": "查找树与平衡树",
+          "discipline": "cs",
+          "aliases": [
+            "查找树与平衡树",
+            "二叉搜索树",
+            "二叉排序树",
+            "BST",
+            "平衡二叉树",
+            "AVL",
+            "红黑树",
+            "左旋",
+            "右旋",
+            "查找树",
+            "binary search tree",
+            "avl tree",
+            "red-black tree"
+          ],
+          "chapter": "树",
+          "skills": [
+            "查找与插入",
+            "平衡因子",
+            "旋转操作"
+          ],
+          "difficulty": 4,
+          "prereqs": [
+            "dsa-tree"
+          ],
+          "signals": [
+            {
+              "label": "显式提到查找树或平衡树",
+              "source": "二叉搜索树|二叉排序树|BST|平衡二叉树|AVL|红黑树|左旋|右旋|binary search tree|red-black",
+              "flags": "i",
+              "weight": 0.48
+            },
+            {
+              "label": "平衡因子结构",
+              "source": "平衡因子|高度差",
+              "flags": "i",
+              "weight": 0.12
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "查找树模板",
+            "steps": [
+              "按关键字比较决定左右子树",
+              "插入后检查平衡因子",
+              "必要时单旋或双旋",
+              "删除时处理叶子、单子与双子结点"
+            ],
+            "pitfalls": [
+              "删除双子结点未找中序后继",
+              "旋转后忘记更新高度",
+              "关键字比较方向写反"
+            ]
+          }
+        },
+        {
+          "id": "dsa-heap",
+          "name": "堆与优先队列",
+          "discipline": "cs",
+          "aliases": [
+            "堆与优先队列",
+            "堆",
+            "最大堆",
+            "最小堆",
+            "优先队列",
+            "建堆",
+            "上浮",
+            "下沉",
+            "堆排序",
+            "heap",
+            "priority queue",
+            "heap sort"
+          ],
+          "chapter": "树",
+          "skills": [
+            "数组表示完全二叉树",
+            "上浮与下沉",
+            "建堆与堆排序"
+          ],
+          "difficulty": 3,
+          "prereqs": [
+            "dsa-tree"
+          ],
+          "signals": [
+            {
+              "label": "显式提到堆或优先队列",
+              "source": "最大堆|最小堆|优先队列|建堆|上浮|下沉|堆排序|heap|priority queue",
+              "flags": "i",
+              "weight": 0.46
+            },
+            {
+              "label": "完全二叉树结构",
+              "source": "完全二叉树.*堆|数组实现.*堆|堆顶",
+              "flags": "i",
+              "weight": 0.1
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "堆模板",
+            "steps": [
+              "用数组表示完全二叉树",
+              "用上浮下沉维护堆序",
+              "建堆从最后一个非叶结点开始",
+              "堆排序反复取堆顶并调整"
+            ],
+            "pitfalls": [
+              "下标从 0 或 1 开始混用",
+              "建堆复杂度误判",
+              "下沉时未比较左右孩子"
+            ]
+          }
+        },
+        {
+          "id": "dsa-graph-traversal",
+          "name": "图的存储与遍历",
+          "discipline": "cs",
+          "aliases": [
+            "图的存储与遍历",
+            "邻接矩阵",
+            "邻接表",
+            "深度优先",
+            "广度优先",
+            "DFS",
+            "BFS",
+            "拓扑排序",
+            "连通分量",
+            "graph traversal",
+            "adjacency",
+            "topological sort"
+          ],
+          "chapter": "图",
+          "skills": [
+            "邻接矩阵与邻接表",
+            "DFS 与 BFS",
+            "拓扑排序与环判定"
+          ],
+          "difficulty": 4,
+          "prereqs": [
+            "dsa-stack-queue"
+          ],
+          "signals": [
+            {
+              "label": "显式提到图存储或遍历",
+              "source": "邻接矩阵|邻接表|深度优先|广度优先|DFS|BFS|拓扑排序|连通分量|adjacency|topological",
+              "flags": "i",
+              "weight": 0.46
+            },
+            {
+              "label": "图结构特征",
+              "source": "顶点|弧|边集|入度|出度",
+              "flags": "i",
+              "weight": 0.1
+            }
+          ],
+          "avoid": [
+            {
+              "label": "离散数学图论语境",
+              "source": "欧拉回路|哈密顿|平面图|着色|握手定理",
+              "flags": "i",
+              "penalty": 0.2
+            }
+          ],
+          "template": {
+            "name": "图遍历模板",
+            "steps": [
+              "选择邻接矩阵或邻接表",
+              "设置访问标记数组",
+              "DFS 用递归或栈、BFS 用队列",
+              "拓扑排序用入度并判断是否有环"
+            ],
+            "pitfalls": [
+              "忘记标记访问导致死循环",
+              "拓扑排序未处理环",
+              "连通分量漏统计"
+            ]
+          }
+        },
+        {
+          "id": "dsa-shortest-path",
+          "name": "最短路径与最小生成树",
+          "discipline": "cs",
+          "aliases": [
+            "最短路径与最小生成树",
+            "最短路径",
+            "Dijkstra",
+            "迪杰斯特拉",
+            "Floyd",
+            "弗洛伊德",
+            "最小生成树",
+            "Prim",
+            "Kruskal",
+            "并查集",
+            "shortest path",
+            "minimum spanning tree"
+          ],
+          "chapter": "图",
+          "skills": [
+            "Dijkstra 与 Floyd",
+            "Prim 与 Kruskal",
+            "并查集"
+          ],
+          "difficulty": 4,
+          "prereqs": [
+            "dsa-graph-traversal"
+          ],
+          "signals": [
+            {
+              "label": "显式提到最短路径或生成树",
+              "source": "最短路径|Dijkstra|迪杰斯特拉|Floyd|弗洛伊德|最小生成树|Prim|Kruskal|并查集|shortest path|spanning tree",
+              "flags": "i",
+              "weight": 0.48
+            },
+            {
+              "label": "松弛与权值结构",
+              "source": "松弛|权值|非负权",
+              "flags": "i",
+              "weight": 0.1
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "最短路径模板",
+            "steps": [
+              "判断单源还是多源",
+              "Dijkstra 要求非负权、Floyd 用三重循环",
+              "Prim 或 Kruskal 选边并避免成环",
+              "必要时用并查集维护连通性"
+            ],
+            "pitfalls": [
+              "负权边仍用 Dijkstra",
+              "忘记松弛操作",
+              "Kruskal 未按权值排序"
+            ]
+          }
+        },
+        {
+          "id": "dsa-sorting",
+          "name": "排序算法",
+          "discipline": "cs",
+          "aliases": [
+            "排序算法",
+            "排序",
+            "快速排序",
+            "归并排序",
+            "冒泡排序",
+            "选择排序",
+            "插入排序",
+            "希尔排序",
+            "基数排序",
+            "排序稳定性",
+            "sorting",
+            "quicksort",
+            "mergesort",
+            "bubble sort"
+          ],
+          "chapter": "查找与排序",
+          "skills": [
+            "比较排序",
+            "划分与归并",
+            "稳定性与原地性",
+            "复杂度分析"
+          ],
+          "difficulty": 3,
+          "prereqs": [
+            "dsa-array-string"
+          ],
+          "signals": [
+            {
+              "label": "显式提到排序算法",
+              "source": "排序|快速排序|归并|冒泡|选择排序|插入排序|希尔|基数排序|sorting|quicksort|mergesort|bubble",
+              "flags": "i",
+              "weight": 0.46
+            },
+            {
+              "label": "排序过程特征",
+              "source": "一趟|趟数|比较次数|交换次数|稳定性",
+              "flags": "i",
+              "weight": 0.1
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "排序模板",
+            "steps": [
+              "判断稳定性与是否原地",
+              "选择快排、归并或堆排序",
+              "写出划分或归并过程",
+              "分析平均与最坏复杂度"
+            ],
+            "pitfalls": [
+              "快排最坏情况退化为 O(n²)",
+              "归并额外空间漏算",
+              "稳定与不稳定记混"
+            ]
+          }
+        },
+        {
+          "id": "dsa-search",
+          "name": "查找与散列表",
+          "discipline": "cs",
+          "aliases": [
+            "查找与散列表",
+            "查找",
+            "二分查找",
+            "折半查找",
+            "顺序查找",
+            "散列表",
+            "哈希表",
+            "哈希冲突",
+            "拉链法",
+            "开放定址",
+            "装填因子",
+            "binary search",
+            "hash table",
+            "hashing"
+          ],
+          "chapter": "查找与排序",
+          "skills": [
+            "二分查找",
+            "散列函数与冲突处理",
+            "平均查找长度"
+          ],
+          "difficulty": 3,
+          "prereqs": [
+            "dsa-array-string"
+          ],
+          "signals": [
+            {
+              "label": "显式提到查找或散列",
+              "source": "二分查找|折半查找|顺序查找|散列表|哈希|拉链法|开放定址|装填因子|binary search|hash",
+              "flags": "i",
+              "weight": 0.46
+            },
+            {
+              "label": "查找性能指标",
+              "source": "ASL|平均查找长度|冲突",
+              "flags": "i",
+              "weight": 0.12
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "查找模板",
+            "steps": [
+              "判断表是否有序",
+              "有序用二分、无序用顺序查找",
+              "散列选择拉链或开放定址",
+              "计算平均查找长度"
+            ],
+            "pitfalls": [
+              "二分边界取错",
+              "散列表删除未用墓碑标记",
+              "装填因子与冲突率关系记反"
+            ]
+          }
+        },
+        {
+          "id": "dsa-dp",
+          "name": "动态规划与贪心",
+          "discipline": "cs",
+          "aliases": [
+            "动态规划与贪心",
+            "动态规划",
+            "状态转移方程",
+            "记忆化",
+            "最优子结构",
+            "重叠子问题",
+            "背包问题",
+            "贪心",
+            "贪心选择",
+            "dynamic programming",
+            "greedy",
+            "knapsack"
+          ],
+          "chapter": "算法设计",
+          "skills": [
+            "状态定义",
+            "状态转移方程",
+            "边界与遍历顺序",
+            "贪心证明"
+          ],
+          "difficulty": 5,
+          "prereqs": [
+            "dsa-array-string",
+            "dsa-tree"
+          ],
+          "signals": [
+            {
+              "label": "显式提到动态规划或贪心",
+              "source": "动态规划|状态转移|记忆化|最优子结构|重叠子问题|背包|贪心|dynamic programming|greedy|knapsack",
+              "flags": "i",
+              "weight": 0.48
+            },
+            {
+              "label": "递推与子问题结构",
+              "source": "子问题|递推式|最优解",
+              "flags": "i",
+              "weight": 0.1
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "动态规划模板",
+            "steps": [
+              "定义状态及其含义",
+              "写出状态转移方程",
+              "确定边界条件与遍历顺序",
+              "必要时做空间压缩"
+            ],
+            "pitfalls": [
+              "状态定义遗漏维度",
+              "遍历顺序导致引用未计算的值",
+              "贪心未证明最优性"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "circuit-analysis",
+      "name": "电路分析基础",
+      "aliases": [
+        "电路分析基础",
+        "电路分析",
+        "电路原理",
+        "电路基础",
+        "电路",
+        "circuit analysis",
+        "circuit theory"
+      ],
+      "concepts": [
+        {
+          "id": "circuit-basics",
+          "name": "电路基本概念与欧姆定律",
+          "discipline": "electronics",
+          "aliases": [
+            "电路基本概念与欧姆定律",
+            "欧姆定律",
+            "电压",
+            "电流",
+            "电功率",
+            "电阻",
+            "串联",
+            "并联",
+            "参考方向",
+            "关联参考方向",
+            "ohm",
+            "resistance",
+            "voltage",
+            "current"
+          ],
+          "chapter": "电路基本概念",
+          "skills": [
+            "标定参考方向",
+            "电阻串并联化简",
+            "功率发出与吸收判断"
+          ],
+          "difficulty": 2,
+          "prereqs": [],
+          "signals": [
+            {
+              "label": "显式提到基本电学量",
+              "source": "欧姆定律|电压|电流|电功率|电阻|串联|并联|参考方向|ohm|voltage|current",
+              "flags": "i",
+              "weight": 0.4
+            },
+            {
+              "label": "基本公式结构",
+              "source": "U\\s*=\\s*R|I\\s*=\\s*U|功率",
+              "flags": "i",
+              "weight": 0.12
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "基本量模板",
+            "steps": [
+              "标定各支路参考方向",
+              "用电阻串并联或等效化简",
+              "按关联方向判断功率发出或吸收",
+              "验算功率平衡"
+            ],
+            "pitfalls": [
+              "参考方向与实际方向混淆",
+              "功率正负判断错误",
+              "单位换算遗漏"
+            ]
+          }
+        },
+        {
+          "id": "circuit-kcl-kvl",
+          "name": "基尔霍夫定律与电路分析方法",
+          "discipline": "electronics",
+          "aliases": [
+            "基尔霍夫定律与电路分析方法",
+            "基尔霍夫",
+            "KCL",
+            "KVL",
+            "节点电流",
+            "回路电压",
+            "支路电流法",
+            "网孔电流法",
+            "节点电压法",
+            "kirchhoff",
+            "nodal analysis",
+            "mesh analysis"
+          ],
+          "chapter": "电阻电路分析",
+          "skills": [
+            "独立节点与回路",
+            "支路电流法",
+            "网孔电流法",
+            "节点电压法"
+          ],
+          "difficulty": 3,
+          "prereqs": [
+            "circuit-basics"
+          ],
+          "signals": [
+            {
+              "label": "显式提到基尔霍夫或分析方法",
+              "source": "基尔霍夫|KCL|KVL|支路电流法|网孔电流法|节点电压法|kirchhoff|nodal|mesh",
+              "flags": "i",
+              "weight": 0.48
+            },
+            {
+              "label": "方程结构",
+              "source": "独立节点|独立回路|支路电流",
+              "flags": "i",
+              "weight": 0.1
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "KCL/KVL 模板",
+            "steps": [
+              "选独立节点与独立回路",
+              "列写 KCL 与 KVL 方程",
+              "用支路、网孔或节点法求解",
+              "验算功率平衡"
+            ],
+            "pitfalls": [
+              "独立回路数算错",
+              "方程线性相关",
+              "参考方向中途改变"
+            ]
+          }
+        },
+        {
+          "id": "circuit-theorems",
+          "name": "电路定理",
+          "discipline": "electronics",
+          "aliases": [
+            "电路定理",
+            "叠加定理",
+            "戴维南定理",
+            "诺顿定理",
+            "替代定理",
+            "互易定理",
+            "最大功率传输",
+            "等效电阻",
+            "thevenin",
+            "norton",
+            "superposition",
+            "maximum power transfer"
+          ],
+          "chapter": "电阻电路分析",
+          "skills": [
+            "叠加定理",
+            "戴维南与诺顿等效",
+            "最大功率传输"
+          ],
+          "difficulty": 4,
+          "prereqs": [
+            "circuit-kcl-kvl"
+          ],
+          "signals": [
+            {
+              "label": "显式提到电路定理",
+              "source": "叠加定理|戴维南|诺顿|替代定理|互易定理|最大功率传输|等效电阻|thevenin|norton|superposition",
+              "flags": "i",
+              "weight": 0.48
+            },
+            {
+              "label": "等效结构",
+              "source": "开路电压|短路电流|等效内阻",
+              "flags": "i",
+              "weight": 0.1
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "电路定理模板",
+            "steps": [
+              "判断是否为线性电路",
+              "叠加时每次只保留一个独立源",
+              "求开路电压与等效电阻",
+              "按需应用最大功率传输"
+            ],
+            "pitfalls": [
+              "叠加时误将受控源置零",
+              "等效电阻漏算受控源",
+              "负载匹配条件记错"
+            ]
+          }
+        },
+        {
+          "id": "circuit-transient",
+          "name": "一阶暂态分析",
+          "discipline": "electronics",
+          "aliases": [
+            "一阶暂态分析",
+            "暂态",
+            "换路定律",
+            "初始值",
+            "时间常数",
+            "零输入响应",
+            "零状态响应",
+            "电容",
+            "电感",
+            "RC",
+            "RL",
+            "transient",
+            "time constant",
+            "capacitor",
+            "inductor"
+          ],
+          "chapter": "动态电路",
+          "skills": [
+            "换路定律求初始值",
+            "等效电阻与时间常数",
+            "三要素法"
+          ],
+          "difficulty": 4,
+          "prereqs": [
+            "circuit-kcl-kvl"
+          ],
+          "signals": [
+            {
+              "label": "显式提到暂态或储能元件",
+              "source": "暂态|换路定律|初始值|时间常数|零输入|零状态|电容|电感|transient|time constant|capacitor|inductor",
+              "flags": "i",
+              "weight": 0.46
+            },
+            {
+              "label": "三要素结构",
+              "source": "三要素法|τ|稳态值",
+              "flags": "i",
+              "weight": 0.12
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "暂态模板",
+            "steps": [
+              "用换路定律求初始值",
+              "求等效电阻得到时间常数",
+              "用三要素法写出响应",
+              "检查稳态值与能量"
+            ],
+            "pitfalls": [
+              "电容电压与电感电流突变",
+              "初始值与稳态值混淆",
+              "时间常数算错等效电阻"
+            ]
+          }
+        },
+        {
+          "id": "circuit-sinusoidal",
+          "name": "正弦稳态分析",
+          "discipline": "electronics",
+          "aliases": [
+            "正弦稳态分析",
+            "正弦稳态",
+            "相量",
+            "复阻抗",
+            "阻抗",
+            "导纳",
+            "有功功率",
+            "无功功率",
+            "视在功率",
+            "功率因数",
+            "phasor",
+            "impedance",
+            "power factor"
+          ],
+          "chapter": "正弦稳态",
+          "skills": [
+            "相量表示",
+            "复阻抗运算",
+            "相量图",
+            "功率与功率因数"
+          ],
+          "difficulty": 4,
+          "prereqs": [
+            "circuit-kcl-kvl"
+          ],
+          "signals": [
+            {
+              "label": "显式提到相量或正弦稳态",
+              "source": "正弦稳态|相量|复阻抗|阻抗|导纳|有功|无功|视在功率|功率因数|phasor|impedance|power factor",
+              "flags": "i",
+              "weight": 0.46
+            },
+            {
+              "label": "正弦量结构",
+              "source": "角频率|有效值|相量图|初相",
+              "flags": "i",
+              "weight": 0.12
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "相量法模板",
+            "steps": [
+              "把电压电流写成相量",
+              "计算复阻抗与导纳",
+              "画相量图辅助分析",
+              "求有功、无功与功率因数"
+            ],
+            "pitfalls": [
+              "有效值与最大值混用",
+              "相量与瞬时量混用",
+              "功率因数角取错"
+            ]
+          }
+        },
+        {
+          "id": "circuit-resonance",
+          "name": "频率响应与谐振",
+          "discipline": "electronics",
+          "aliases": [
+            "频率响应与谐振",
+            "谐振",
+            "串联谐振",
+            "并联谐振",
+            "频率响应",
+            "幅频",
+            "相频",
+            "截止频率",
+            "滤波器",
+            "通频带",
+            "品质因数",
+            "resonance",
+            "frequency response",
+            "filter"
+          ],
+          "chapter": "正弦稳态",
+          "skills": [
+            "谐振条件",
+            "品质因数",
+            "幅频与相频特性"
+          ],
+          "difficulty": 4,
+          "prereqs": [
+            "circuit-sinusoidal"
+          ],
+          "signals": [
+            {
+              "label": "显式提到谐振或频率响应",
+              "source": "谐振|频率响应|幅频|相频|截止频率|滤波器|通频带|品质因数|resonance|frequency response|filter",
+              "flags": "i",
+              "weight": 0.46
+            },
+            {
+              "label": "谐振条件结构",
+              "source": "感抗|容抗|谐振频率",
+              "flags": "i",
+              "weight": 0.1
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "谐振模板",
+            "steps": [
+              "写出阻抗或传递函数",
+              "判断谐振条件",
+              "求谐振频率与品质因数",
+              "分析通频带与选择性"
+            ],
+            "pitfalls": [
+              "谐振时感抗容抗相等但不为零",
+              "品质因数定义记错",
+              "截止频率与谐振频率混淆"
+            ]
+          }
+        },
+        {
+          "id": "circuit-three-phase",
+          "name": "三相电路",
+          "discipline": "electronics",
+          "aliases": [
+            "三相电路",
+            "三相",
+            "三相电路",
+            "星形",
+            "三角形",
+            "线电压",
+            "相电压",
+            "线电流",
+            "相电流",
+            "对称三相",
+            "three-phase",
+            "star",
+            "delta"
+          ],
+          "chapter": "正弦稳态",
+          "skills": [
+            "星形与三角形接法",
+            "线量与相量换算",
+            "对称三相功率"
+          ],
+          "difficulty": 4,
+          "prereqs": [
+            "circuit-sinusoidal"
+          ],
+          "signals": [
+            {
+              "label": "显式提到三相电路",
+              "source": "三相|星形|三角形|线电压|相电压|线电流|相电流|three-phase|star|delta",
+              "flags": "i",
+              "weight": 0.48
+            },
+            {
+              "label": "三相换算结构",
+              "source": "中性线|对称三相|相序",
+              "flags": "i",
+              "weight": 0.1
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "三相模板",
+            "steps": [
+              "判断星形或三角形接法",
+              "换算线量与相量",
+              "利用对称性取一相计算",
+              "求三相总功率"
+            ],
+            "pitfalls": [
+              "√3 换算系数用反",
+              "中性线电流为零的前提忽略",
+              "相序接错"
+            ]
+          }
+        },
+        {
+          "id": "circuit-two-port",
+          "name": "二端口网络",
+          "discipline": "electronics",
+          "aliases": [
+            "二端口网络",
+            "二端口",
+            "二端口网络",
+            "Z参数",
+            "Y参数",
+            "H参数",
+            "传输参数",
+            "端口",
+            "two-port",
+            "z-parameter",
+            "y-parameter"
+          ],
+          "chapter": "二端口网络",
+          "skills": [
+            "参数方程",
+            "由电路求参数",
+            "级联与等效"
+          ],
+          "difficulty": 4,
+          "prereqs": [
+            "circuit-kcl-kvl"
+          ],
+          "signals": [
+            {
+              "label": "显式提到二端口参数",
+              "source": "二端口|Z\\s*参数|Y\\s*参数|H\\s*参数|传输参数|two-port|z-parameter|y-parameter",
+              "flags": "i",
+              "weight": 0.48
+            },
+            {
+              "label": "端口条件结构",
+              "source": "端口条件|开路|短路",
+              "flags": "i",
+              "weight": 0.1
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "二端口模板",
+            "steps": [
+              "明确端口电压电流方向",
+              "列写 Z、Y、H 或传输参数方程",
+              "由电路结构求参数",
+              "级联时选合适的参数类型"
+            ],
+            "pitfalls": [
+              "参数方程形式记错",
+              "级联用错参数类型",
+              "端口方向约定不一致"
+            ]
+          }
+        },
+        {
+          "id": "circuit-opamp",
+          "name": "运算放大器电路",
+          "discipline": "electronics",
+          "aliases": [
+            "运算放大器电路",
+            "运算放大器",
+            "运放",
+            "理想运放",
+            "虚短",
+            "虚断",
+            "反相放大",
+            "同相放大",
+            "积分电路",
+            "微分电路",
+            "operational amplifier",
+            "op-amp",
+            "virtual short"
+          ],
+          "chapter": "运算放大器",
+          "skills": [
+            "虚短虚断",
+            "节点方程",
+            "线性区与饱和判断"
+          ],
+          "difficulty": 4,
+          "prereqs": [
+            "circuit-kcl-kvl"
+          ],
+          "signals": [
+            {
+              "label": "显式提到运放",
+              "source": "运算放大器|运放|理想运放|虚短|虚断|反相放大|同相放大|积分电路|微分电路|op-amp|operational amplifier",
+              "flags": "i",
+              "weight": 0.48
+            },
+            {
+              "label": "反馈结构",
+              "source": "负反馈|反馈电阻|饱和",
+              "flags": "i",
+              "weight": 0.1
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "运放模板",
+            "steps": [
+              "确认存在负反馈且工作在线性区",
+              "应用虚短与虚断",
+              "列节点方程求输入输出关系",
+              "分析饱和与非线性情况"
+            ],
+            "pitfalls": [
+              "无负反馈仍用虚短",
+              "饱和后仍套线性公式",
+              "输入端电流不为零"
+            ]
+          }
+        },
+        {
+          "id": "circuit-coupled",
+          "name": "耦合电感与变压器",
+          "discipline": "electronics",
+          "aliases": [
+            "耦合电感与变压器",
+            "耦合电感",
+            "互感",
+            "同名端",
+            "变压器",
+            "理想变压器",
+            "去耦",
+            "mutual inductance",
+            "transformer",
+            "coupled inductors"
+          ],
+          "chapter": "动态电路",
+          "skills": [
+            "同名端判断",
+            "互感电压项",
+            "去耦等效",
+            "理想变压器变换"
+          ],
+          "difficulty": 4,
+          "prereqs": [
+            "circuit-transient"
+          ],
+          "signals": [
+            {
+              "label": "显式提到互感或变压器",
+              "source": "耦合电感|互感|同名端|变压器|去耦|mutual inductance|transformer",
+              "flags": "i",
+              "weight": 0.48
+            },
+            {
+              "label": "耦合结构",
+              "source": "匝数比|反射阻抗|耦合系数",
+              "flags": "i",
+              "weight": 0.1
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "互感模板",
+            "steps": [
+              "标出同名端",
+              "写含互感项的电压方程",
+              "去耦等效或用反射阻抗",
+              "理想变压器按匝数比变换"
+            ],
+            "pitfalls": [
+              "同名端符号写反",
+              "漏写互感电压项",
+              "匝数比平方关系用错"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ode",
+      "name": "常微分方程",
+      "aliases": [
+        "常微分方程",
+        "微分方程",
+        "ODE",
+        "ordinary differential equation",
+        "ordinary differential equations"
+      ],
+      "concepts": [
+        {
+          "id": "ode-separable",
+          "name": "可分离变量与一阶方程",
+          "discipline": "math",
+          "aliases": [
+            "可分离变量与一阶方程",
+            "可分离变量",
+            "分离变量",
+            "一阶微分方程",
+            "齐次方程",
+            "伯努利方程",
+            "全微分方程",
+            "separable",
+            "bernoulli",
+            "exact equation"
+          ],
+          "chapter": "一阶微分方程",
+          "skills": [
+            "类型判断",
+            "分离变量与换元",
+            "全微分与积分因子"
+          ],
+          "difficulty": 3,
+          "prereqs": [],
+          "signals": [
+            {
+              "label": "显式提到一阶方程类型",
+              "source": "可分离变量|分离变量|一阶微分方程|齐次方程|伯努利|全微分|separable|bernoulli|exact equation",
+              "flags": "i",
+              "weight": 0.46
+            },
+            {
+              "label": "微分方程结构",
+              "source": "dy\\s*\\/\\s*dx|y'|y\\s*′|通解|特解",
+              "flags": "i",
+              "weight": 0.12
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "一阶方程模板",
+            "steps": [
+              "判断方程类型",
+              "分离变量或作换元",
+              "两边积分并整理",
+              "代入初值求特解"
+            ],
+            "pitfalls": [
+              "换元后忘记回代",
+              "除以可能为零的因子丢解",
+              "通解与特解混淆"
+            ]
+          }
+        },
+        {
+          "id": "ode-linear-first",
+          "name": "一阶线性微分方程",
+          "discipline": "math",
+          "aliases": [
+            "一阶线性微分方程",
+            "一阶线性",
+            "线性微分方程",
+            "积分因子",
+            "常数变易法",
+            "初值问题",
+            "linear differential equation",
+            "integrating factor"
+          ],
+          "chapter": "一阶微分方程",
+          "skills": [
+            "化为标准形式",
+            "积分因子",
+            "常数变易法"
+          ],
+          "difficulty": 3,
+          "prereqs": [
+            "ode-separable"
+          ],
+          "signals": [
+            {
+              "label": "显式提到一阶线性",
+              "source": "一阶线性|线性微分方程|积分因子|常数变易法|初值问题|linear differential equation|integrating factor",
+              "flags": "i",
+              "weight": 0.48
+            },
+            {
+              "label": "标准形式结构",
+              "source": "y'\\s*\\+\\s*P|y\\s*′\\s*\\+|Q\\s*\\(\\s*x\\s*\\)",
+              "flags": "i",
+              "weight": 0.12
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "一阶线性模板",
+            "steps": [
+              "化为 y'+P(x)y=Q(x) 标准形式",
+              "求积分因子",
+              "套通解公式或常数变易",
+              "代入初值"
+            ],
+            "pitfalls": [
+              "未先化为标准形式",
+              "Q(x)=0 时误套公式",
+              "积分因子符号写错"
+            ]
+          }
+        },
+        {
+          "id": "ode-second-order",
+          "name": "二阶常系数线性微分方程",
+          "discipline": "math",
+          "aliases": [
+            "二阶常系数线性微分方程",
+            "二阶常系数",
+            "特征方程",
+            "特征根",
+            "齐次通解",
+            "重根",
+            "复根",
+            "二阶线性",
+            "characteristic equation",
+            "second order"
+          ],
+          "chapter": "高阶线性方程",
+          "skills": [
+            "特征方程",
+            "三类特征根通解",
+            "叠加原理"
+          ],
+          "difficulty": 4,
+          "prereqs": [
+            "ode-linear-first"
+          ],
+          "signals": [
+            {
+              "label": "显式提到二阶常系数",
+              "source": "二阶常系数|特征方程|特征根|齐次通解|重根|复根|二阶线性|characteristic equation|second order",
+              "flags": "i",
+              "weight": 0.48
+            },
+            {
+              "label": "二阶导数结构",
+              "source": "y''|y\\s*″|y''\\s*[-+]",
+              "flags": "i",
+              "weight": 0.12
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "二阶常系数模板",
+            "steps": [
+              "写出特征方程并求根",
+              "按单根、重根、复根写齐次通解",
+              "必要时求特解",
+              "叠加得到通解"
+            ],
+            "pitfalls": [
+              "复根通解漏三角函数形式",
+              "重根系数写错",
+              "齐次与非齐次通解混淆"
+            ]
+          }
+        },
+        {
+          "id": "ode-nonhomogeneous",
+          "name": "非齐次方程的特解",
+          "discipline": "math",
+          "aliases": [
+            "非齐次方程的特解",
+            "非齐次",
+            "特解",
+            "待定系数法",
+            "常数变易法",
+            "自由项",
+            "particular solution",
+            "undetermined coefficients"
+          ],
+          "chapter": "高阶线性方程",
+          "skills": [
+            "自由项类型判断",
+            "待定系数法",
+            "常数变易法"
+          ],
+          "difficulty": 4,
+          "prereqs": [
+            "ode-second-order"
+          ],
+          "signals": [
+            {
+              "label": "显式提到非齐次或特解",
+              "source": "非齐次|特解|待定系数|常数变易|自由项|particular solution|undetermined coefficients",
+              "flags": "i",
+              "weight": 0.46
+            },
+            {
+              "label": "自由项结构",
+              "source": "e\\^|sin|cos|多项式.*自由项",
+              "flags": "i",
+              "weight": 0.1
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "特解模板",
+            "steps": [
+              "判断自由项类型",
+              "按类型设特解形式",
+              "若与齐次解重复则乘 x",
+              "代入方程比较系数"
+            ],
+            "pitfalls": [
+              "自由项与齐次解重复未乘 x",
+              "特解形式漏项",
+              "系数比较时阶数错位"
+            ]
+          }
+        },
+        {
+          "id": "ode-laplace",
+          "name": "拉普拉斯变换法",
+          "discipline": "math",
+          "aliases": [
+            "拉普拉斯变换法",
+            "拉普拉斯变换",
+            "拉氏变换",
+            "象函数",
+            "原函数",
+            "卷积定理",
+            "初值定理",
+            "终值定理",
+            "传递函数",
+            "laplace transform",
+            "convolution theorem"
+          ],
+          "chapter": "积分变换",
+          "skills": [
+            "查表变换",
+            "初始条件代入",
+            "逆变换",
+            "卷积定理"
+          ],
+          "difficulty": 4,
+          "prereqs": [
+            "ode-linear-first"
+          ],
+          "signals": [
+            {
+              "label": "显式提到拉普拉斯变换",
+              "source": "拉普拉斯变换|拉氏变换|象函数|卷积定理|初值定理|终值定理|传递函数|laplace transform|convolution theorem",
+              "flags": "i",
+              "weight": 0.48
+            },
+            {
+              "label": "变换结构",
+              "source": "L\\s*\\[|L\\s*\\{|s\\s*域",
+              "flags": "i",
+              "weight": 0.12
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "拉普拉斯模板",
+            "steps": [
+              "查表求象函数",
+              "代入初始条件",
+              "解关于 s 的代数方程",
+              "求逆变换并处理延迟或卷积"
+            ],
+            "pitfalls": [
+              "忽略初始条件项",
+              "终值定理条件不满足仍套用",
+              "延迟性质符号写错"
+            ]
+          }
+        },
+        {
+          "id": "ode-series",
+          "name": "幂级数解法",
+          "discipline": "math",
+          "aliases": [
+            "幂级数解法",
+            "幂级数解",
+            "幂级数",
+            "泰勒级数",
+            "级数解",
+            "解析解",
+            "power series",
+            "series solution"
+          ],
+          "chapter": "高阶线性方程",
+          "skills": [
+            "设幂级数解",
+            "比较系数",
+            "递推关系",
+            "收敛区间"
+          ],
+          "difficulty": 4,
+          "prereqs": [
+            "ode-second-order"
+          ],
+          "signals": [
+            {
+              "label": "显式提到幂级数解",
+              "source": "幂级数解|幂级数|泰勒级数|级数解|解析解|power series|series solution",
+              "flags": "i",
+              "weight": 0.46
+            },
+            {
+              "label": "级数结构",
+              "source": "Σ|\\\\sum|递推关系|收敛半径",
+              "flags": "i",
+              "weight": 0.1
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "幂级数模板",
+            "steps": [
+              "设 y 为幂级数并求各阶导数",
+              "代入方程整理同次幂",
+              "比较系数得递推关系",
+              "确定收敛区间"
+            ],
+            "pitfalls": [
+              "递推起始下标错",
+              "忘记讨论收敛半径",
+              "奇点处展开错误"
+            ]
+          }
+        },
+        {
+          "id": "ode-system",
+          "name": "微分方程组",
+          "discipline": "math",
+          "aliases": [
+            "微分方程组",
+            "微分方程组",
+            "方程组",
+            "一阶方程组",
+            "特征值法",
+            "相空间",
+            "矩阵指数",
+            "system of differential equations",
+            "matrix exponential"
+          ],
+          "chapter": "微分方程组",
+          "skills": [
+            "化为一阶向量形式",
+            "特征值与特征向量",
+            "基解矩阵"
+          ],
+          "difficulty": 5,
+          "prereqs": [
+            "ode-second-order"
+          ],
+          "signals": [
+            {
+              "label": "显式提到方程组或向量形式",
+              "source": "微分方程组|方程组|特征值法|相空间|矩阵指数|基解矩阵|system of differential equations|matrix exponential",
+              "flags": "i",
+              "weight": 0.46
+            },
+            {
+              "label": "向量结构",
+              "source": "x'\\s*=|X'\\s*=|系数矩阵",
+              "flags": "i",
+              "weight": 0.1
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "方程组模板",
+            "steps": [
+              "写成一阶向量形式",
+              "求系数矩阵特征值与特征向量",
+              "构造基解矩阵",
+              "代入初值求特解"
+            ],
+            "pitfalls": [
+              "复特征值实化出错",
+              "特征向量线性相关",
+              "基解矩阵列向量写反"
+            ]
+          }
+        },
+        {
+          "id": "ode-stability",
+          "name": "定性与稳定性分析",
+          "discipline": "math",
+          "aliases": [
+            "定性与稳定性分析",
+            "稳定性",
+            "平衡点",
+            "相轨线",
+            "相图",
+            "李雅普诺夫",
+            "渐近稳定",
+            "定性分析",
+            "stability",
+            "phase portrait",
+            "lyapunov"
+          ],
+          "chapter": "定性理论",
+          "skills": [
+            "求平衡点",
+            "线性化",
+            "李雅普诺夫函数",
+            "相图分析"
+          ],
+          "difficulty": 5,
+          "prereqs": [
+            "ode-system"
+          ],
+          "signals": [
+            {
+              "label": "显式提到稳定性或相图",
+              "source": "稳定性|平衡点|相轨线|相图|李雅普诺夫|渐近稳定|定性分析|stability|phase portrait|lyapunov",
+              "flags": "i",
+              "weight": 0.48
+            },
+            {
+              "label": "奇点结构",
+              "source": "奇点|鞍点|结点|焦点",
+              "flags": "i",
+              "weight": 0.1
+            }
+          ],
+          "avoid": [],
+          "template": {
+            "name": "稳定性模板",
+            "steps": [
+              "求平衡点",
+              "在平衡点处线性化",
+              "由特征值或李雅普诺夫函数判断稳定性",
+              "画相图讨论长期行为"
+            ],
+            "pitfalls": [
+              "非双曲点仍只看线性化",
+              "只判类型不画相图",
+              "李雅普诺夫函数正定性未验证"
+            ]
+          }
+        }
+      ]
     }
   ]
 }
