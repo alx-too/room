@@ -220,5 +220,99 @@ export const DEMO_SETS = [
 6. 用幂级数解法求方程的级数解并确定收敛区间。
 7. 求解微分方程组，用特征值法写出基解矩阵。
 8. 求平衡点并判断其稳定性，画出相轨线。`
+  },
+  {
+    id: 'inorganic-chemistry',
+    name: '无机化学',
+    courseName: '无机化学',
+    fileName: '无机化学期末突击练习（演示）.txt',
+    expected: [
+      { number: 1, concept: 'ic-atomic-structure' },
+      { number: 2, concept: 'ic-periodic-law' },
+      { number: 3, concept: 'ic-chemical-bond' },
+      { number: 4, concept: 'ic-crystal' },
+      { number: 5, concept: 'ic-gas-solution' },
+      { number: 6, concept: 'ic-thermochem' },
+      { number: 7, concept: 'ic-equilibrium' },
+      { number: 8, concept: 'ic-acid-base' },
+      { number: 9, concept: 'ic-redox' },
+      { number: 10, concept: 'ic-coordination' },
+      { number: 11, concept: 'ic-elements' }
+    ],
+    text: `无机化学 · 期末突击练习（演示卷）
+
+1. 写出基态原子的核外电子排布式和轨道表示式，说明四个量子数的取值。
+2. 比较同周期元素的原子半径、第一电离能和电负性变化规律。
+3. 用价层电子对互斥理论判断分子空间构型，说明中心原子的杂化轨道类型。
+4. 用均摊法计算晶胞中粒子数，并判断晶体类型与熔沸点高低。
+5. 用理想气体状态方程和分压定律计算混合气体组成，并解释稀溶液的依数性。
+6. 用盖斯定律计算反应焓变，并由吉布斯自由能判断反应自发性。
+7. 写出标准平衡常数表达式，用反应商判断平衡移动方向并计算转化率。
+8. 计算弱酸溶液的 pH，说明缓冲溶液的组成和盐类水解的酸碱性。
+9. 用半反应法配平氧化还原反应，并用能斯特方程计算电极电势。
+10. 写出配合物的名称和配位数，由稳定常数计算配位平衡。
+11. 结合元素周期律比较卤素单质及其含氧酸的氧化性变化。`
+  },
+  {
+    id: 'analytical-chemistry',
+    name: '分析化学',
+    courseName: '分析化学',
+    fileName: '分析化学期末突击练习（演示）.txt',
+    expected: [
+      { number: 1, concept: 'ac-error' },
+      { number: 2, concept: 'ac-titration' },
+      { number: 3, concept: 'ac-acid-base' },
+      { number: 4, concept: 'ac-complex' },
+      { number: 5, concept: 'ac-redox' },
+      { number: 6, concept: 'ac-precipitation' },
+      { number: 7, concept: 'ac-spectro' },
+      { number: 8, concept: 'ac-separation' },
+      { number: 9, concept: 'ac-sample' },
+      { number: 10, concept: 'ac-instrument' }
+    ],
+    text: `分析化学 · 期末突击练习（演示卷）
+
+1. 计算测定数据的平均值、标准偏差和相对标准偏差，按有效数字规则修约。
+2. 用基准物质标定标准溶液浓度，说明化学计量点与滴定终点的区别。
+3. 画出酸碱滴定曲线确定 pH 突跃范围，选择合适指示剂，用双指示剂法测定混合碱。
+4. 计算 EDTA 配位滴定的条件稳定常数，说明金属指示剂的封闭现象。
+5. 用高锰酸钾法和碘量法设计氧化还原滴定，说明条件电极电势的作用。
+6. 比较莫尔法、佛尔哈德法和法扬司法的适用条件，用重量分析法计算含量。
+7. 用朗伯比尔定律和工作曲线由吸光度计算待测组分浓度。
+8. 用溶剂萃取和离子交换树脂分离干扰组分，计算回收率。
+9. 说明试样采集的代表性要求，选择酸溶或碱熔方法完成前处理。
+10. 比较气相色谱、原子吸收和电位分析法的定量依据与适用对象。`
+  },
+  {
+    id: 'organic-chemistry',
+    name: '有机化学',
+    courseName: '有机化学',
+    fileName: '有机化学期末突击练习（演示）.txt',
+    expected: [
+      { number: 1, concept: 'oc-intro' },
+      { number: 2, concept: 'oc-naming' },
+      { number: 3, concept: 'oc-stereo' },
+      { number: 4, concept: 'oc-alkane' },
+      { number: 5, concept: 'oc-alkene' },
+      { number: 6, concept: 'oc-aromatic' },
+      { number: 7, concept: 'oc-halide' },
+      { number: 8, concept: 'oc-alcohol' },
+      { number: 9, concept: 'oc-carbonyl' },
+      { number: 10, concept: 'oc-carboxyl' },
+      { number: 11, concept: 'oc-nitrogen' }
+    ],
+    text: `有机化学 · 期末突击练习（演示卷）
+
+1. 识别有机物的官能团并分类，说明诱导效应和键的极性。
+2. 用系统命名法命名化合物，按次序规则标注 R/S 和 Z/E 构型。
+3. 判断手性碳原子和对映异构体，比较纽曼投影式构象稳定性。
+4. 分析烷烃自由基卤代反应的链引发、链增长和链终止。
+5. 按马氏规则写出烯烃亲电加成产物，说明过氧化物效应。
+6. 写出苯的亲电取代反应，根据定位效应预测取代位置。
+7. 判断卤代烃发生 SN1 还是 SN2、E1 还是 E2，写格氏试剂的制备。
+8. 用卢卡斯试剂鉴别伯仲叔醇，写出醇的氧化和脱水产物。
+9. 写出醛酮的亲核加成和羟醛缩合，用银镜反应鉴别醛。
+10. 比较羧酸衍生物的亲核取代活性，写酯化反应和酯缩合。
+11. 比较胺的碱性，写重氮盐的放氮反应和偶联反应。`
   }
 ];
