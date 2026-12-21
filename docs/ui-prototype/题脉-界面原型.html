@@ -1,0 +1,765 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>题脉 · 界面设计原型</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap">
+<style>
+/* =========================================================
+   题脉 UI 原型 · 设计令牌
+   思路来源：shadcn/ui 的语义令牌体系（background/foreground、
+   card、muted、border、ring + 半径派生刻度），在此基础上补了
+   品牌色与语义状态色，全部用 CSS 变量，天然支持明暗双主题。
+   ========================================================= */
+:root {
+  --radius: 0.625rem;
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+
+  --background: oklch(0.98 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--foreground);
+  --muted: oklch(0.967 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.967 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.48 0.14 265);
+
+  /* 品牌色：与现有图标一致的深蓝，只用在标记、进度、焦点等少数位置 */
+  --brand: oklch(0.48 0.14 265);
+  --brand-foreground: oklch(0.985 0 0);
+  --brand-soft: color-mix(in oklab, var(--brand) 12%, transparent);
+
+  --success: oklch(0.6 0.13 152);
+  --warning: oklch(0.72 0.15 75);
+  --danger: oklch(0.577 0.245 27.325);
+
+  --shadow-xs: 0 1px 1px 0 rgb(0 0 0 / 0.04);
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+
+  --font-sans: "Inter", "Noto Sans SC", -apple-system, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+[data-theme="dark"] {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.7 0.12 265);
+  --brand: oklch(0.7 0.12 265);
+  --brand-soft: color-mix(in oklab, var(--brand) 18%, transparent);
+  --shadow-xs: 0 1px 1px 0 rgb(0 0 0 / 0.3);
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.4);
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+h1, h2, h3, h4, p { margin: 0; }
+button { font: inherit; color: inherit; cursor: pointer; }
+.hidden { display: none !important; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* ===== 应用骨架 ===== */
+.app { display: grid; grid-template-columns: 248px minmax(0, 1fr); min-height: 100vh; }
+
+.sidebar {
+  position: sticky; top: 0; height: 100vh;
+  display: flex; flex-direction: column; gap: 20px;
+  padding: 18px 14px;
+  background: var(--card);
+  border-right: 1px solid var(--border);
+}
+.brand { display: flex; align-items: center; gap: 10px; padding: 4px 8px; }
+.brand-mark {
+  display: grid; place-items: center;
+  width: 28px; height: 28px; border-radius: var(--radius-md);
+  background: linear-gradient(145deg, oklch(0.52 0.15 268), oklch(0.38 0.12 262));
+  color: #fff; font-size: 14px; font-weight: 600;
+}
+.brand-name { font-size: 14px; font-weight: 600; letter-spacing: -0.01em; }
+.brand-sub { display: block; font-size: 11px; color: var(--muted-foreground); font-weight: 400; letter-spacing: 0; }
+
+.nav { display: grid; gap: 2px; }
+.nav-label, .side-label {
+  padding: 0 8px; margin-bottom: 6px;
+  font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+.nav-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 10px; border: 0; border-radius: var(--radius-md);
+  background: transparent; color: var(--muted-foreground);
+  font-size: 14px; text-align: left;
+  transition: background 120ms ease, color 120ms ease;
+}
+.nav-item:hover { background: var(--accent); color: var(--foreground); }
+.nav-item.is-active { background: var(--accent); color: var(--foreground); font-weight: 500; }
+.nav-item.is-active .nav-dot { background: var(--brand); }
+.nav-dot { width: 6px; height: 6px; border-radius: 999px; background: transparent; margin-left: auto; }
+.nav-item svg { width: 16px; height: 16px; flex: none; }
+
+.side-list { display: grid; gap: 1px; }
+.side-row {
+  display: flex; align-items: center; gap: 8px;
+  padding: 6px 10px; border-radius: var(--radius-md);
+  font-size: 13px; color: var(--muted-foreground);
+}
+.side-row:hover { background: var(--accent); color: var(--foreground); }
+.side-row .count {
+  margin-left: auto; font-size: 12px; color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+.side-row.is-current { color: var(--foreground); font-weight: 500; }
+
+.side-foot { margin-top: auto; display: grid; gap: 10px; }
+.countdown {
+  border: 1px solid var(--border); border-radius: var(--radius-lg);
+  padding: 12px; background: var(--background);
+}
+.countdown-label { font-size: 12px; color: var(--muted-foreground); }
+.countdown-value { display: flex; align-items: baseline; gap: 4px; margin-top: 2px; }
+.countdown-value strong { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; }
+.countdown-value span { font-size: 12px; color: var(--muted-foreground); }
+.countdown-note { margin-top: 6px; font-size: 11px; color: var(--muted-foreground); }
+
+/* ===== 顶栏 ===== */
+.main { display: flex; flex-direction: column; min-width: 0; }
+.topbar {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; gap: 16px;
+  height: 56px; padding: 0 28px;
+  background: color-mix(in oklab, var(--background) 82%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.page-title { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+.page-crumb { font-size: 12px; color: var(--muted-foreground); }
+.topbar-right { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+
+.search {
+  display: flex; align-items: center; gap: 8px;
+  height: 34px; width: 240px; padding: 0 10px;
+  border: 1px solid var(--input); border-radius: var(--radius-md);
+  background: var(--card); color: var(--muted-foreground);
+}
+.search input { border: 0; outline: 0; background: transparent; color: var(--foreground); font: inherit; width: 100%; }
+.search svg { width: 15px; height: 15px; flex: none; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 34px; padding: 0 14px;
+  border: 1px solid transparent; border-radius: var(--radius-md);
+  background: transparent; font-size: 13px; font-weight: 500; white-space: nowrap;
+  transition: background 120ms ease, border-color 120ms ease, opacity 120ms ease;
+}
+.btn svg { width: 15px; height: 15px; flex: none; }
+.btn-primary { background: var(--primary); color: var(--primary-foreground); }
+.btn-primary:hover { opacity: 0.9; }
+.btn-outline { border-color: var(--border); background: var(--card); box-shadow: var(--shadow-xs); }
+.btn-outline:hover { background: var(--accent); }
+.btn-ghost { color: var(--muted-foreground); }
+.btn-ghost:hover { background: var(--accent); color: var(--foreground); }
+.btn-sm { height: 28px; padding: 0 10px; font-size: 12px; }
+.btn:focus-visible, .nav-item:focus-visible, .chip:focus-visible {
+  outline: 0; border-color: var(--ring);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 35%, transparent);
+}
+
+/* ===== 内容区 ===== */
+.content { padding: 24px 28px 40px; display: grid; gap: 20px; max-width: 1400px; width: 100%; }
+
+.card {
+  background: var(--card); color: var(--card-foreground);
+  border: 1px solid var(--border); border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+}
+.card-header { display: flex; align-items: flex-start; gap: 12px; padding: 18px 22px 12px; }
+.card-title { font-size: 14px; font-weight: 600; letter-spacing: -0.01em; }
+.card-desc { margin-top: 2px; font-size: 12px; color: var(--muted-foreground); }
+.card-action { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.card-content { padding: 0 22px 18px; }
+
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.stat { padding: 16px 18px; }
+.stat-label { font-size: 12px; color: var(--muted-foreground); }
+.stat-value { margin-top: 6px; font-size: 26px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; }
+.stat-foot { margin-top: 8px; display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted-foreground); }
+
+.grid-2 { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+
+/* ===== 徽标 / 标签 ===== */
+.badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px 8px; border-radius: 999px;
+  border: 1px solid transparent; font-size: 11px; font-weight: 500; white-space: nowrap;
+}
+.badge-brand { background: var(--brand-soft); color: var(--brand); }
+.badge-danger { background: color-mix(in oklab, var(--danger) 12%, transparent); color: var(--danger); }
+.badge-warning { background: color-mix(in oklab, var(--warning) 16%, transparent); color: oklch(0.52 0.13 70); }
+.badge-success { background: color-mix(in oklab, var(--success) 14%, transparent); color: oklch(0.45 0.12 152); }
+.badge-muted { background: var(--muted); color: var(--muted-foreground); }
+.badge-outline { border-color: var(--border); color: var(--muted-foreground); }
+
+/* ===== 计划列表 ===== */
+.plan-list { display: grid; }
+.plan-row {
+  display: grid; grid-template-columns: 22px minmax(0, 1fr) auto auto auto;
+  align-items: center; gap: 14px;
+  padding: 12px 22px; border-top: 1px solid var(--border);
+  transition: background 120ms ease;
+}
+.plan-row:first-child { border-top: 0; }
+.plan-row:hover { background: color-mix(in oklab, var(--accent) 60%, transparent); }
+.plan-row.is-done .plan-title { color: var(--muted-foreground); text-decoration: line-through; }
+.plan-title { font-size: 14px; font-weight: 500; }
+.plan-meta { margin-top: 2px; display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; color: var(--muted-foreground); }
+.plan-time { font-size: 12px; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+
+.check {
+  appearance: none; width: 18px; height: 18px; margin: 0;
+  border: 1px solid var(--input); border-radius: var(--radius-sm);
+  background: var(--card); display: grid; place-items: center;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+.check:checked { background: var(--brand); border-color: var(--brand); }
+.check:checked::after {
+  content: ""; width: 9px; height: 5px; margin-top: -2px;
+  border-left: 2px solid #fff; border-bottom: 2px solid #fff;
+  transform: rotate(-45deg);
+}
+.check:focus-visible { outline: 0; box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 35%, transparent); }
+
+/* ===== 进度 ===== */
+.progress { height: 8px; border-radius: 999px; background: color-mix(in oklab, var(--foreground) 10%, transparent); overflow: hidden; }
+.progress > i { display: block; height: 100%; border-radius: 999px; background: var(--brand); transition: width 500ms cubic-bezier(.2,.8,.2,1); }
+
+.mastery-list { display: grid; }
+.mastery-row { display: grid; grid-template-columns: minmax(0, 1fr) 120px 46px; align-items: center; gap: 12px; padding: 11px 0; border-top: 1px solid var(--border); }
+.mastery-row:first-child { border-top: 0; }
+.mastery-name { font-size: 13px; font-weight: 500; }
+.mastery-chapter { font-size: 11px; color: var(--muted-foreground); }
+.mastery-pct { font-size: 12px; text-align: right; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  height: 26px; padding: 0 10px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--card);
+  font-size: 12px; color: var(--muted-foreground);
+  transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+.chip:hover { background: var(--accent); color: var(--foreground); }
+.chip.is-active { background: var(--foreground); color: var(--background); border-color: var(--foreground); }
+
+/* ===== 诊断 ===== */
+.question {
+  padding: 14px 16px; border-radius: var(--radius-lg);
+  background: var(--muted); border: 1px solid var(--border);
+  font-size: 13.5px; line-height: 1.7;
+}
+.hit { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
+.hit-name { font-size: 14px; font-weight: 600; }
+.hit-score { margin-left: auto; display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted-foreground); }
+.hit-bar { width: 96px; }
+.sub-label { margin-top: 16px; font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); }
+.candidates { display: grid; gap: 8px; margin-top: 8px; }
+.candidate { display: grid; grid-template-columns: minmax(0, 1fr) 140px 40px; align-items: center; gap: 12px; font-size: 13px; }
+.signals { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.signal {
+  padding: 2px 8px; border-radius: var(--radius-sm);
+  border: 1px solid var(--border); background: var(--card);
+  font-family: var(--font-mono); font-size: 11.5px; color: var(--muted-foreground);
+}
+.steps { display: grid; gap: 8px; margin-top: 10px; padding: 0; list-style: none; }
+.steps li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; font-size: 13px; }
+.step-no {
+  display: grid; place-items: center; width: 20px; height: 20px; border-radius: 999px;
+  background: var(--muted); color: var(--muted-foreground); font-size: 11px; font-weight: 600;
+}
+.note { margin-top: 14px; padding: 10px 12px; border-radius: var(--radius-md); background: var(--muted); font-size: 12px; color: var(--muted-foreground); }
+
+/* ===== 课程包 ===== */
+.packs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.pack { padding: 14px 16px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--card); transition: border-color 120ms ease, background 120ms ease; }
+.pack:hover { border-color: color-mix(in oklab, var(--brand) 45%, var(--border)); background: color-mix(in oklab, var(--accent) 45%, transparent); }
+.pack-name { font-size: 13.5px; font-weight: 600; }
+.pack-meta { margin-top: 6px; display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted-foreground); }
+
+/* ===== 计划视图 ===== */
+.day { display: grid; gap: 0; }
+.day-head { display: flex; align-items: baseline; gap: 10px; padding: 16px 22px 10px; }
+.day-title { font-size: 14px; font-weight: 600; }
+.day-sub { font-size: 12px; color: var(--muted-foreground); }
+
+.footer-note { padding: 4px 2px; font-size: 12px; color: var(--muted-foreground); }
+
+@media (max-width: 1120px) {
+  .app { grid-template-columns: 1fr; }
+  .sidebar { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--border); }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-2 { grid-template-columns: 1fr; }
+  .packs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- ===== 侧边栏 ===== -->
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark">题</span>
+      <span>
+        <span class="brand-name">题脉</span>
+        <span class="brand-sub">理工科复习工作台</span>
+      </span>
+    </div>
+
+    <nav class="nav" aria-label="主导航">
+      <span class="nav-label">工作区</span>
+      <button class="nav-item is-active" data-view-target="view-dashboard" data-title="工作台">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+        <span>工作台</span><span class="nav-dot"></span>
+      </button>
+      <button class="nav-item" data-view-target="view-plan" data-title="复习计划">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v3M16 3v3M4 9h16M5 6h14a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Z"/></svg>
+        <span>复习计划</span><span class="nav-dot"></span>
+      </button>
+      <button class="nav-item" data-view-target="view-diagnose" data-title="题目诊断">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M4 12h16M4 19h10"/></svg>
+        <span>题目诊断</span><span class="nav-dot"></span>
+      </button>
+      <button class="nav-item" data-view-target="view-packs" data-title="课程包">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5Z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/></svg>
+        <span>课程包</span><span class="nav-dot"></span>
+      </button>
+    </nav>
+
+    <div>
+      <span class="side-label">课程</span>
+      <div class="side-list">
+        <div class="side-row is-current"><span>物理化学</span><span class="count">12</span></div>
+        <div class="side-row"><span>高等数学</span><span class="count">22</span></div>
+        <div class="side-row"><span>概率统计</span><span class="count">14</span></div>
+        <div class="side-row"><span>线性代数</span><span class="count">12</span></div>
+        <div class="side-row"><span>有机化学</span><span class="count">11</span></div>
+        <div class="side-row"><span>无机化学</span><span class="count">11</span></div>
+      </div>
+    </div>
+
+    <div class="side-foot">
+      <div class="countdown">
+        <span class="countdown-label">距离期末考试</span>
+        <span class="countdown-value"><strong class="num">12</strong><span>天</span></span>
+        <span class="countdown-note">示例数据 · 考试日期可在导入时设置</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===== 主区域 ===== -->
+  <div class="main">
+    <header class="topbar">
+      <span class="page-title" id="pageTitle">工作台</span>
+      <span class="page-crumb">物理化学 · 期末复习</span>
+      <div class="topbar-right">
+        <label class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="globalSearch" type="search" placeholder="搜索知识点、题目…">
+        </label>
+        <button class="btn btn-outline" id="themeToggle" type="button" aria-label="切换明暗主题">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6.5 6.5 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <span>主题</span>
+        </button>
+        <button class="btn btn-primary" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0L8 8m4-4 4 4M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"/></svg>
+          <span>导入作业</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="content">
+      <!-- ===== 视图：工作台 ===== -->
+      <section id="view-dashboard" class="view">
+        <div class="stats">
+          <div class="card stat">
+            <span class="stat-label">今日计划</span>
+            <div class="stat-value num" id="statPlan">2/5</div>
+            <div class="stat-foot"><span>已完成任务</span></div>
+          </div>
+          <div class="card stat">
+            <span class="stat-label">待首诊知识点</span>
+            <div class="stat-value num">8</div>
+            <div class="stat-foot"><span class="badge badge-warning">需先摸底</span></div>
+          </div>
+          <div class="card stat">
+            <span class="stat-label">平均掌握度</span>
+            <div class="stat-value num">41%</div>
+            <div class="stat-foot"><span>基于已诊断题目</span></div>
+          </div>
+          <div class="card stat">
+            <span class="stat-label">已识别题目</span>
+            <div class="stat-value num">36</div>
+            <div class="stat-foot"><span class="badge badge-success">全部本地解析</span></div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:20px">
+          <!-- 今日计划 -->
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">今日复习计划</h2>
+                <p class="card-desc">按前置关系、难度与掌握度排序；勾选后自动重排后续任务。</p>
+              </div>
+              <div class="card-action">
+                <span class="badge badge-muted num" id="planProgressLabel">2 / 5</span>
+              </div>
+            </div>
+            <div class="card-content">
+              <div class="progress"><i id="planBar" style="width:40%"></i></div>
+            </div>
+            <div class="plan-list" id="planList">
+              <div class="plan-row is-done">
+                <input class="check" type="checkbox" checked aria-label="完成">
+                <div>
+                  <div class="plan-title">热力学第一定律 · 状态函数与路径函数</div>
+                  <div class="plan-meta"><span>第三章</span><span>·</span><span>首诊</span></div>
+                </div>
+                <span class="badge badge-danger">优先</span>
+                <span class="plan-time">30 分钟</span>
+                <button class="btn btn-ghost btn-sm" type="button">开始</button>
+              </div>
+              <div class="plan-row is-done">
+                <input class="check" type="checkbox" checked aria-label="完成">
+                <div>
+                  <div class="plan-title">气体 pVT 关系 · 理想气体状态方程</div>
+                  <div class="plan-meta"><span>第一章</span><span>·</span><span>巩固</span></div>
+                </div>
+                <span class="badge badge-muted">常规</span>
+                <span class="plan-time">20 分钟</span>
+                <button class="btn btn-ghost btn-sm" type="button">开始</button>
+              </div>
+              <div class="plan-row">
+                <input class="check" type="checkbox" aria-label="完成">
+                <div>
+                  <div class="plan-title">化学平衡 · 平衡常数与转化率</div>
+                  <div class="plan-meta"><span>第五章</span><span>·</span><span>补弱</span><span>·</span><span>前置：热力学第二定律</span></div>
+                </div>
+                <span class="badge badge-danger">优先</span>
+                <span class="plan-time">45 分钟</span>
+                <button class="btn btn-ghost btn-sm" type="button">开始</button>
+              </div>
+              <div class="plan-row">
+                <input class="check" type="checkbox" aria-label="完成">
+                <div>
+                  <div class="plan-title">相律与单组分相平衡</div>
+                  <div class="plan-meta"><span>第六章</span><span>·</span><span>首诊</span></div>
+                </div>
+                <span class="badge badge-warning">待摸底</span>
+                <span class="plan-time">25 分钟</span>
+                <button class="btn btn-ghost btn-sm" type="button">开始</button>
+              </div>
+              <div class="plan-row">
+                <input class="check" type="checkbox" aria-label="完成">
+                <div>
+                  <div class="plan-title">电化学 · 能斯特方程</div>
+                  <div class="plan-meta"><span>第八章</span><span>·</span><span>巩固</span></div>
+                </div>
+                <span class="badge badge-muted">常规</span>
+                <span class="plan-time">20 分钟</span>
+                <button class="btn btn-ghost btn-sm" type="button">开始</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 掌握度 -->
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">知识点掌握度</h2>
+                <p class="card-desc">未诊断的知识点会先进入首诊任务。</p>
+              </div>
+            </div>
+            <div class="card-content">
+              <div class="chips" id="masteryFilter">
+                <button class="chip is-active" data-filter="all" type="button">全部</button>
+                <button class="chip" data-filter="weak" type="button">薄弱</button>
+                <button class="chip" data-filter="new" type="button">待首诊</button>
+              </div>
+              <div class="mastery-list" id="masteryList" style="margin-top:10px">
+                <div class="mastery-row" data-state="mid">
+                  <div><div class="mastery-name">热力学第一定律</div><div class="mastery-chapter">第三章</div></div>
+                  <div class="progress"><i style="width:62%"></i></div>
+                  <span class="mastery-pct">62%</span>
+                </div>
+                <div class="mastery-row" data-state="weak">
+                  <div><div class="mastery-name">化学平衡</div><div class="mastery-chapter">第五章</div></div>
+                  <div class="progress"><i style="width:35%"></i></div>
+                  <span class="mastery-pct">35%</span>
+                </div>
+                <div class="mastery-row" data-state="new">
+                  <div><div class="mastery-name">相律与单组分相平衡</div><div class="mastery-chapter">第六章</div></div>
+                  <div class="progress"><i style="width:0%"></i></div>
+                  <span class="mastery-pct">待诊</span>
+                </div>
+                <div class="mastery-row" data-state="weak">
+                  <div><div class="mastery-name">电化学</div><div class="mastery-chapter">第八章</div></div>
+                  <div class="progress"><i style="width:48%"></i></div>
+                  <span class="mastery-pct">48%</span>
+                </div>
+                <div class="mastery-row" data-state="mid">
+                  <div><div class="mastery-name">动力学基础</div><div class="mastery-chapter">第九章</div></div>
+                  <div class="progress"><i style="width:71%"></i></div>
+                  <span class="mastery-pct">71%</span>
+                </div>
+                <div class="mastery-row" data-state="new">
+                  <div><div class="mastery-name">界面与胶体</div><div class="mastery-chapter">第十一章</div></div>
+                  <div class="progress"><i style="width:0%"></i></div>
+                  <span class="mastery-pct">待诊</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- 最近诊断 -->
+        <article class="card" style="margin-top:20px">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">最近一次题目诊断</h2>
+              <p class="card-desc">每道题都能看到命中依据、候选与冲突修正，可人工校正。</p>
+            </div>
+            <div class="card-action">
+              <button class="btn btn-outline btn-sm" type="button" data-view-jump="view-diagnose">查看全部</button>
+            </div>
+          </div>
+          <div class="card-content">
+            <div class="question">
+              在 298 K 时，反应 N₂(g) + 3H₂(g) ⇌ 2NH₃(g) 的 Δ<sub>r</sub>H<sub>m</sub>⊖ = −92.4 kJ·mol⁻¹。若升高温度，平衡常数 K 将如何变化？请说明理由。
+            </div>
+            <div class="hit">
+              <span class="badge badge-brand">命中考点</span>
+              <span class="hit-name">化学平衡</span>
+              <span class="hit-score"><span class="num">置信度 96%</span><span class="progress hit-bar"><i style="width:96%"></i></span></span>
+            </div>
+            <div class="sub-label">候选考点</div>
+            <div class="candidates">
+              <div class="candidate"><span>化学平衡</span><span class="progress"><i style="width:96%"></i></span><span class="mastery-pct">96%</span></div>
+              <div class="candidate"><span>热力学第二定律与熵</span><span class="progress"><i style="width:41%"></i></span><span class="mastery-pct">41%</span></div>
+              <div class="candidate"><span>热化学</span><span class="progress"><i style="width:22%"></i></span><span class="mastery-pct">22%</span></div>
+            </div>
+            <div class="sub-label">结构信号</div>
+            <div class="signals">
+              <span class="signal">平衡常数</span>
+              <span class="signal">ΔrHm⊖</span>
+              <span class="signal">升高温度</span>
+              <span class="signal">可逆反应</span>
+            </div>
+            <div class="sub-label">解题模板</div>
+            <ol class="steps">
+              <li><span class="step-no">1</span><span>判断反应热效应：Δ<sub>r</sub>H<sub>m</sub>⊖ &lt; 0，为放热反应。</span></li>
+              <li><span class="step-no">2</span><span>写出范特霍夫方程：d ln K / dT = Δ<sub>r</sub>H<sub>m</sub>⊖ / (RT²)。</span></li>
+              <li><span class="step-no">3</span><span>升温使 K 减小，平衡向逆反应方向移动。</span></li>
+            </ol>
+            <p class="note">冲突修正：本题未触发排除规则；“热化学”因缺少生成焓与 Hess 定律语境被降权。</p>
+          </div>
+        </article>
+
+        <p class="footer-note" style="margin-top:16px">界面原型 · 布局与交互可点击体验；掌握度、题量、倒计时等为示例数据，课程包数量与考点名称取自现有课程包。</p>
+      </section>
+
+      <!-- ===== 视图：复习计划 ===== -->
+      <section id="view-plan" class="view hidden">
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">三日复习安排</h2>
+              <p class="card-desc">优先补前置与薄弱点；诊断结果更新后自动重排。</p>
+            </div>
+            <div class="card-action"><span class="badge badge-outline">示例数据</span></div>
+          </div>
+          <div class="day">
+            <div class="day-head"><span class="day-title">今天</span><span class="day-sub">12 月 17 日 · 5 项 · 140 分钟</span></div>
+            <div class="plan-list">
+              <div class="plan-row"><input class="check" type="checkbox" checked aria-label="完成"><div><div class="plan-title">热力学第一定律 · 状态函数与路径函数</div><div class="plan-meta"><span>第三章</span><span>·</span><span>首诊</span></div></div><span class="badge badge-danger">优先</span><span class="plan-time">30 分钟</span><button class="btn btn-ghost btn-sm" type="button">开始</button></div>
+              <div class="plan-row"><input class="check" type="checkbox" aria-label="完成"><div><div class="plan-title">化学平衡 · 平衡常数与转化率</div><div class="plan-meta"><span>第五章</span><span>·</span><span>补弱</span></div></div><span class="badge badge-danger">优先</span><span class="plan-time">45 分钟</span><button class="btn btn-ghost btn-sm" type="button">开始</button></div>
+              <div class="plan-row"><input class="check" type="checkbox" aria-label="完成"><div><div class="plan-title">相律与单组分相平衡</div><div class="plan-meta"><span>第六章</span><span>·</span><span>首诊</span></div></div><span class="badge badge-warning">待摸底</span><span class="plan-time">25 分钟</span><button class="btn btn-ghost btn-sm" type="button">开始</button></div>
+            </div>
+            <div class="day-head"><span class="day-title">明天</span><span class="day-sub">12 月 18 日 · 4 项 · 120 分钟</span></div>
+            <div class="plan-list">
+              <div class="plan-row"><input class="check" type="checkbox" aria-label="完成"><div><div class="plan-title">热力学第二定律与熵</div><div class="plan-meta"><span>第四章</span><span>·</span><span>补弱</span></div></div><span class="badge badge-danger">优先</span><span class="plan-time">40 分钟</span><button class="btn btn-ghost btn-sm" type="button">开始</button></div>
+              <div class="plan-row"><input class="check" type="checkbox" aria-label="完成"><div><div class="plan-title">溶液与二组分相图</div><div class="plan-meta"><span>第七章</span><span>·</span><span>首诊</span></div></div><span class="badge badge-warning">待摸底</span><span class="plan-time">30 分钟</span><button class="btn btn-ghost btn-sm" type="button">开始</button></div>
+              <div class="plan-row"><input class="check" type="checkbox" aria-label="完成"><div><div class="plan-title">电化学 · 能斯特方程</div><div class="plan-meta"><span>第八章</span><span>·</span><span>巩固</span></div></div><span class="badge badge-muted">常规</span><span class="plan-time">25 分钟</span><button class="btn btn-ghost btn-sm" type="button">开始</button></div>
+            </div>
+            <div class="day-head"><span class="day-title">后天</span><span class="day-sub">12 月 19 日 · 3 项 · 95 分钟</span></div>
+            <div class="plan-list">
+              <div class="plan-row"><input class="check" type="checkbox" aria-label="完成"><div><div class="plan-title">动力学基础 · 一级反应积分式</div><div class="plan-meta"><span>第九章</span><span>·</span><span>巩固</span></div></div><span class="badge badge-muted">常规</span><span class="plan-time">35 分钟</span><button class="btn btn-ghost btn-sm" type="button">开始</button></div>
+              <div class="plan-row"><input class="check" type="checkbox" aria-label="完成"><div><div class="plan-title">复杂反应机理</div><div class="plan-meta"><span>第十章</span><span>·</span><span>首诊</span></div></div><span class="badge badge-warning">待摸底</span><span class="plan-time">30 分钟</span><button class="btn btn-ghost btn-sm" type="button">开始</button></div>
+              <div class="plan-row"><input class="check" type="checkbox" aria-label="完成"><div><div class="plan-title">界面与胶体</div><div class="plan-meta"><span>第十一章</span><span>·</span><span>快速回顾</span></div></div><span class="badge badge-muted">常规</span><span class="plan-time">30 分钟</span><button class="btn btn-ghost btn-sm" type="button">开始</button></div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ===== 视图：题目诊断 ===== -->
+      <section id="view-diagnose" class="view hidden">
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">题目诊断</h2>
+              <p class="card-desc">候选考点、置信度、结构信号与解题模板。</p>
+            </div>
+            <div class="card-action"><span class="badge badge-outline">示例数据</span></div>
+          </div>
+          <div class="card-content" style="display:grid;gap:18px">
+            <div>
+              <div class="question">在 298 K 时，反应 N₂(g) + 3H₂(g) ⇌ 2NH₃(g) 的 Δ<sub>r</sub>H<sub>m</sub>⊖ = −92.4 kJ·mol⁻¹。若升高温度，平衡常数 K 将如何变化？</div>
+              <div class="hit"><span class="badge badge-brand">命中</span><span class="hit-name">化学平衡</span><span class="hit-score"><span class="num">96%</span><span class="progress hit-bar"><i style="width:96%"></i></span></span></div>
+            </div>
+            <div>
+              <div class="question">1 mol 理想气体由 273 K、101.325 kPa 经等温可逆膨胀至原体积的 2 倍，求 Q、W、ΔU 与 ΔH。</div>
+              <div class="hit"><span class="badge badge-brand">命中</span><span class="hit-name">热力学第一定律</span><span class="hit-score"><span class="num">93%</span><span class="progress hit-bar"><i style="width:93%"></i></span></span></div>
+            </div>
+            <div>
+              <div class="question">298 K 时将 Ag 电极插入 0.01 mol·L⁻¹ AgNO₃ 溶液，写出电极反应并计算电极电势（E⊖(Ag⁺/Ag) = 0.799 V）。</div>
+              <div class="hit"><span class="badge badge-brand">命中</span><span class="hit-name">电化学</span><span class="hit-score"><span class="num">89%</span><span class="progress hit-bar"><i style="width:89%"></i></span></span></div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ===== 视图：课程包 ===== -->
+      <section id="view-packs" class="view hidden">
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">课程包</h2>
+              <p class="card-desc">12 门学科 · 143 个知识点 · 全部本地规则，无大模型依赖。</p>
+            </div>
+            <div class="card-action">
+              <label class="search" style="width:200px">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                <input id="packSearch" type="search" placeholder="筛选学科…">
+              </label>
+            </div>
+          </div>
+          <div class="card-content">
+            <div class="packs" id="packGrid">
+              <div class="pack"><div class="pack-name">高等数学</div><div class="pack-meta"><span class="num">22 个知识点</span><span class="badge badge-muted">公共基础</span></div></div>
+              <div class="pack"><div class="pack-name">概率统计</div><div class="pack-meta"><span class="num">14 个知识点</span><span class="badge badge-muted">公共基础</span></div></div>
+              <div class="pack"><div class="pack-name">线性代数</div><div class="pack-meta"><span class="num">12 个知识点</span><span class="badge badge-muted">公共基础</span></div></div>
+              <div class="pack"><div class="pack-name">数据结构与算法</div><div class="pack-meta"><span class="num">12 个知识点</span><span class="badge badge-muted">计算机类</span></div></div>
+              <div class="pack"><div class="pack-name">物理化学</div><div class="pack-meta"><span class="num">12 个知识点</span><span class="badge badge-brand">化工核心</span></div></div>
+              <div class="pack"><div class="pack-name">大学物理</div><div class="pack-meta"><span class="num">11 个知识点</span><span class="badge badge-muted">理工基础</span></div></div>
+              <div class="pack"><div class="pack-name">无机化学</div><div class="pack-meta"><span class="num">11 个知识点</span><span class="badge badge-muted">专业基础</span></div></div>
+              <div class="pack"><div class="pack-name">有机化学</div><div class="pack-meta"><span class="num">11 个知识点</span><span class="badge badge-muted">专业基础</span></div></div>
+              <div class="pack"><div class="pack-name">离散数学</div><div class="pack-meta"><span class="num">10 个知识点</span><span class="badge badge-muted">计算机类</span></div></div>
+              <div class="pack"><div class="pack-name">电路分析基础</div><div class="pack-meta"><span class="num">10 个知识点</span><span class="badge badge-muted">电类基础</span></div></div>
+              <div class="pack"><div class="pack-name">分析化学</div><div class="pack-meta"><span class="num">10 个知识点</span><span class="badge badge-muted">专业基础</span></div></div>
+              <div class="pack"><div class="pack-name">常微分方程</div><div class="pack-meta"><span class="num">8 个知识点</span><span class="badge badge-muted">数学基础</span></div></div>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script>
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+/* 视图切换 */
+function showView(id) {
+  $$('.view').forEach((v) => v.classList.toggle('hidden', v.id !== id));
+  const btn = $(`[data-view-target="${id}"]`);
+  $$('[data-view-target]').forEach((b) => b.classList.toggle('is-active', b === btn));
+  if (btn) $('#pageTitle').textContent = btn.dataset.title;
+}
+$$('[data-view-target]').forEach((btn) => btn.addEventListener('click', () => showView(btn.dataset.viewTarget)));
+$$('[data-view-jump]').forEach((btn) => btn.addEventListener('click', () => showView(btn.dataset.viewJump)));
+
+/* 明暗主题 */
+const root = document.documentElement;
+const saved = localStorage.getItem('timai-proto-theme');
+if (saved) root.dataset.theme = saved;
+$('#themeToggle').addEventListener('click', () => {
+  const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  root.dataset.theme = next;
+  localStorage.setItem('timai-proto-theme', next);
+});
+
+/* 计划勾选 → 进度与统计联动 */
+function refreshPlan() {
+  const boxes = $$('#planList .check');
+  const done = boxes.filter((b) => b.checked).length;
+  const total = boxes.length;
+  $('#planProgressLabel').textContent = `${done} / ${total}`;
+  $('#statPlan').textContent = `${done}/${total}`;
+  $('#planBar').style.width = `${(done / total) * 100}%`;
+  boxes.forEach((b) => b.closest('.plan-row').classList.toggle('is-done', b.checked));
+}
+$$('.check').forEach((box) => box.addEventListener('change', refreshPlan));
+
+/* “开始”按钮：切换进行中状态 */
+$$('.plan-row .btn').forEach((btn) => btn.addEventListener('click', () => {
+  const running = btn.dataset.running === '1';
+  btn.dataset.running = running ? '0' : '1';
+  btn.textContent = running ? '开始' : '进行中';
+}));
+
+/* 掌握度筛选 */
+$$('#masteryFilter .chip').forEach((chip) => chip.addEventListener('click', () => {
+  $$('#masteryFilter .chip').forEach((c) => c.classList.toggle('is-active', c === chip));
+  const f = chip.dataset.filter;
+  $$('#masteryList .mastery-row').forEach((row) => {
+    row.classList.toggle('hidden', f !== 'all' && row.dataset.state !== f);
+  });
+}));
+
+/* 课程包筛选 */
+$('#packSearch').addEventListener('input', (e) => {
+  const q = e.target.value.trim().toLowerCase();
+  $$('#packGrid .pack').forEach((card) => {
+    card.classList.toggle('hidden', q && !card.textContent.toLowerCase().includes(q));
+  });
+});
+
+/* 顶栏搜索：跳到课程包并筛选 */
+$('#globalSearch').addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter') return;
+  showView('view-packs');
+  $('#packSearch').value = e.target.value;
+  $('#packSearch').dispatchEvent(new Event('input'));
+});
+
+refreshPlan();
+</script>
+</body>
+</html>
