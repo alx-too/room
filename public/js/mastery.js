@@ -1,4 +1,6 @@
 ﻿import { rebuildDerived } from './analyzer.js';
+import { toLocalDateString } from './date-utils.js';
+import { reviewState } from './forgetting.js';
 
 export const ATTEMPT_RESULTS = {
   correct: { label: '答对', score: 1, tone: 'green' },
@@ -6,19 +8,30 @@ export const ATTEMPT_RESULTS = {
   wrong: { label: '做错', score: 0, tone: 'red' }
 };
 
-export function recordQuestionAttempt(analysis, questionId, result) {
+export function recordQuestionAttempt(analysis, questionId, result, now = new Date()) {
   const question = analysis.questions?.find(item => item.id === questionId);
   const outcome = ATTEMPT_RESULTS[result];
   if (!question || !outcome) return analysis;
 
-  const now = new Date().toISOString();
+  const nowIso = now.toISOString();
+  const today = toLocalDateString(now);
+
+  // 同一题同一天重复标记相同结果不重复计分，避免反复点击把掌握度刷高。
+  const duplicate = (analysis.attempts || []).some(attempt =>
+    attempt.questionId === questionId
+    && attempt.result === result
+    && toLocalDateString(new Date(attempt.at)) === today
+  );
+  analysis.lastAttemptDuplicate = duplicate;
+  if (duplicate) return rebuildDerived(analysis, now);
+
   const attempt = {
     id: `attempt-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
     questionId,
     result,
     label: outcome.label,
     score: outcome.score,
-    at: now,
+    at: nowIso,
     conceptIds: [...(question.conceptIds || [])]
   };
 
@@ -34,7 +47,7 @@ export function recordQuestionAttempt(analysis, questionId, result) {
       correct: 0,
       partial: 0,
       wrong: 0,
-      firstAttemptAt: now
+      firstAttemptAt: nowIso
     };
     const score = Math.round((previous.score * 0.65 + outcome.score * 0.35) * 100) / 100;
     analysis.mastery[conceptId] = {
@@ -44,12 +57,12 @@ export function recordQuestionAttempt(analysis, questionId, result) {
       correct: previous.correct + (result === 'correct' ? 1 : 0),
       partial: previous.partial + (result === 'partial' ? 1 : 0),
       wrong: previous.wrong + (result === 'wrong' ? 1 : 0),
-      lastAttemptAt: now,
+      lastAttemptAt: nowIso,
       lastResult: result
     };
   }
 
-  return rebuildDerived(analysis);
+  return rebuildDerived(analysis, now);
 }
 
 export function selectDiagnosticQuestions(analysis, limit = 8) {
@@ -86,14 +99,19 @@ export function selectDiagnosticQuestions(analysis, limit = 8) {
   return selected;
 }
 
-export function masterySummary(analysis) {
+/** 掌握度汇总：使用考虑遗忘衰减后的有效掌握度。 */
+export function masterySummary(analysis, now = new Date()) {
   const records = Object.values(analysis?.mastery || {});
-  if (!records.length) return { diagnosed: 0, average: null, weak: 0, stable: 0 };
-  const average = records.reduce((sum, record) => sum + Number(record.score || 0), 0) / records.length;
+  if (!records.length) return { diagnosed: 0, average: null, weak: 0, stable: 0, due: 0 };
+  const states = records.map(record => reviewState(record, now)).filter(Boolean);
+  if (!states.length) return { diagnosed: 0, average: null, weak: 0, stable: 0, due: 0 };
+
+  const average = states.reduce((sum, state) => sum + state.effective, 0) / states.length;
   return {
     diagnosed: records.reduce((sum, record) => sum + Number(record.attempts || 0), 0),
     average: Math.round(average * 100),
-    weak: records.filter(record => record.score < 0.5).length,
-    stable: records.filter(record => record.score >= 0.78).length
+    weak: states.filter(state => state.effective < 0.5).length,
+    stable: states.filter(state => state.effective >= 0.78).length,
+    due: states.filter(state => state.isDue).length
   };
 }

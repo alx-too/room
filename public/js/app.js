@@ -4,6 +4,7 @@
   applyQuestionOverride,
   classificationStatusText,
   getConceptOptions,
+  toLocalDateString,
   toMarkdown
 } from './analyzer.js';
 import { parseFile } from './file-parser.js';
@@ -13,7 +14,26 @@ import {
   recordQuestionAttempt,
   selectDiagnosticQuestions
 } from './mastery.js';
-import { clearWorkspace, loadWorkspace, saveWorkspace } from './storage.js';
+import {
+  MISTAKE_TAGS,
+  dayProgress,
+  isTaskDone,
+  selectWrongQuestions,
+  setMistakeTag,
+  setTaskCompleted,
+  wrongSummary
+} from './progress.js';
+import {
+  deleteWorkspace,
+  estimateStorageUsage,
+  exportWorkspacePayload,
+  getActiveWorkspaceId,
+  importWorkspacePayload,
+  listWorkspaces,
+  loadWorkspace,
+  saveWorkspace,
+  setActiveWorkspaceId
+} from './storage.js';
 import { SUBJECT_OPTIONS } from './subject-packs.js';
 import { DEMO_SETS } from '../data/demo-subjects.js';
 
@@ -23,7 +43,8 @@ const state = {
   documents: [],
   analysis: null,
   localBaseline: null,
-  isClassifying: false
+  isClassifying: false,
+  workspaceId: null
 };
 
 const els = {
@@ -64,17 +85,22 @@ const els = {
   exportMarkdown: document.querySelector('#exportMarkdown'),
   exportJson: document.querySelector('#exportJson'),
   printButton: document.querySelector('#printButton'),
-  clearWorkspaceButton: document.querySelector('#clearWorkspaceButton')
+  clearWorkspaceButton: document.querySelector('#clearWorkspaceButton'),
+  workspaceSelect: document.querySelector('#workspaceSelect'),
+  newWorkspaceButton: document.querySelector('#newWorkspaceButton'),
+  importWorkspaceButton: document.querySelector('#importWorkspaceButton'),
+  exportWorkspaceButton: document.querySelector('#exportWorkspaceButton'),
+  workspaceImportFile: document.querySelector('#workspaceImportFile'),
+  wrongBookList: document.querySelector('#wrongBookList'),
+  wrongBookStatus: document.querySelector('#wrongBookStatus'),
+  planTodayOnly: document.querySelector('#planTodayOnly')
 };
 
 init();
 
 function init() {
   populateSubjectOptions();
-  const nextWeek = new Date();
-  nextWeek.setDate(nextWeek.getDate() + 7);
-  els.examDate.value = nextWeek.toISOString().slice(0, 10);
-  els.examDate.min = new Date().toISOString().slice(0, 10);
+  resetFormDefaults();
 
   els.fileInput.addEventListener('change', () => addFiles(els.fileInput.files));
   els.dropzone.addEventListener('dragover', event => {
@@ -103,7 +129,7 @@ els.demoOrganicChemistry.addEventListener('click', () => loadDemo('organic-chemi
 els.demoPhysicalChemistry.addEventListener('click', () => loadDemo('physical-chemistry'));
   els.llmClassifyButton.addEventListener('click', handleLLMClassify);
   els.resetLocalButton.addEventListener('click', resetLocalAnalysis);
-  els.clearWorkspaceButton.addEventListener('click', resetWorkspace);
+  els.clearWorkspaceButton.addEventListener('click', deleteCurrentWorkspace);
   els.exportMarkdown.addEventListener('click', () => {
     if (!state.analysis) return;
     downloadText(`${safeFileName(els.courseName.value)}-复习计划.md`, toMarkdown(state.analysis), 'text/markdown');
@@ -114,7 +140,33 @@ els.demoPhysicalChemistry.addEventListener('click', () => loadDemo('physical-che
   });
   els.printButton.addEventListener('click', () => window.print());
 
+  els.workspaceSelect.addEventListener('change', handleWorkspaceSwitch);
+  els.newWorkspaceButton.addEventListener('click', () => {
+    if (state.analysis) persistWorkspace(true);
+    startNewWorkspace();
+    setStatus('已新建空白课程，导入材料后生成复习计划。', 'success');
+  });
+  els.importWorkspaceButton.addEventListener('click', () => els.workspaceImportFile.click());
+  els.workspaceImportFile.addEventListener('change', handleWorkspaceImport);
+  els.exportWorkspaceButton.addEventListener('click', handleWorkspaceExport);
+  els.planTodayOnly?.addEventListener('change', () => {
+    if (state.analysis) renderPlan(state.analysis);
+  });
+
+  renderWorkspaceBar();
   restoreWorkspace();
+}
+
+function resetFormDefaults() {
+  const today = new Date();
+  const nextWeek = new Date(today);
+  nextWeek.setDate(today.getDate() + 7);
+  els.courseName.value = '我的课程';
+  els.subjectPack.value = 'auto';
+  els.examDate.min = toLocalDateString(today);
+  els.examDate.value = toLocalDateString(nextWeek);
+  els.dailyMinutes.value = '120';
+  els.intensity.value = 'balanced';
 }
 
 function populateSubjectOptions() {
@@ -127,15 +179,44 @@ function populateSubjectOptions() {
   }
 }
 
-function restoreWorkspace() {
-  const saved = loadWorkspace();
-  if (!saved) return;
-  state.documents = saved.documents || [];
+function renderWorkspaceBar() {
+  if (!els.workspaceSelect) return;
+  const items = listWorkspaces();
+  els.workspaceSelect.replaceChildren();
+
+  if (!items.length) {
+    const empty = document.createElement('option');
+    empty.value = '';
+    empty.textContent = '暂无已保存课程';
+    empty.disabled = true;
+    empty.selected = true;
+    els.workspaceSelect.appendChild(empty);
+    els.workspaceSelect.disabled = true;
+    return;
+  }
+
+  els.workspaceSelect.disabled = false;
+  for (const item of items) {
+    const option = document.createElement('option');
+    option.value = item.id;
+    const mastery = item.averageMastery == null ? '未诊断' : `掌握度 ${item.averageMastery}%`;
+    option.textContent = `${item.name} · ${item.questionCount} 题 · ${mastery}`;
+    option.selected = item.id === state.workspaceId;
+    els.workspaceSelect.appendChild(option);
+  }
+}
+
+function applyWorkspace(saved, message = '') {
+  state.workspaceId = saved.id || null;
+  state.files = [];
   state.filesMeta = saved.filesMeta || [];
+  state.documents = [];
   state.analysis = saved.analysis;
   state.localBaseline = structuredClone(saved.analysis);
+  els.fileInput.value = '';
 
   const options = saved.analysis.options || {};
+  resetFormDefaults();
   els.courseName.value = options.courseName || els.courseName.value;
   els.subjectPack.value = options.subjectPack || 'auto';
   els.examDate.value = options.examDate || els.examDate.value;
@@ -145,7 +226,107 @@ function restoreWorkspace() {
   renderFileList();
   renderAnalysis(state.analysis);
   els.results.classList.remove('hidden');
-  setStatus(`已恢复上次工作区（保存于 ${formatDateTime(saved.savedAt)}）。`, 'success');
+  renderWorkspaceBar();
+  setStatus(message || `已恢复课程「${options.courseName || '未命名课程'}」（保存于 ${formatDateTime(saved.savedAt)}）。`, 'success');
+}
+
+function restoreWorkspace() {
+  const activeId = getActiveWorkspaceId();
+  const saved = activeId ? loadWorkspace(activeId) : null;
+  if (!saved) {
+    renderWorkspaceBar();
+    return;
+  }
+  applyWorkspace(saved);
+}
+
+function startNewWorkspace() {
+  state.workspaceId = null;
+  state.files = [];
+  state.filesMeta = [];
+  state.documents = [];
+  state.analysis = null;
+  state.localBaseline = null;
+  els.fileInput.value = '';
+  resetFormDefaults();
+  renderFileList();
+  els.results.classList.add('hidden');
+  renderWorkspaceBar();
+}
+
+function handleWorkspaceSwitch() {
+  const targetId = els.workspaceSelect.value;
+  if (!targetId || targetId === state.workspaceId) return;
+
+  // 切换前先把当前课程落盘，避免未保存的修改丢失。
+  if (state.analysis) persistWorkspace(true);
+
+  const saved = loadWorkspace(targetId);
+  if (!saved) {
+    setStatus('该课程数据已损坏或被删除。', 'error');
+    renderWorkspaceBar();
+    return;
+  }
+  setActiveWorkspaceId(targetId);
+  applyWorkspace(saved);
+}
+
+function deleteCurrentWorkspace() {
+  if (!state.workspaceId) {
+    startNewWorkspace();
+    setStatus('当前课程还没有保存的内容，无需删除。', 'success');
+    return;
+  }
+
+  const name = els.courseName.value.trim() || '当前课程';
+  const confirmed = window.confirm(`确定删除课程「${name}」的题目、掌握度和复习计划吗？此操作不可恢复，建议先导出备份。原始文件不受影响。`);
+  if (!confirmed) return;
+
+  deleteWorkspace(state.workspaceId);
+
+  const remaining = listWorkspaces();
+  if (remaining.length) {
+    setActiveWorkspaceId(remaining[0].id);
+    const next = loadWorkspace(remaining[0].id);
+    if (next) {
+      applyWorkspace(next, `已删除「${name}」，已切换到「${remaining[0].name}」。`);
+      return;
+    }
+  }
+  startNewWorkspace();
+  setStatus(`已删除「${name}」，当前没有已保存的课程。`, 'success');
+}
+
+function handleWorkspaceExport() {
+  if (state.analysis && !state.workspaceId) persistWorkspace(true);
+  if (!state.workspaceId) {
+    setStatus('当前课程还没有保存的内容，请先生成复习计划。', 'error');
+    return;
+  }
+  const payload = exportWorkspacePayload(state.workspaceId);
+  if (!payload) {
+    setStatus('当前没有可导出的课程，请先生成复习计划。', 'error');
+    return;
+  }
+  downloadText(`${safeFileName(payload.name)}-题脉备份.json`, JSON.stringify(payload, null, 2), 'application/json');
+  setStatus(`已导出「${payload.name}」备份，可在其他电脑或重装后导入。`, 'success');
+}
+
+async function handleWorkspaceImport() {
+  const file = els.workspaceImportFile.files?.[0];
+  if (!file) return;
+  try {
+    const text = await file.text();
+    const result = importWorkspacePayload(text);
+    if (!result.ok) throw new Error(result.error);
+    const saved = loadWorkspace(result.id);
+    if (!saved) throw new Error('导入后读取失败，请重试。');
+    applyWorkspace(saved, `已导入课程「${saved.analysis.options?.courseName || '未命名课程'}」。`);
+  } catch (error) {
+    setStatus(`导入失败：${error.message || String(error)}`, 'error');
+  } finally {
+    els.workspaceImportFile.value = '';
+  }
 }
 
 function persistWorkspace(showWarning = false) {
@@ -156,15 +337,19 @@ function persistWorkspace(showWarning = false) {
     filesMeta: state.files.length
       ? state.files.map(file => ({ name: file.name, size: file.size, type: file.type || '未知类型' }))
       : state.filesMeta
-  });
-  if (!result.ok && showWarning) setStatus(`本地保存失败：${result.error}`, 'error');
-}
+  }, state.workspaceId);
 
-function resetWorkspace() {
-  const confirmed = window.confirm('确定清空本地保存的题目、掌握度和复习计划吗？此操作不会影响原始文件。');
-  if (!confirmed) return;
-  clearWorkspace();
-  window.location.reload();
+  if (result.ok) {
+    state.workspaceId = result.id;
+    renderWorkspaceBar();
+    const usage = estimateStorageUsage();
+    if (showWarning && usage.percent != null && usage.percent >= 85) {
+      setStatus(`本地存储已用约 ${usage.percent}%，建议导出备份并删除不再需要的课程。`, 'error');
+    }
+    return;
+  }
+
+  if (showWarning) setStatus(`本地保存失败：${result.error}`, 'error');
 }
 
 async function addFiles(fileList) {
@@ -183,12 +368,12 @@ function removeFile(index) {
   renderFileList();
 }
 
+/** 只清空内存中的分析结果；已保存的课程数据不会被删除。 */
 function clearAnalysis() {
   state.documents = [];
   state.analysis = null;
   state.localBaseline = null;
   state.filesMeta = [];
-  clearWorkspace();
   els.results.classList.add('hidden');
 }
 
@@ -328,20 +513,24 @@ function resetLocalAnalysis() {
 function renderAnalysis(analysis) {
   renderStats(analysis);
   renderDiagnostics(analysis);
+  renderWrongBook(analysis);
   renderTopics(analysis.topics);
   renderQuestions(analysis.questions, analysis.options?.subjectPack);
-  renderPlan(analysis.plan);
+  renderPlan(analysis);
 }
 
 function renderStats(analysis) {
+  const stats = analysis.stats || {};
   const values = [
     ['课程包', analysis.subjectPack?.name || '自动识别', ''],
-    ['导入材料', analysis.stats.documentCount, '份'],
-    ['识别题目', analysis.stats.questionCount, '道'],
-    ['标准知识点', analysis.stats.topicCount, '个'],
-    ['待确认分类', analysis.stats.reviewCount, '道'],
-    ['平均掌握度', analysis.stats.averageMastery == null ? '未诊断' : analysis.stats.averageMastery, analysis.stats.averageMastery == null ? '' : '%'],
-    ['复习天数', analysis.stats.studyDays, '天']
+    ['导入材料', stats.documentCount, '份'],
+    ['识别题目', stats.questionCount, '道'],
+    ['标准知识点', stats.topicCount, '个'],
+    ['待确认分类', stats.reviewCount, '道'],
+    ['平均掌握度', stats.averageMastery == null ? '未诊断' : stats.averageMastery, stats.averageMastery == null ? '' : '%'],
+    ['复习天数', stats.studyDays, '天'],
+    ['今日进度', `${stats.todayDoneCount ?? 0}/${stats.todayTaskCount ?? 0}`, '项'],
+    ['错题本', stats.wrongCount ?? 0, '道']
   ];
 
   els.summaryCards.replaceChildren();
@@ -368,7 +557,7 @@ function renderDiagnostics(analysis) {
   }
 
   els.diagnosticStatus.textContent = summary.diagnosed
-    ? `已记录 ${summary.diagnosed} 次诊断，平均掌握度 ${summary.average}%，薄弱知识点 ${summary.weak} 个。`
+    ? `已记录 ${summary.diagnosed} 次诊断，平均掌握度 ${summary.average}%，薄弱知识点 ${summary.weak} 个，到期需复习 ${summary.due} 个。`
     : '先对每个知识点的代表题标记一次作答结果，计划会立即根据掌握度重排。';
 
   for (const item of items) {
@@ -407,6 +596,10 @@ function createAttemptButtons(questionId, activeResult = null) {
       state.analysis = recordQuestionAttempt(state.analysis, questionId, result);
       renderAnalysis(state.analysis);
       persistWorkspace(true);
+      if (state.analysis.lastAttemptDuplicate) {
+        setStatus(`今天已经记录过「${outcome.label}」，重复标记不计分；掌握度和复习计划未变。`, 'success');
+        return;
+      }
       setStatus(`已记录「${outcome.label}」，掌握度和复习计划已更新。`, 'success');
     });
     actions.appendChild(button);
@@ -437,6 +630,16 @@ function renderTopics(topics) {
     addPill(meta, `难度 ${topic.difficulty}/5`, 'gray');
     addPill(meta, topic.masteryStatus, topic.masteryStatus === '稳定' ? 'green' : topic.masteryStatus === '薄弱' ? 'red' : 'amber');
     if (topic.masteryScore != null) addPill(meta, `掌握度 ${Math.round(topic.masteryScore * 100)}%`, 'purple');
+    if (topic.retention != null) {
+      addPill(meta, `记忆保持 ${Math.round(topic.retention * 100)}%`, topic.retention >= 0.8 ? 'green' : topic.retention >= 0.6 ? 'amber' : 'red');
+      const dueText = topic.intervalDays === 0
+        ? '需立即重做'
+        : topic.isDue
+          ? (topic.overdueDays > 0 ? `已逾期 ${topic.overdueDays} 天` : '今天到期')
+          : `${topic.daysToDue} 天后复习（${topic.dueDate}）`;
+      addPill(meta, `下次复习：${dueText}`, topic.isDue ? 'red' : 'indigo');
+      addPill(meta, `间隔 ${topic.intervalDays} 天`, 'gray');
+    }
 
     const skills = document.createElement('p');
     skills.className = 'skill-line';
@@ -573,26 +776,115 @@ function renderQuestions(questions, subjectId = 'auto') {
   }
 }
 
-function renderPlan(plan) {
+function renderWrongBook(analysis) {
+  if (!els.wrongBookList) return;
+  const items = selectWrongQuestions(analysis);
+  const summary = wrongSummary(analysis);
+  els.wrongBookList.replaceChildren();
+
+  if (!items.length) {
+    els.wrongBookStatus.textContent = '目前没有错题。在「快速诊断」或题目清单里标记「做错 / 部分会」的题目会自动进入这里。';
+    return;
+  }
+
+  const tagText = Object.entries(summary.byTag)
+    .map(([tag, count]) => `${tag} ${count}`)
+    .join(' · ');
+  els.wrongBookStatus.textContent = `共 ${summary.total} 道待重做（做错 ${summary.wrong} · 部分会 ${summary.partial}）。重做后标记结果，答对即移出错题本。错因分布：${tagText}`;
+
+  for (const item of items) {
+    const row = document.createElement('article');
+    row.className = 'diagnostic-item wrongbook-item';
+
+    const header = document.createElement('div');
+    header.className = 'diagnostic-header';
+    const title = document.createElement('strong');
+    title.textContent = `${item.sourceName} #${item.number}`;
+    const meta = document.createElement('span');
+    meta.textContent = `${item.conceptNames.join('、') || '未归类'} · 最近：${item.lastLabel} · 累计做错 ${item.wrongCount} 次`;
+    header.append(title, meta);
+
+    const text = document.createElement('p');
+    text.className = 'diagnostic-text';
+    text.textContent = item.text;
+
+    const tagLabel = document.createElement('label');
+    tagLabel.className = 'inline-control';
+    const tagText2 = document.createElement('span');
+    tagText2.textContent = '错因';
+    const tagSelect = document.createElement('select');
+    tagSelect.setAttribute('aria-label', `第 ${item.number} 题错因`);
+    for (const tag of ['', ...MISTAKE_TAGS]) {
+      const option = document.createElement('option');
+      option.value = tag;
+      option.textContent = tag || '未标记';
+      option.selected = tag === item.mistakeTag;
+      tagSelect.appendChild(option);
+    }
+    tagSelect.addEventListener('change', () => {
+      setMistakeTag(state.analysis, item.id, tagSelect.value);
+      persistWorkspace(true);
+      renderWrongBook(state.analysis);
+    });
+    tagLabel.append(tagText2, tagSelect);
+
+    const actions = createAttemptButtons(item.id, item.lastResult);
+    const footer = document.createElement('div');
+    footer.className = 'wrongbook-footer';
+    footer.append(tagLabel, actions);
+
+    row.append(header, text, footer);
+    els.wrongBookList.appendChild(row);
+  }
+}
+
+function renderPlan(analysis) {
+  const plan = analysis?.plan || [];
+  const onlyToday = Boolean(els.planTodayOnly?.checked);
   els.planList.replaceChildren();
 
-  for (const day of plan) {
-    const card = document.createElement('div');
-    card.className = 'day-card';
+  const days = onlyToday ? plan.filter(day => day.label === '今天') : plan;
+  if (!days.length) {
+    const empty = document.createElement('p');
+    empty.className = 'status-line';
+    empty.textContent = '今天没有安排任务。';
+    els.planList.appendChild(empty);
+    return;
+  }
 
+  for (const day of days) {
+    const card = document.createElement('div');
+    card.className = `day-card${day.label === '今天' ? ' today' : ''}`;
+
+    const progress = dayProgress(day, analysis);
     const header = document.createElement('div');
     header.className = 'day-title';
     const title = document.createElement('strong');
     title.textContent = `${day.label} · ${formatDate(day.date)}`;
     const minutes = document.createElement('span');
-    minutes.textContent = `${day.totalMinutes} 分钟`;
+    minutes.textContent = progress.done
+      ? `已完成 ${progress.done}/${progress.total} · 剩余 ${progress.minutesLeft} 分钟`
+      : `${day.totalMinutes} 分钟`;
     header.append(title, minutes);
 
     const list = document.createElement('ul');
     list.className = 'task-list';
     for (const task of day.tasks) {
       const item = document.createElement('li');
-      item.className = 'task';
+      item.className = `task${isTaskDone(analysis, task.key) ? ' done' : ''}`;
+
+      const check = document.createElement('input');
+      check.type = 'checkbox';
+      check.className = 'task-check';
+      check.checked = isTaskDone(analysis, task.key);
+      check.setAttribute('aria-label', `完成任务：${task.title}`);
+      check.addEventListener('change', () => {
+        setTaskCompleted(state.analysis, task.key, check.checked);
+        persistWorkspace(true);
+        renderStats(state.analysis);
+        renderPlan(state.analysis);
+        setStatus(check.checked ? `已完成「${task.title}」，进度已保存。` : `已取消完成「${task.title}」。`, 'success');
+      });
 
       const type = document.createElement('span');
       type.className = 'task-type';
@@ -609,7 +901,7 @@ function renderPlan(plan) {
       duration.className = 'minutes';
       duration.textContent = `${task.minutes} 分钟`;
 
-      item.append(type, content, duration);
+      item.append(check, type, content, duration);
       list.appendChild(item);
     }
 

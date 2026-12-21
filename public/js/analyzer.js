@@ -3,6 +3,10 @@
   getSubjectPack,
   selectSubjectPackId
 } from './subject-packs.js';
+import { parseLocalDate, toLocalDateString } from './date-utils.js';
+import { reviewState } from './forgetting.js';
+
+export { toLocalDateString };
 
 const STOP_WORDS = new Set([
   'the', 'and', 'for', 'with', 'that', 'this', 'from', 'have', 'has', 'are', 'was',
@@ -365,7 +369,7 @@ export function detectDiscipline(questions = [], courseName = '') {
   return { id: info.id, name: info.name, confidence: Math.min(0.95, 0.35 + score * 0.12) };
 }
 
-export function buildTopicMap(questions, mastery = {}) {
+export function buildTopicMap(questions, mastery = {}, now = new Date()) {
   const topics = new Map();
 
   for (const question of questions) {
@@ -418,7 +422,8 @@ export function buildTopicMap(questions, mastery = {}) {
     const difficulty = Math.max(1, Math.min(5, Math.round(((conceptItem?.difficulty || 2) + Math.ceil((topic.formulaCount + topic.codeSignalCount) / Math.max(1, topic.frequency))) / 2)));
     const confidence = Math.round(Math.min(0.98, topic.confidenceTotal / Math.max(1, topic.frequency)) * 100) / 100;
     const masteryInfo = mastery[topic.id] || null;
-    const masteryScore = masteryInfo ? clamp01(masteryInfo.score) : null;
+    const review = reviewState(masteryInfo, now);
+    const masteryScore = review ? clamp01(review.effective) : null;
     const masteryNeed = masteryScore == null ? 0.7 : 1 - masteryScore;
     const priorityScore = Math.round(
       topic.weightedScore * 10 * (0.72 + confidence * 0.35)
@@ -449,18 +454,28 @@ export function buildTopicMap(questions, mastery = {}) {
       prereqNames,
       template: topic.template,
       masteryScore,
+      masteryRaw: review?.raw ?? null,
+      retention: review?.retention ?? null,
+      halfLifeDays: review?.halfLifeDays ?? null,
+      daysSince: review?.daysSince ?? null,
+      intervalDays: review?.intervalDays ?? null,
+      dueDate: review?.dueDate ?? null,
+      daysToDue: review?.daysToDue ?? null,
+      isDue: review ? review.isDue : true,
+      overdueDays: review?.overdueDays ?? 0,
       masteryAttempts: masteryInfo?.attempts || 0,
-      masteryStatus: masteryStatus(masteryInfo),
+      masteryStatus: masteryStatus(masteryInfo, masteryScore),
       estimatedMinutes: Math.min(55, Math.max(22, Math.ceil(topic.totalQuestionMinutes / Math.max(1, topic.questionIds.length)) + 12)),
       primaryType: [...topic.types.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] || '综合题'
     };
   }).sort((a, b) => b.priorityScore - a.priorityScore || b.frequency - a.frequency).slice(0, 24);
 }
 
-function masteryStatus(record) {
+function masteryStatus(record, score = null) {
   if (!record || !record.attempts) return '未诊断';
-  if (record.score < 0.5) return '薄弱';
-  if (record.score < 0.78) return '巩固中';
+  const value = score == null ? clamp01(record.score) : score;
+  if (value < 0.5) return '薄弱';
+  if (value < 0.78) return '巩固中';
   return '稳定';
 }
 
@@ -510,14 +525,21 @@ function resolveSubjectPackId(documents, options) {
   });
 }
 
-export function rebuildDerived(analysis) {
-  analysis.topics = buildTopicMap(analysis.questions, analysis.mastery || {});
-  analysis.plan = buildPlan(analysis.topics, analysis.questions, analysis.options || {}, analysis.mastery || {});
+export function rebuildDerived(analysis, now = new Date()) {
+  analysis.topics = buildTopicMap(analysis.questions, analysis.mastery || {}, now);
+  analysis.plan = buildPlan(analysis.topics, analysis.questions, analysis.options || {}, analysis.mastery || {}, now);
   const discipline = detectDiscipline(analysis.questions, analysis.options?.courseName);
   analysis.discipline = discipline;
   const reviewCount = analysis.questions.filter(question => question.classificationStatus !== 'auto' && !question.overridden).length;
   const diagnosedCount = analysis.questions.filter(question => question.lastAttempt?.result).length;
   const masteryValues = analysis.topics.map(topic => topic.masteryScore).filter(value => value != null);
+
+  const completed = analysis.completedTasks || {};
+  const allTasks = analysis.plan.flatMap(day => day.tasks);
+  const todayDay = analysis.plan.find(day => day.label === '今天') || analysis.plan[0] || null;
+  const todayTasks = todayDay ? todayDay.tasks : [];
+  const isDone = task => Boolean(completed[task.key]);
+
   analysis.stats = {
     ...analysis.stats,
     documentCount: analysis.documents.length,
@@ -528,7 +550,13 @@ export function rebuildDerived(analysis) {
     diagnosedCount,
     averageMastery: masteryValues.length ? Math.round(masteryValues.reduce((sum, value) => sum + value, 0) / masteryValues.length * 100) : null,
     discipline: discipline.name,
-    totalMinutes: analysis.plan.reduce((sum, day) => sum + day.tasks.reduce((taskSum, task) => taskSum + task.minutes, 0), 0)
+    totalMinutes: analysis.plan.reduce((sum, day) => sum + day.tasks.reduce((taskSum, task) => taskSum + task.minutes, 0), 0),
+    planTaskCount: allTasks.length,
+    planDoneCount: allTasks.filter(isDone).length,
+    todayTaskCount: todayTasks.length,
+    todayDoneCount: todayTasks.filter(isDone).length,
+    todayMinutesLeft: todayTasks.filter(task => !isDone(task)).reduce((sum, task) => sum + task.minutes, 0),
+    wrongCount: analysis.questions.filter(question => ['wrong', 'partial'].includes(question.lastAttempt?.result)).length
   };
   return analysis;
 }
@@ -613,9 +641,9 @@ function summarizeConfidence(segmentation) {
   return { level: 'low', score, text: `题目结构不明显或知识点证据较少，整体可信度 ${score}%；当前计划仅作为初稿。` };
 }
 
-export function buildPlan(topics, questions, options = {}, mastery = {}) {
-  const examDate = options.examDate ? new Date(`${options.examDate}T00:00:00`) : null;
-  const today = new Date();
+export function buildPlan(topics, questions, options = {}, mastery = {}, now = new Date()) {
+  const examDate = options.examDate ? parseLocalDate(options.examDate) : null;
+  const today = new Date(now);
   today.setHours(0, 0, 0, 0);
 
   let dayCount = 3;
@@ -629,43 +657,44 @@ export function buildPlan(topics, questions, options = {}, mastery = {}) {
   const capacity = Math.round(dailyCapacity * intensityFactor / 5) * 5;
   const days = Array.from({ length: dayCount }, (_, index) => createDay(today, index, capacity));
 
-  let dayIndex = 0;
-  let used = 0;
+  let cursor = 0;
   const reviewedTopicIds = [];
 
   for (const topic of orderTopicsForLearning(topics)) {
     const masteryRecord = mastery[topic.id] || null;
-    const masteryScore = masteryRecord ? clamp01(masteryRecord.score) : null;
+    const masteryScore = topic.masteryScore ?? (masteryRecord ? clamp01(masteryRecord.score) : null);
     const action = masteryAction(topic, masteryRecord, questions);
-    while (dayIndex < days.length - 1 && used + action.minutes > days[dayIndex].available) {
-      dayIndex += 1;
-      used = 0;
-    }
-    const targetDay = days[Math.min(dayIndex, days.length - 1)];
-    targetDay.tasks.push({
+
+    // 未到期且不薄弱的知识点推迟到到期日；最晚也要排在考前一天。
+    const earliest = earliestDayIndex(topic, today, days.length);
+    const deferred = earliest > cursor;
+    const placedIndex = placeTask(days, Math.max(cursor, earliest), {
+      key: `main::${topic.id}`,
       type: action.type,
       title: action.title,
       detail: action.detail,
       minutes: action.minutes,
       topicId: topic.id
     });
-    targetDay.available -= action.minutes;
-    used += action.minutes;
+    // 被推迟的知识点不占用“尽快安排”的游标，避免把薄弱知识点挤到后面。
+    if (!deferred) cursor = placedIndex;
     reviewedTopicIds.push(topic.id);
 
     if (masteryScore != null && masteryScore < 0.78) {
-      targetDay.tasks.push({
+      placeTask(days, placedIndex, {
+        key: `redo::${topic.id}`,
         type: '重做',
         title: `重做「${topic.name}」错题`,
         detail: `先不看答案重做：${referenceQuestions(topic, questions)}。重点检查前置：${topic.prereqNames.join('、') || '无'}`,
         minutes: Math.min(25, Math.max(12, Math.round(topic.estimatedMinutes * 0.45))),
         topicId: topic.id
       });
-    } else if (reviewedTopicIds.length > 1 && dayIndex > 0) {
+    } else if (reviewedTopicIds.length > 1 && placedIndex > 0) {
       const reviewIndex = Math.max(0, reviewedTopicIds.length - 3);
-      targetDay.tasks.push({
+      placeTask(days, placedIndex, {
+        key: `spaced::${topic.id}`,
         type: '回顾',
-        title: `间隔回顾「${topics.find(item => item.id === reviewedTopicIds[reviewIndex])?.name || ' earlier topic'}」`,
+        title: `间隔回顾「${topics.find(item => item.id === reviewedTopicIds[reviewIndex])?.name || '前面的知识点'}」`,
         detail: '不看答案，先口述解题步骤，再回到原作业题核对遗漏。',
         minutes: Math.min(15, Math.round(capacity * 0.12)),
         topicId: reviewedTopicIds[reviewIndex]
@@ -674,20 +703,26 @@ export function buildPlan(topics, questions, options = {}, mastery = {}) {
   }
 
   for (const day of days) {
-    day.tasks.push({
+    const task = {
+      key: `recall::${day.date}`,
       type: '回忆',
       title: '主动回忆与错题标记',
       detail: '遮住答案重写关键步骤，把卡壳原因记录为“概念、公式、审题、计算、步骤”五类之一。',
       minutes: Math.min(25, Math.max(10, Math.round(capacity * 0.14)))
-    });
+    };
+    day.tasks.push(task);
+    day.available -= task.minutes;
   }
 
   const finalDay = days[days.length - 1];
   finalDay.tasks = finalDay.tasks.filter(task => task.type !== '回忆');
-  finalDay.tasks.push(
-    { type: '模拟', title: '限时混合练习', detail: '从作业、练习题和往年题中抽题，按考试时间连续完成，中途不看答案。', minutes: Math.round(capacity * 0.42) },
-    { type: '复盘', title: '错题清零与考前小抄', detail: '只保留反复遗忘的公式、标准解题模板和易错条件，不重新通读教材。', minutes: Math.max(15, Math.round(capacity * 0.25)) }
-  );
+  for (const task of [
+    { key: `mock::${finalDay.date}`, type: '模拟', title: '限时混合练习', detail: '从作业、练习题和往年题中抽题，按考试时间连续完成，中途不看答案。', minutes: Math.round(capacity * 0.42) },
+    { key: `review::${finalDay.date}`, type: '复盘', title: '错题清零与考前小抄', detail: '只保留反复遗忘的公式、标准解题模板和易错条件，不重新通读教材。', minutes: Math.max(15, Math.round(capacity * 0.25)) }
+  ]) {
+    finalDay.tasks.push(task);
+    finalDay.available -= task.minutes;
+  }
 
   return days.map(day => ({
     date: day.date,
@@ -695,6 +730,29 @@ export function buildPlan(topics, questions, options = {}, mastery = {}) {
     totalMinutes: day.tasks.reduce((sum, task) => sum + task.minutes, 0),
     tasks: day.tasks
   }));
+}
+
+/**
+ * 把任务放到从 startIndex 起第一个放得下的一天，返回所在天索引。
+ * 最后一天永远放得下（宁可超载，也不丢任务）。
+ */
+function placeTask(days, startIndex, task) {
+  let index = Math.min(Math.max(startIndex, 0), days.length - 1);
+  while (index < days.length - 1 && days[index].available < task.minutes) index += 1;
+  days[index].tasks.push(task);
+  days[index].available -= task.minutes;
+  return index;
+}
+
+/**
+ * 间隔复习：知识点最早可以排在哪一天。
+ * 未诊断、薄弱或已到期的立刻安排；未到期的推迟到到期日，但不晚于考前一天。
+ */
+function earliestDayIndex(topic, today, dayCount) {
+  if (!topic.dueDate || topic.masteryStatus === '未诊断' || topic.masteryStatus === '薄弱') return 0;
+  const due = parseLocalDate(topic.dueDate);
+  const diff = Math.round((due - today) / 86_400_000);
+  return Math.max(0, Math.min(dayCount - 1, diff));
 }
 
 function orderTopicsForLearning(topics) {
@@ -723,6 +781,10 @@ function orderTopicsForLearning(topics) {
 function masteryAction(topic, record, questions) {
   const refs = referenceQuestions(topic, questions);
   const baseDetail = `${topic.chapter || topic.disciplineName} · ${topic.primaryType}；${topic.frequency} 道题。先练：${refs}。`;
+  // 记忆保持率与下次复习时间来自遗忘曲线（见 forgetting.js）
+  const reviewNote = topic.dueDate
+    ? `记忆保持 ${Math.round((topic.retention ?? 1) * 100)}%，上次间隔 ${topic.intervalDays} 天，下次复习 ${topic.dueDate}。`
+    : '';
   if (!record || !record.attempts) {
     return {
       type: '首诊',
@@ -731,26 +793,27 @@ function masteryAction(topic, record, questions) {
       minutes: Math.min(35, Math.max(18, Math.round(topic.estimatedMinutes * 0.65)))
     };
   }
-  if (record.score < 0.5) {
+  const score = topic.masteryScore ?? record.score;
+  if (score < 0.5) {
     return {
       type: '补弱',
       title: `补弱「${topic.name}」`,
-      detail: `${baseDetail}先补前置：${topic.prereqNames.join('、') || '无'}，再按“${topic.template?.steps?.slice(0, 3).join(' → ') || topic.skills.slice(0, 3).join(' → ')}”重做。`,
+      detail: `${baseDetail}先补前置：${topic.prereqNames.join('、') || '无'}，再按“${topic.template?.steps?.slice(0, 3).join(' → ') || topic.skills.slice(0, 3).join(' → ')}”重做。${reviewNote}`,
       minutes: Math.min(60, topic.estimatedMinutes + 12)
     };
   }
-  if (record.score < 0.78) {
+  if (score < 0.78) {
     return {
       type: '巩固',
       title: `巩固「${topic.name}」`,
-      detail: `${baseDetail}只看易错点：${topic.template?.pitfalls?.slice(0, 2).join('；') || '整理关键公式和易错条件'}。`,
+      detail: `${baseDetail}只看易错点：${topic.template?.pitfalls?.slice(0, 2).join('；') || '整理关键公式和易错条件'}。${reviewNote}`,
       minutes: Math.max(18, Math.round(topic.estimatedMinutes * 0.7))
     };
   }
   return {
     type: '回顾',
     title: `快速回顾「${topic.name}」`,
-    detail: `${baseDetail}用主动回忆复述模板，不再完整重做全部题。`,
+    detail: `${baseDetail}用主动回忆复述模板，不再完整重做全部题。${reviewNote}`,
     minutes: Math.max(12, Math.round(topic.estimatedMinutes * 0.4))
   };
 }
@@ -758,7 +821,7 @@ function masteryAction(topic, record, questions) {
 function createDay(today, index, capacity) {
   const date = new Date(today);
   date.setDate(today.getDate() + index);
-  return { date: date.toISOString().slice(0, 10), label: index === 0 ? '今天' : `第 ${index + 1} 天`, available: capacity, tasks: [] };
+  return { date: toLocalDateString(date), label: index === 0 ? '今天' : `第 ${index + 1} 天`, available: capacity, tasks: [] };
 }
 
 function referenceQuestions(topic, questions) {

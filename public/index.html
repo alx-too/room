@@ -31,6 +31,25 @@
   </header>
 
   <main class="shell">
+    <section class="panel workspace-bar" aria-labelledby="workspace-title">
+      <div class="section-heading inline-heading">
+        <div>
+          <p class="eyebrow">课程工作区</p>
+          <h2 id="workspace-title">我的课程</h2>
+          <p>每门课独立保存题目、掌握度和复习计划，可以随时切换；备份导出成文件后能在其他电脑或重装后导入。</p>
+        </div>
+        <div class="export-actions">
+          <button id="newWorkspaceButton" type="button" class="button secondary">新建课程</button>
+          <button id="importWorkspaceButton" type="button" class="button secondary">导入备份</button>
+          <button id="exportWorkspaceButton" type="button" class="button secondary">导出备份</button>
+        </div>
+      </div>
+      <label class="workspace-picker">当前课程
+        <select id="workspaceSelect"></select>
+      </label>
+      <input id="workspaceImportFile" type="file" accept="application/json,.json" hidden>
+    </section>
+
     <section id="courseEditor" class="editor hidden" aria-labelledby="editor-title">
       <div class="section-heading inline-heading">
         <div>
@@ -220,7 +239,7 @@
           <button id="exportMarkdown" type="button" class="button secondary">导出 Markdown</button>
           <button id="exportJson" type="button" class="button secondary">导出 JSON</button>
           <button id="printButton" type="button" class="button secondary">打印 / PDF</button>
-          <button id="clearWorkspaceButton" type="button" class="button danger">清空工作区</button>
+          <button id="clearWorkspaceButton" type="button" class="button danger">删除当前课程</button>
         </div>
       </div>
 
@@ -235,6 +254,17 @@
         </div>
         <p id="diagnosticStatus" class="diagnostic-status" role="status"></p>
         <div id="diagnosticList" class="diagnostic-list"></div>
+      </article>
+
+      <article class="panel wrongbook-panel">
+        <div class="panel-header">
+          <div>
+            <h3>错题本</h3>
+            <p>最近一次标记为「做错 / 部分会」的题目会自动进入这里。重做后重新标记，答对即移出；顺手记下错因，复习时更有针对性。</p>
+          </div>
+        </div>
+        <p id="wrongBookStatus" class="diagnostic-status" role="status"></p>
+        <div id="wrongBookList" class="diagnostic-list"></div>
       </article>
 
       <details class="panel assistant-panel">
@@ -283,8 +313,12 @@
         <div class="panel-header">
           <div>
             <h3>每日复习计划</h3>
-            <p>优先安排前置知识；诊断后会从“首诊”切换为“补弱、巩固、重做和快速回顾”。</p>
+            <p>优先安排前置知识；诊断后会从“首诊”切换为“补弱、巩固、重做和快速回顾”。做完一项就勾上，进度会自动保存。</p>
           </div>
+          <label class="inline-control">
+            <input id="planTodayOnly" type="checkbox">
+            <span>只看今天</span>
+          </label>
         </div>
         <div id="planList" class="timeline"></div>
       </article>

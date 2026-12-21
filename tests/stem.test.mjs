@@ -2,7 +2,8 @@
 import { test } from 'node:test';
 import {
   analyzeDocuments,
-  classificationStatusText
+  classificationStatusText,
+  toLocalDateString
 } from '../public/js/analyzer.js';
 import {
   masterySummary,
@@ -13,7 +14,9 @@ import { clearWorkspace, loadWorkspace, saveWorkspace } from '../public/js/stora
 import { selectSubjectPackId } from '../public/js/subject-packs.js';
 
 function examDateIn(days) {
-  return new Date(Date.now() + days * 86400000).toISOString().slice(0, 10);
+  const date = new Date();
+  date.setDate(date.getDate() + days);
+  return toLocalDateString(date);
 }
 
 test('概率课程包能正确消解“连续”歧义并识别贝叶斯公式', () => {

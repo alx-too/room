@@ -6,6 +6,7 @@ import {
   detectQuestionType,
   extractTopicTerms,
   splitQuestions,
+  toLocalDateString,
   toMarkdown
 } from '../public/js/analyzer.js';
 
@@ -16,7 +17,9 @@ const sample = `高等数学作业
 4. 证明罗尔定理：函数连续且可导，f(a)=f(b)，则存在 c 使得 f'(c)=0。`;
 
 function examDateIn(days) {
-  return new Date(Date.now() + days * 86400000).toISOString().slice(0, 10);
+  const date = new Date();
+  date.setDate(date.getDate() + days);
+  return toLocalDateString(date);
 }
 
 test('识别编号题目', () => {
@@ -80,4 +83,14 @@ test('生成完整复习分析', () => {
   assert.ok(analysis.stats.totalMinutes > 0);
   assert.match(toMarkdown(analysis), /# 高等数学复习计划/);
   assert.match(toMarkdown(analysis), /知识点证据/);
+});
+
+test('计划首日使用本地日期，不会因时区早一天', () => {
+  const analysis = analyzeDocuments(
+    [{ name: 'homework-01.txt', type: 'text/plain', size: sample.length, text: sample }],
+    { courseName: '高等数学', examDate: examDateIn(3), dailyMinutes: 120 }
+  );
+  assert.equal(analysis.plan[0].label, '今天');
+  assert.equal(analysis.plan[0].date, toLocalDateString(new Date()));
+  assert.equal(analysis.plan[2].date, examDateIn(2));
 });

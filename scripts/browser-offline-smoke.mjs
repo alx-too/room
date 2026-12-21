@@ -2,12 +2,29 @@
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-const playwrightCore = pathToFileURL('C:/Users/Alan/AppData/Local/npm-cache/_npx/31e32ef8478fbf80/node_modules/playwright-core/index.mjs').href;
-const { chromium } = await import(playwrightCore);
+async function loadChromium() {
+  const candidates = [
+    process.env.PLAYWRIGHT_CORE,
+    'playwright-core',
+    'C:/Users/Alan/AppData/Local/npm-cache/_npx/31e32ef8478fbf80/node_modules/playwright-core/index.mjs'
+  ].filter(Boolean);
 
+  for (const candidate of candidates) {
+    try {
+      const specifier = candidate.includes('\\') || candidate.includes('/') ? pathToFileURL(candidate).href : candidate;
+      const module = await import(specifier);
+      return module.chromium;
+    } catch {
+      /* 继续尝试下一个候选 */
+    }
+  }
+  throw new Error('未找到 playwright-core，请先执行 npm install playwright-core 或设置 PLAYWRIGHT_CORE 环境变量。');
+}
+
+const chromium = await loadChromium();
 const browser = await chromium.launch({
   headless: true,
-  executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'
+  executablePath: process.env.BROWSER_PATH || 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'
 });
 const page = await browser.newPage({ viewport: { width: 1440, height: 1100 } });
 const consoleErrors = [];
@@ -17,9 +34,12 @@ page.on('console', message => {
 page.on('pageerror', error => consoleErrors.push(error.message));
 
 await page.goto('http://localhost:3000', { waitUntil: 'networkidle' });
-await page.getByRole('button', { name: '载入示例' }).click();
-await page.getByRole('button', { name: '生成复习计划' }).click();
-await page.locator('#results:not(.hidden)').waitFor({ timeout: 10_000 });
+await page.evaluate(() => localStorage.clear());
+await page.reload({ waitUntil: 'networkidle' });
+
+// 点击示例按钮会自动载入并生成复习计划
+await page.getByRole('button', { name: '高数', exact: true }).click();
+await page.locator('#results:not(.hidden)').waitFor({ timeout: 15_000 });
 
 const initialTopicCount = await page.locator('.topic-row').count();
 const initialDiagnosticCount = await page.locator('.diagnostic-item').count();
