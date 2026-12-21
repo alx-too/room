@@ -81,7 +81,7 @@ npm run desktop    # 以 Electron 桌面窗口启动
 npm run dist:win
 ```
 
-产物在 `dist\题脉 Setup 0.1.0.exe`。
+产物在 `dist\题脉 Setup 0.2.0.exe`。
 
 ## 推荐使用流程
 
